@@ -351,11 +351,142 @@ async function getStats(env: Env): Promise<Response> {
   });
 }
 
+/** Serves the bundled snapshot when the D1 database is missing or busy. */
+function snapshotResponse(url: URL): Response {
+  const path = url.pathname;
+
+  if (path === '/api/stats') {
+    const companyIds = new Set(snapshotJobs.map((job) => job.company_id));
+    const sources = new Map<string, { jobs: number; companies: Set<string> }>();
+    for (const job of snapshotJobs) {
+      const company = snapshotCompanies.find((item) => item.id === job.company_id);
+      const source = company?.source ?? 'unknown';
+      if (!sources.has(source)) sources.set(source, { jobs: 0, companies: new Set() });
+      const entry = sources.get(source)!;
+      entry.jobs += 1;
+      entry.companies.add(job.company_id);
+    }
+    return json({
+      jobs: snapshotJobs.length,
+      companies: companyIds.size,
+      updatedAt,
+      sources: [...sources.entries()].map(([source, value]) => ({
+        source,
+        jobs: value.jobs,
+        companies: value.companies.size,
+      })),
+    });
+  }
+
+  if (path === '/api/teams') {
+    const counts = new Map<string, number>();
+    for (const job of snapshotJobs) {
+      const name = (job.department ?? '').trim();
+      if (!name) continue;
+      counts.set(name, (counts.get(name) ?? 0) + 1);
+    }
+    const teams = [...counts.entries()]
+      .map(([name, jobs]) => ({ name, jobs }))
+      .sort((a, b) => b.jobs - a.jobs || a.name.localeCompare(b.name));
+    return json({ teams });
+  }
+
+  if (path === '/api/companies') {
+    const limit = readNumber(url, 'limit', 15, MAX_LIMIT) || 15;
+    const offset = readNumber(url, 'offset', 0, 1_000_000);
+    const counts = new Map<string, number>();
+    for (const job of snapshotJobs) counts.set(job.company_id, (counts.get(job.company_id) ?? 0) + 1);
+    const list = snapshotCompanies
+      .filter((company) => (counts.get(company.id) ?? 0) > 0)
+      .map((company) => ({
+        id: company.id,
+        name: company.name,
+        logo: company.logo,
+        accent: company.accent,
+        source: company.source,
+        jobCount: counts.get(company.id) ?? 0,
+      }))
+      .sort((a, b) => b.jobCount - a.jobCount || a.name.localeCompare(b.name))
+      .slice(offset, offset + limit);
+    return json({
+      companies: list,
+      next: list.length === limit ? offset + list.length : null,
+    });
+  }
+
+  if (path === '/api/jobs') {
+    const q = readText(url, 'q');
+    const company = readText(url, 'company');
+    const department = readText(url, 'department');
+    const source = readText(url, 'source');
+    const ids = (url.searchParams.get('ids') ?? '')
+      .split(',')
+      .map((id) => id.trim())
+      .filter((id) => /^[a-z0-9:._-]{1,80}$/i.test(id))
+      .slice(0, 40);
+    const limit = readNumber(url, 'limit', DEFAULT_LIMIT, MAX_LIMIT) || DEFAULT_LIMIT;
+    const offset = readNumber(url, 'offset', 0, 1_000_000);
+
+    const companyById = new Map(snapshotCompanies.map((item) => [item.id, item]));
+
+    let filtered = snapshotJobs.filter((job) => {
+      const foundCompany = companyById.get(job.company_id);
+      if (!foundCompany) return false;
+      if (q) {
+        const haystack = `${job.title} ${foundCompany.name} ${job.department ?? ''}`.toLowerCase();
+        if (!haystack.includes(q)) return false;
+      }
+      if (company && job.company_id !== company) return false;
+      if (department && (job.department ?? '').trim().toLowerCase() !== department) return false;
+      if (ids.length > 0 && !ids.includes(job.id)) return false;
+      if (source && foundCompany.source !== source) return false;
+      return true;
+    });
+
+    filtered.sort((a, b) => {
+      const aTime = new Date(a.posted_at ?? a.first_seen_at).getTime();
+      const bTime = new Date(b.posted_at ?? b.first_seen_at).getTime();
+      if (bTime !== aTime) return bTime - aTime;
+      return a.id.localeCompare(b.id);
+    });
+
+    const page = filtered.slice(offset, offset + limit);
+    const jobs = page.map((job) => {
+      const foundCompany = companyById.get(job.company_id)!;
+      return {
+        id: job.id,
+        title: job.title,
+        location: job.location,
+        url: job.url,
+        department: job.department,
+        employmentType: job.employment_type,
+        postedAt: job.posted_at ?? job.first_seen_at,
+        company: {
+          id: foundCompany.id,
+          name: foundCompany.name,
+          logo: foundCompany.logo,
+          accent: foundCompany.accent,
+          source: foundCompany.source,
+        },
+      };
+    });
+
+    return json({
+      jobs,
+      total: filtered.length,
+      next: offset + jobs.length < filtered.length ? offset + jobs.length : null,
+    });
+  }
+
+  return json({ error: 'Not found' }, 404);
+}
+
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
 
     if (url.pathname.startsWith('/api/')) {
+      if (!env.DB) return snapshotResponse(url);
       try {
         await ensureData(env);
         if (url.pathname === '/api/jobs') return await listJobs(url, env);
@@ -365,7 +496,7 @@ export default {
         return json({ error: 'Not found' }, 404);
       } catch (error) {
         console.error('api error', url.pathname, error);
-        return json({ error: 'The board is busy. Try again in a moment.' }, 500);
+        return snapshotResponse(url);
       }
     }
 
