@@ -236,32 +236,34 @@ function jobItem(job) {
   const url = escapeHtml(job.url);
 
   item.innerHTML = `
-    ${logo(job.company)}
-    <span class="job-main">
-      <a class="job-title" href="${url}" target="_blank" rel="noopener noreferrer">${escapeHtml(job.title)}</a>
-      <span class="job-meta">${meta.join('<span class="sep">·</span>')}</span>
-    </span>
-    <span class="job-side">
-      <span class="where" title="${escapeHtml(job.location || 'Worldwide')}">Worldwide</span>
-      <time>${escapeHtml(timeAgo(job.postedAt))}</time>
-    </span>
-    <div class="job-actions">
-      <label class="job-applied">
-        <input type="checkbox" ${isApplied ? 'checked' : ''} />
-        <span>Applied</span>
-      </label>
-      <button
-        class="job-save"
-        type="button"
-        aria-pressed="${isSaved}"
-        aria-label="${escapeHtml(saveLabel)}"
-        title="${escapeHtml(saveLabel)}"
-      >
-        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
-          <path d="M5 3.2h10v13.6l-5-3.5-5 3.5V3.2Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" />
-        </svg>
-      </button>
-      <a class="btn job-apply" href="${url}" target="_blank" rel="noopener noreferrer">Apply</a>
+    <div class="job-card">
+      ${logo(job.company)}
+      <div class="job-body">
+        <a class="job-title" href="${url}" target="_blank" rel="noopener noreferrer">${escapeHtml(job.title)}</a>
+        <span class="job-meta">${meta.join('<span class="sep">·</span>')}</span>
+        <div class="job-foot">
+          <span class="job-remote">Worldwide</span>
+          <time>${escapeHtml(timeAgo(job.postedAt))}</time>
+        </div>
+      </div>
+      <div class="job-actions">
+        <label class="job-applied">
+          <input type="checkbox" ${isApplied ? 'checked' : ''} />
+          <span>Applied</span>
+        </label>
+        <button
+          class="job-save"
+          type="button"
+          aria-pressed="${isSaved}"
+          aria-label="${escapeHtml(saveLabel)}"
+          title="${escapeHtml(saveLabel)}"
+        >
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M5 3.2h10v13.6l-5-3.5-5 3.5V3.2Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" />
+          </svg>
+        </button>
+        <a class="btn job-apply" href="${url}" target="_blank" rel="noopener noreferrer">Apply</a>
+      </div>
     </div>`;
 
   const saveButton = item.querySelector('.job-save');
