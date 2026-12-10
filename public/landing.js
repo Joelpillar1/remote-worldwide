@@ -69,54 +69,24 @@ function logoImage(company, size) {
   return '';
 }
 
-/* companies strip */
+/* companies strip: the list in the markup scrolls, a second copy makes the loop seamless */
 
-async function allCompanies() {
-  const companies = [];
-  let offset = 0;
-
-  for (;;) {
-    const data = await getJSON(`/api/companies?limit=50&offset=${offset}`);
-    if (!data.companies.length) break;
-    companies.push(...data.companies);
-    offset += data.companies.length;
-    if (data.next === null) break;
-  }
-
-  return companies;
-}
-
-function logoItem(company, copy) {
-  const item = document.createElement('li');
-  const link = document.createElement('a');
-  link.href = `/dashboard?company=${encodeURIComponent(company.id)}`;
-  link.setAttribute('aria-label', `${company.name} roles`);
-  link.innerHTML = company.logo
-    ? logoImage(company, 26)
-    : `<span class="monogram" aria-hidden="true">${escapeHtml(initials(company.name))}</span>`;
-  if (copy) {
-    item.setAttribute('aria-hidden', 'true');
-    link.tabIndex = -1;
-  }
-  item.append(link);
-  return item;
-}
-
-async function fillLogos() {
+function fillLogos() {
   const track = $('#logo-track');
-  try {
-    const companies = (await allCompanies()).filter((company) => company.logo);
-    if (!companies.length) return;
-    const copies = companies.length < 10 ? 4 : 2;
-    const fragment = document.createDocumentFragment();
-    for (let copy = 0; copy < copies; copy += 1) {
-      for (const company of companies) fragment.append(logoItem(company, copy > 0));
-    }
-    track.replaceChildren(fragment);
-    track.style.setProperty('--marquee-duration', `${Math.max(36, companies.length * 2.4)}s`);
-  } catch {
-    track.replaceChildren();
+  if (!track) return;
+  const items = [...track.children];
+  if (items.length < 2) return;
+
+  const fragment = document.createDocumentFragment();
+  for (const item of items) {
+    const copy = item.cloneNode(true);
+    copy.setAttribute('aria-hidden', 'true');
+    const link = copy.querySelector('a');
+    if (link) link.tabIndex = -1;
+    fragment.append(copy);
   }
+  track.append(fragment);
+  track.style.setProperty('--marquee-duration', `${Math.max(46, Math.round(items.length * 2.4))}s`);
 }
 
 /* stats */

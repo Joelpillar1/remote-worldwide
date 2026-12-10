@@ -473,14 +473,16 @@ body.landing ::selection {
 }
 
 .lp-track img {
-  height: 26px;
+  height: 24px;
   width: auto;
-  opacity: 0.72;
+  max-width: 130px;
+  opacity: 0.8;
   object-fit: contain;
   transition: opacity var(--lp-speed) ease;
 }
 
-.lp-track a:hover img {
+.lp-track a:hover img,
+.lp-track a:focus-visible img {
   opacity: 1;
 }
 
