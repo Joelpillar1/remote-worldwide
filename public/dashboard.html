@@ -8,19 +8,41 @@
       name="description"
       content="Remote roles with no country attached. Read straight from companies' own career pages."
     />
-    <meta name="theme-color" content="#fbfaf7" />
+    <meta name="theme-color" content="#f4f6fa" />
     <link rel="preload" href="/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/styles.css" />
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23b0461f'/%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="/landing.css" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%234c8dff'/%3E%3Ccircle cx='16' cy='16' r='7.2' fill='none' stroke='white' stroke-width='2'/%3E%3Cpath d='M8.8 16h14.4' stroke='white' stroke-width='2'/%3E%3C/svg%3E" />
   </head>
-  <body>
-    <header class="site-header">
-      <div class="wrap header-inner">
-        <a class="wordmark" href="/"><span class="dot" aria-hidden="true"></span>Remote Worldwide</a>
+  <body class="landing">
+    <a class="lp-skip" href="#main">Skip to content</a>
+
+    <header class="lp-header">
+      <div class="lp-header-inner">
+        <a class="lp-brand" href="/">
+          <span class="lp-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <circle cx="12" cy="12" r="7.4" stroke="currentColor" stroke-width="1.7" />
+              <path d="M4.6 12h14.8M12 4.6c2.5 2.3 3.7 4.7 3.7 7.4S14.5 17.1 12 19.4c-2.5-2.3-3.7-4.7-3.7-7.4S9.5 6.9 12 4.6Z" stroke="currentColor" stroke-width="1.7" />
+            </svg>
+          </span>
+          Remote Worldwide
+        </a>
+
+        <button class="lp-menu-button" type="button" id="menu-button" aria-expanded="false" aria-controls="lp-menu" aria-label="Open menu">
+          <span class="lp-menu-lines" aria-hidden="true"><span></span><span></span></span>
+        </button>
+
+        <nav class="lp-menu" id="lp-menu" aria-label="Main" hidden>
+          <a href="/">Home</a>
+          <a href="/#companies">Companies</a>
+          <a href="/#teams">By team</a>
+          <a href="/#fresh">Fresh roles</a>
+        </nav>
       </div>
     </header>
 
-    <main class="wrap">
+    <main class="lp-main" id="main">
       <div class="board-bar">
         <p class="board-meta">
           <span id="result-count">Loading…</span>
@@ -100,6 +122,99 @@
       </div>
     </main>
 
+    <footer class="lp-footer">
+      <div class="lp-footer-inner">
+        <div class="lp-footer-brand">
+          <a class="lp-brand" href="/">
+            <span class="lp-mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <circle cx="12" cy="12" r="7.4" stroke="currentColor" stroke-width="1.7" />
+                <path d="M4.6 12h14.8M12 4.6c2.5 2.3 3.7 4.7 3.7 7.4S14.5 17.1 12 19.4c-2.5-2.3-3.7-4.7-3.7-7.4S9.5 6.9 12 4.6Z" stroke="currentColor" stroke-width="1.7" />
+              </svg>
+            </span>
+            Remote Worldwide
+          </a>
+          <p>A small board for remote roles with no country attached.</p>
+        </div>
+        <nav class="lp-footer-links" aria-label="Footer">
+          <a href="/">Home</a>
+          <a href="/#companies">Companies</a>
+          <a href="/#teams">By team</a>
+        </nav>
+      </div>
+      <p class="lp-footer-fine">
+        Read from Greenhouse, Lever, Ashby, Workable and SmartRecruiters. Apply links go to the
+        company's own page.
+      </p>
+    </footer>
+
+    <div class="lp-modal" id="signin-modal" hidden>
+      <div class="lp-modal-veil" data-close></div>
+      <div class="lp-modal-card" role="dialog" aria-modal="true" aria-labelledby="signin-title" aria-describedby="signin-copy" tabindex="-1">
+        <button class="lp-modal-close" type="button" data-close aria-label="Close">
+          <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 3.5l9 9m0-9-9 9" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" /></svg>
+        </button>
+
+        <span class="lp-modal-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <circle cx="12" cy="12" r="7.4" stroke="currentColor" stroke-width="1.7" />
+            <path d="M4.6 12h14.8M12 4.6c2.5 2.3 3.7 4.7 3.7 7.4S14.5 17.1 12 19.4c-2.5-2.3-3.7-4.7-3.7-7.4S9.5 6.9 12 4.6Z" stroke="currentColor" stroke-width="1.7" />
+          </svg>
+        </span>
+
+        <h2 id="signin-title">Sign in to see the company</h2>
+        <p class="lp-modal-copy" id="signin-copy">
+          Fresh roles keep the company hidden. Sign in with Google to see who is hiring
+          and open the role.
+        </p>
+
+        <div class="lp-google" id="google-button"></div>
+        <p class="lp-modal-note" id="signin-note" role="status"></p>
+
+        <div class="lp-modal-user" id="signin-user" hidden>
+          <img id="signin-avatar" alt="" width="44" height="44" />
+          <span>
+            <strong id="signin-name"></strong>
+            <small id="signin-email"></small>
+          </span>
+        </div>
+        <a class="lp-modal-cta" id="signin-board" href="/dashboard" hidden>Open the job board</a>
+
+        <p class="lp-modal-fine" id="signin-fine">
+          We ask Google for your name, email and picture only. We do not post or email
+          for you.
+        </p>
+      </div>
+    </div>
+
+    <script type="module">
+      import { initSignin } from '/auth.js';
+      initSignin();
+
+      const menuButton = document.querySelector('#menu-button');
+      const menu = document.querySelector('#lp-menu');
+      if (menuButton && menu) {
+        const setMenu = (open) => {
+          menu.hidden = !open;
+          menuButton.setAttribute('aria-expanded', String(open));
+          menuButton.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+        };
+        menuButton.addEventListener('click', () => setMenu(menu.hidden));
+        document.addEventListener('click', (event) => {
+          if (menu.hidden) return;
+          if (!event.target.closest('.lp-header-inner')) setMenu(false);
+        });
+        document.addEventListener('keydown', (event) => {
+          if (event.key === 'Escape' && !menu.hidden) {
+            setMenu(false);
+            menuButton.focus();
+          }
+        });
+        menu.addEventListener('click', (event) => {
+          if (event.target.closest('a')) setMenu(false);
+        });
+      }
+    </script>
     <script src="/board.js" type="module"></script>
   </body>
 </html>
