@@ -1180,6 +1180,7 @@ main.wrap {
 }
 
 .job {
+  display: block;
   border: none;
   padding: 0;
   background: none;
