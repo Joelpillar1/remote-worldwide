@@ -16,6 +16,14 @@ const sideSavedCount = document.querySelector('#side-saved-count');
 const sideAppliedCount = document.querySelector('#side-applied-count');
 const sideSavedEmpty = document.querySelector('#side-saved-empty');
 const sideAppliedEmpty = document.querySelector('#side-applied-empty');
+const sideSavedPager = document.querySelector('#side-saved-pager');
+const sideAppliedPager = document.querySelector('#side-applied-pager');
+const sideSavedPrev = document.querySelector('#side-saved-prev');
+const sideSavedNext = document.querySelector('#side-saved-next');
+const sideSavedStatus = document.querySelector('#side-saved-status');
+const sideAppliedPrev = document.querySelector('#side-applied-prev');
+const sideAppliedNext = document.querySelector('#side-applied-next');
+const sideAppliedStatus = document.querySelector('#side-applied-status');
 
 const state = {
   q: '',
@@ -49,6 +57,9 @@ function writeIds(key, set) {
 const saved = readIds(SAVED_KEY);
 const applied = readIds(APPLIED_KEY);
 let savedOnly = false;
+
+const jobCache = new Map();
+const SIDE_PAGE = 5;
 
 const params = new URLSearchParams(location.search);
 state.q = params.get('q') ?? '';
@@ -229,6 +240,8 @@ function logo(company) {
 }
 
 function jobItem(job) {
+  jobCache.set(job.id, job);
+
   const item = document.createElement('li');
   item.className = 'job';
   item.dataset.id = job.id;
@@ -273,32 +286,55 @@ function jobItem(job) {
     </div>`;
 
   const saveButton = item.querySelector('.job-save');
-  saveButton.addEventListener('click', () => {
-    const nextSaved = !saved.has(job.id);
-    if (nextSaved) saved.add(job.id);
-    else saved.delete(job.id);
-    writeIds(SAVED_KEY, saved);
-
-    const nextLabel = nextSaved ? `Remove saved role: ${job.title}` : `Save role: ${job.title}`;
-    saveButton.setAttribute('aria-pressed', String(nextSaved));
-    saveButton.setAttribute('aria-label', nextLabel);
-    saveButton.setAttribute('title', nextLabel);
-    updateSaved();
-    renderSidebar();
-
-    if (savedOnly && !nextSaved) load({ reset: true });
-  });
+  saveButton.addEventListener('click', () => toggleSaved(job.id));
 
   const appliedBox = item.querySelector('.job-applied input');
-  appliedBox.addEventListener('change', () => {
-    if (appliedBox.checked) applied.add(job.id);
-    else applied.delete(job.id);
-    writeIds(APPLIED_KEY, applied);
-    updateApplied();
-    renderSidebar();
-  });
+  appliedBox.addEventListener('change', () => setApplied(job.id, appliedBox.checked));
 
   return item;
+}
+
+// The same role can show in the main list and in the sidebar. Paint every
+// copy from one place so the save button and the Applied box always agree.
+function syncCards(id) {
+  const isSaved = saved.has(id);
+  const isApplied = applied.has(id);
+  const title = jobCache.get(id)?.title ?? '';
+  const saveLabel = isSaved ? `Remove saved role: ${title}` : `Save role: ${title}`;
+
+  for (const card of document.querySelectorAll(`.job[data-id="${CSS.escape(id)}"]`)) {
+    const button = card.querySelector('.job-save');
+    if (button) {
+      button.setAttribute('aria-pressed', String(isSaved));
+      button.setAttribute('aria-label', saveLabel);
+      button.setAttribute('title', saveLabel);
+    }
+    const box = card.querySelector('.job-applied input');
+    if (box) box.checked = isApplied;
+  }
+}
+
+function toggleSaved(id) {
+  const nextSaved = !saved.has(id);
+  if (nextSaved) saved.add(id);
+  else saved.delete(id);
+  writeIds(SAVED_KEY, saved);
+
+  syncCards(id);
+  updateSaved();
+  renderSide('saved');
+
+  if (savedOnly) load({ reset: true });
+}
+
+function setApplied(id, value) {
+  if (value) applied.add(id);
+  else applied.delete(id);
+  writeIds(APPLIED_KEY, applied);
+
+  syncCards(id);
+  updateApplied();
+  renderSide('applied');
 }
 
 function updateSaved() {
@@ -312,29 +348,93 @@ function updateApplied() {
   sideAppliedCount.textContent = String(applied.size);
 }
 
-async function renderSidebar() {
-  async function fill(list, emptyEl, ids) {
-    list.innerHTML = '';
-    if (ids.length === 0) {
-      emptyEl.hidden = false;
-      return;
-    }
-    emptyEl.hidden = true;
-    try {
-      const response = await fetch(`/api/jobs?ids=${ids.slice(0, 40).join(',')}&limit=40`);
+const sides = {
+  saved: {
+    ids: () => [...saved],
+    list: sideSavedList,
+    empty: sideSavedEmpty,
+    pager: sideSavedPager,
+    prev: sideSavedPrev,
+    next: sideSavedNext,
+    status: sideSavedStatus,
+    emptyText: 'No saved roles yet.',
+    page: 0,
+    token: 0,
+  },
+  applied: {
+    ids: () => [...applied],
+    list: sideAppliedList,
+    empty: sideAppliedEmpty,
+    pager: sideAppliedPager,
+    prev: sideAppliedPrev,
+    next: sideAppliedNext,
+    status: sideAppliedStatus,
+    emptyText: 'No applied roles yet.',
+    page: 0,
+    token: 0,
+  },
+};
+
+async function ensureJobs(ids) {
+  const missing = ids.filter((id) => !jobCache.has(id));
+  try {
+    for (let index = 0; index < missing.length; index += 40) {
+      const chunk = missing.slice(index, index + 40);
+      const response = await fetch(`/api/jobs?ids=${chunk.map(encodeURIComponent).join(',')}&limit=40`);
       if (!response.ok) throw new Error('jobs request failed');
       const data = await response.json();
-      for (const job of data.jobs) list.append(jobItem(job));
-    } catch {
-      emptyEl.hidden = false;
-      emptyEl.textContent = 'Could not load.';
+      for (const job of data.jobs) jobCache.set(job.id, job);
     }
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+function paintSide(side, ids) {
+  side.list.innerHTML = '';
+  for (const id of ids) {
+    const job = jobCache.get(id);
+    if (job) side.list.append(jobItem(job));
+  }
+}
+
+async function renderSide(name) {
+  const side = sides[name];
+  const ids = side.ids();
+  const pages = Math.max(1, Math.ceil(ids.length / SIDE_PAGE));
+  side.page = Math.min(side.page, pages - 1);
+
+  side.empty.textContent = side.emptyText;
+  side.empty.hidden = ids.length > 0;
+  side.pager.hidden = ids.length <= SIDE_PAGE;
+  side.status.textContent = `Page ${side.page + 1} of ${pages}`;
+  side.prev.disabled = side.page <= 0;
+  side.next.disabled = side.page >= pages - 1;
+
+  const pageIds = ids.slice(side.page * SIDE_PAGE, (side.page + 1) * SIDE_PAGE);
+  const token = (side.token += 1);
+  side.list.innerHTML = '';
+
+  if (pageIds.length === 0) return;
+
+  if (pageIds.every((id) => jobCache.has(id))) {
+    paintSide(side, pageIds);
+    return;
   }
 
-  await Promise.all([
-    fill(sideSavedList, sideSavedEmpty, [...saved]),
-    fill(sideAppliedList, sideAppliedEmpty, [...applied]),
-  ]);
+  side.list.innerHTML = '<li class="side-loading">Loading…</li>';
+  const ok = await ensureJobs(pageIds);
+  if (token !== side.token) return;
+
+  if (!ok) {
+    side.list.innerHTML = '';
+    side.empty.textContent = 'Could not load.';
+    side.empty.hidden = false;
+    return;
+  }
+
+  paintSide(side, pageIds);
 }
 
 function skeletons(count) {
@@ -443,6 +543,26 @@ searchInput.addEventListener('input', () => {
   }, 250);
 });
 
+sideSavedPrev.addEventListener('click', () => {
+  sides.saved.page -= 1;
+  renderSide('saved');
+});
+
+sideSavedNext.addEventListener('click', () => {
+  sides.saved.page += 1;
+  renderSide('saved');
+});
+
+sideAppliedPrev.addEventListener('click', () => {
+  sides.applied.page -= 1;
+  renderSide('applied');
+});
+
+sideAppliedNext.addEventListener('click', () => {
+  sides.applied.page += 1;
+  renderSide('applied');
+});
+
 savedToggle.addEventListener('click', () => {
   savedOnly = !savedOnly;
   updateSaved();
@@ -474,7 +594,8 @@ updateApplied();
 skeletons(5);
 load({ reset: true });
 loadFilters();
-renderSidebar();
+renderSide('saved');
+renderSide('applied');
 
 fetch('/api/stats')
   .then((response) => (response.ok ? response.json() : null))

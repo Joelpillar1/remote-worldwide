@@ -1430,12 +1430,59 @@ main.wrap {
   padding: 8px 0;
 }
 
-.side-list:empty + .side-empty {
-  display: block;
+.side-empty[hidden] {
+  display: none;
 }
 
-.side-list:not(:empty) + .side-empty {
+.side-loading {
+  padding: 16px 0;
+  color: var(--color-muted);
+  font-size: 13.5px;
+  text-align: center;
+}
+
+.side-pager {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--color-line);
+}
+
+.side-pager[hidden] {
   display: none;
+}
+
+.side-page {
+  height: 28px;
+  padding: 0 12px;
+  border: 1px solid var(--color-line-strong);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--color-ink-soft);
+  font: inherit;
+  font-size: 12.5px;
+  cursor: pointer;
+  transition: color var(--speed) var(--ease), border-color var(--speed) var(--ease);
+}
+
+.side-page:hover:not(:disabled) {
+  color: var(--color-ink);
+  border-color: var(--color-ink-soft);
+}
+
+.side-page:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.side-page-status {
+  color: var(--color-muted);
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 
 @media (max-width: 960px) {
