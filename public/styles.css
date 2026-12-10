@@ -1311,3 +1311,144 @@ main.wrap {
     gap: 10px;
   }
 }
+
+/* dashboard: saved/applied sidebar */
+
+.board-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: 24px;
+  align-items: start;
+}
+
+.board-main {
+  min-width: 0;
+}
+
+.board-side {
+  position: sticky;
+  top: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.side-card {
+  padding: 16px;
+  border: 1px solid var(--color-line);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.62);
+}
+
+.side-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.side-head h2 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--color-ink);
+}
+
+.side-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  height: 24px;
+  padding: 0 8px;
+  border-radius: 999px;
+  background: var(--color-line);
+  color: var(--color-muted);
+  font-size: 12.5px;
+  font-weight: 500;
+}
+
+.side-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.side-list .job {
+  display: block;
+}
+
+.side-list .job-card {
+  grid-template-columns: 40px minmax(0, 1fr);
+  gap: 12px;
+  padding: 12px;
+  border-radius: 14px;
+}
+
+.side-list .job-card .job-logo,
+.side-list .job-card .monogram {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  font-size: 13px;
+}
+
+.side-list .job-body .job-title {
+  font-size: 14px;
+  -webkit-line-clamp: 2;
+}
+
+.side-list .job-body .job-meta {
+  font-size: 12.5px;
+}
+
+.side-list .job-foot {
+  font-size: 12.5px;
+  margin-top: 4px;
+}
+
+.side-list .job-card .job-actions {
+  gap: 8px;
+  padding-top: 8px;
+}
+
+.side-list .job-card .job-apply {
+  height: 30px;
+  padding: 0 12px;
+  font-size: 13px;
+}
+
+.side-empty {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 13.5px;
+  text-align: center;
+  padding: 8px 0;
+}
+
+.side-list:empty + .side-empty {
+  display: block;
+}
+
+.side-list:not(:empty) + .side-empty {
+  display: none;
+}
+
+@media (max-width: 960px) {
+  .board-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .board-side {
+    position: static;
+    order: 2;
+  }
+
+  .board-main {
+    order: 1;
+  }
+}

@@ -34,6 +34,8 @@
     </header>
 
     <main class="wrap dash-main">
+      <div class="board-layout">
+        <section class="board-main">
       <div class="board-bar">
         <p class="board-meta">
           <span id="result-count">Loading…</span>
@@ -110,6 +112,28 @@
       </p>
       <div class="more" id="more" hidden>
         <button class="btn btn-ghost" type="button" id="more-button">Show more roles</button>
+      </div>
+        </section>
+
+        <aside class="board-side" aria-label="Saved and applied roles">
+          <div class="side-card">
+            <div class="side-head">
+              <h2>Saved</h2>
+              <span class="side-count" id="side-saved-count">0</span>
+            </div>
+            <ul class="side-list" id="side-saved"></ul>
+            <p class="side-empty" id="side-saved-empty">No saved roles yet.</p>
+          </div>
+
+          <div class="side-card">
+            <div class="side-head">
+              <h2>Applied</h2>
+              <span class="side-count" id="side-applied-count">0</span>
+            </div>
+            <ul class="side-list" id="side-applied"></ul>
+            <p class="side-empty" id="side-applied-empty">No applied roles yet.</p>
+          </div>
+        </aside>
       </div>
     </main>
 

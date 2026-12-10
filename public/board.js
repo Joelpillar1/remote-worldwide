@@ -10,6 +10,12 @@ const updatedLabel = document.querySelector('#result-updated');
 const emptyBox = document.querySelector('#empty');
 const moreBox = document.querySelector('#more');
 const moreButton = document.querySelector('#more-button');
+const sideSavedList = document.querySelector('#side-saved');
+const sideAppliedList = document.querySelector('#side-applied');
+const sideSavedCount = document.querySelector('#side-saved-count');
+const sideAppliedCount = document.querySelector('#side-applied-count');
+const sideSavedEmpty = document.querySelector('#side-saved-empty');
+const sideAppliedEmpty = document.querySelector('#side-applied-empty');
 
 const state = {
   q: '',
@@ -278,6 +284,7 @@ function jobItem(job) {
     saveButton.setAttribute('aria-label', nextLabel);
     saveButton.setAttribute('title', nextLabel);
     updateSaved();
+    renderSidebar();
 
     if (savedOnly && !nextSaved) load({ reset: true });
   });
@@ -287,6 +294,8 @@ function jobItem(job) {
     if (appliedBox.checked) applied.add(job.id);
     else applied.delete(job.id);
     writeIds(APPLIED_KEY, applied);
+    updateApplied();
+    renderSidebar();
   });
 
   return item;
@@ -294,8 +303,38 @@ function jobItem(job) {
 
 function updateSaved() {
   savedCount.textContent = String(saved.size);
+  sideSavedCount.textContent = String(saved.size);
   savedToggle.hidden = saved.size === 0 && !savedOnly;
   savedToggle.setAttribute('aria-pressed', String(savedOnly));
+}
+
+function updateApplied() {
+  sideAppliedCount.textContent = String(applied.size);
+}
+
+async function renderSidebar() {
+  async function fill(list, emptyEl, ids) {
+    list.innerHTML = '';
+    if (ids.length === 0) {
+      emptyEl.hidden = false;
+      return;
+    }
+    emptyEl.hidden = true;
+    try {
+      const response = await fetch(`/api/jobs?ids=${ids.slice(0, 40).join(',')}&limit=40`);
+      if (!response.ok) throw new Error('jobs request failed');
+      const data = await response.json();
+      for (const job of data.jobs) list.append(jobItem(job));
+    } catch {
+      emptyEl.hidden = false;
+      emptyEl.textContent = 'Could not load.';
+    }
+  }
+
+  await Promise.all([
+    fill(sideSavedList, sideSavedEmpty, [...saved]),
+    fill(sideAppliedList, sideAppliedEmpty, [...applied]),
+  ]);
 }
 
 function skeletons(count) {
@@ -431,9 +470,11 @@ moreButton.addEventListener('click', () => {
 
 syncControls();
 updateSaved();
+updateApplied();
 skeletons(5);
 load({ reset: true });
 loadFilters();
+renderSidebar();
 
 fetch('/api/stats')
   .then((response) => (response.ok ? response.json() : null))
