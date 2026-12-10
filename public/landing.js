@@ -106,29 +106,39 @@ async function fillStats() {
 
 /* fresh roles and picks */
 
-function seatItem(job) {
-  const item = document.createElement('li');
-  item.className = 'lp-seat';
-  const meta = [job.company.name];
-  if (job.department) meta.push(job.department);
-  const seen = timeAgo(job.postedAt);
-  if (seen) meta.push(seen);
+const FRESH_COUNT = 10;
 
+/** A role card with the company blurred out: title, salary and place only. */
+function freshCard(role, index) {
+  const item = document.createElement('li');
+  item.className = 'lp-fresh';
+  item.style.setProperty('--fresh-tint', String(index % 5));
   item.innerHTML = `
-    <span class="lp-seat-tag">Open · Worldwide</span>
-    <a class="lp-seat-link" href="${escapeHtml(job.url)}" target="_blank" rel="noopener noreferrer">
-      <span class="lp-seat-logo${job.company.logo ? '' : ' is-mono'}">${
-        job.company.logo ? logoImage(job.company, 30) : escapeHtml(initials(job.company.name))
-      }</span>
-      <span class="lp-seat-body">
-        <span class="lp-seat-title">${escapeHtml(job.title)}</span>
-        <span class="lp-seat-meta">${meta.map(escapeHtml).join(' · ')}</span>
+    <span class="lp-fresh-logo" aria-hidden="true"></span>
+    <span class="lp-fresh-body">
+      <span class="lp-fresh-company" aria-hidden="true"></span>
+      <span class="lp-fresh-title">${escapeHtml(role.title)}</span>
+      <span class="lp-fresh-meta">
+        ${role.salary ? `<span class="lp-fresh-salary">${escapeHtml(role.salary)}</span>` : ''}
+        <span class="lp-fresh-remote">Remote · Worldwide</span>
       </span>
-      <span class="lp-round-arrow" aria-hidden="true">
-        <svg viewBox="0 0 16 16" fill="none"><path d="M2.5 8h10M8.5 3.5 13 8l-4.5 4.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" /></svg>
-      </span>
-    </a>`;
+    </span>
+    <span class="visually-hidden">Company hidden</span>`;
   return item;
+}
+
+async function fillFresh() {
+  const list = $('#fresh-list');
+  if (!list) return;
+  try {
+    const data = await getJSON('/fresh.json');
+    const roles = (data.roles ?? []).slice(0, FRESH_COUNT);
+    if (!roles.length) throw new Error('no roles');
+    list.replaceChildren(...roles.map(freshCard));
+  } catch {
+    const section = $('#fresh');
+    if (section) section.hidden = true;
+  }
 }
 
 function pickItem(job) {
@@ -152,24 +162,6 @@ function pickItem(job) {
       </span>
     </a>`;
   return item;
-}
-
-function fallbackSeats() {
-  const list = $('#seat-list');
-  list.innerHTML = `
-    <li class="lp-seat">
-      <span class="lp-seat-tag">Board</span>
-      <a class="lp-seat-link" href="/dashboard">
-        <span class="lp-seat-logo is-mono" aria-hidden="true">—</span>
-        <span class="lp-seat-body">
-          <span class="lp-seat-title">Open the full board</span>
-          <span class="lp-seat-meta">The roles could not load here. The board has them.</span>
-        </span>
-        <span class="lp-round-arrow" aria-hidden="true">
-          <svg viewBox="0 0 16 16" fill="none"><path d="M2.5 8h10M8.5 3.5 13 8l-4.5 4.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" /></svg>
-        </span>
-      </a>
-    </li>`;
 }
 
 const PICK_PAGE = 25;
@@ -245,19 +237,17 @@ function watchPicks() {
   pickObserver.observe(sentinel);
 }
 
-async function fillRoles() {
+async function fillPicks() {
   try {
     const data = await getJSON(`/api/jobs?limit=${PICK_PAGE}`);
     const jobs = data.jobs ?? [];
     if (!jobs.length) throw new Error('no jobs');
-    $('#seat-list').replaceChildren(...jobs.slice(0, 3).map(seatItem));
-    appendPicks(jobs.slice(3));
+    appendPicks(jobs);
     pickOffset = jobs.length;
     pickTotal = typeof data.total === 'number' ? data.total : jobs.length;
     if (data.next === null) endPicks();
     else watchPicks();
   } catch {
-    fallbackSeats();
     setPickStatus('The roles could not load here. The board has them.');
   }
 }
@@ -338,7 +328,8 @@ async function fillTeams() {
 
 fillLogos();
 fillStats();
-fillRoles();
+fillFresh();
+fillPicks();
 fillTeams();
 
 /* The picks keep loading while the page scrolls down. */

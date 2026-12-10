@@ -1,0 +1,65 @@
+{
+  "updatedAt": "2026-12-10T08:51:58.786Z",
+  "roles": [
+    {
+      "title": "Senior Finance Engineer",
+      "salary": "$137K – $221K",
+      "department": "Finance",
+      "postedAt": "2026-12-08T20:41:06.334+00:00"
+    },
+    {
+      "title": "Head of Global Campaigns",
+      "salary": "$220K – $275K",
+      "department": "Revenue Marketing",
+      "postedAt": "2026-12-04T15:02:00-05:00"
+    },
+    {
+      "title": "Enterprise Account Executive",
+      "salary": "$350K – $380K",
+      "department": "Sales",
+      "postedAt": "2026-12-04T14:24:15-05:00"
+    },
+    {
+      "title": "Head of Developer GTM",
+      "salary": "$286K – $393K",
+      "department": "Developer Relations",
+      "postedAt": "2026-12-04T14:24:15-05:00"
+    },
+    {
+      "title": "Head of Procurement",
+      "salary": "$161K – $260K",
+      "department": "Finance",
+      "postedAt": "2026-11-24T19:46:58.979+00:00"
+    },
+    {
+      "title": "Engineering Manager, Growth",
+      "salary": "$179K – $235K",
+      "department": "Engineering",
+      "postedAt": "2026-11-03T22:07:05.805+00:00"
+    },
+    {
+      "title": "Lead Security Engineer",
+      "salary": "$171K – $223K",
+      "department": "Engineering",
+      "postedAt": "2026-10-29T21:32:06.610+00:00"
+    },
+    {
+      "title": "Head of Product, Conversations",
+      "salary": "$263K – $290K",
+      "department": "Experience",
+      "postedAt": "2026-08-12T14:44:33.662+00:00"
+    },
+    {
+      "title": "Principal Product Manager",
+      "salary": "$250K – $300K",
+      "department": "Product",
+      "postedAt": "2026-05-12T20:10:00.222+00:00"
+    },
+    {
+      "title": "Principal, GTM Automation, RevOps.",
+      "salary": "$184K – $230K",
+      "department": "Sales Ops",
+      "postedAt": "2026-12-04T14:24:15-05:00"
+    }
+  ]
+}
