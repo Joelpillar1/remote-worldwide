@@ -1,0 +1,188 @@
+/**
+ * Reads each company's own career page and keeps only roles that are open
+ * worldwide. Runs on your machine, not on Cloudflare.
+ *
+ *   node scripts/crawl.mjs              # remote database
+ *   node scripts/crawl.mjs --local      # local database
+ *   node scripts/crawl.mjs --company=linear
+ */
+import { connect, sql } from './lib/d1.mjs';
+import { getSource } from './sources/index.mjs';
+import { isWorldwide, locationLabel, titleNamesPlace } from './lib/locations.mjs';
+
+const args = process.argv.slice(2);
+const target = args.includes('--local') ? '--local' : '--remote';
+const onlyCompany = args.find((arg) => arg.startsWith('--company='))?.split('=')[1];
+
+// Fetching is parallel. Database writes take turns, so no two CLI calls collide.
+const CONCURRENCY = 3;
+const db = connect(target);
+
+let dbLock = Promise.resolve();
+function withDatabase(task) {
+  const next = dbLock.then(task, task);
+  dbLock = next.then(
+    () => {},
+    () => {},
+  );
+  return next;
+}
+
+const runStart = (await db.query("SELECT datetime('now') AS t"))[0].t;
+const runId = (
+  await db.query(`INSERT INTO runs (started_at) VALUES (${sql(runStart)}) RETURNING id`)
+)[0].id;
+
+const companies = await db.query(
+  `SELECT id, name, source, slug FROM companies WHERE active = 1${
+    onlyCompany ? ` AND id = ${sql(onlyCompany)}` : ''
+  } ORDER BY id`,
+);
+
+if (companies.length === 0) {
+  console.log('No active companies. Run "npm run seed" first.');
+  process.exit(0);
+}
+
+console.log(`Checking ${companies.length} career pages on the ${target.replace('--', '')} database...\n`);
+
+const totals = { seen: 0, kept: 0, added: 0, closed: 0, ok: 0 };
+let cursor = 0;
+
+async function save(company, jobs, kept) {
+  return withDatabase(async () => {
+    const existing = new Set(
+      (await db.query(`SELECT id FROM jobs WHERE company_id = ${sql(company.id)}`)).map(
+        (row) => row.id,
+      ),
+    );
+
+    let added = 0;
+    const statements = [];
+
+    for (const job of kept) {
+      if (!existing.has(job.id)) added += 1;
+      statements.push(`INSERT INTO jobs
+  (id, company_id, title, location, url, department, employment_type, posted_at, first_seen_at, last_seen_at, is_active)
+VALUES (${[
+        job.id,
+        company.id,
+        job.title,
+        locationLabel(job.locations),
+        job.url,
+        job.department,
+        job.employmentType,
+        job.postedAt,
+        runStart,
+        runStart,
+        1,
+      ]
+        .map(sql)
+        .join(', ')})
+ON CONFLICT (id) DO UPDATE SET
+  title = excluded.title,
+  location = excluded.location,
+  url = excluded.url,
+  department = excluded.department,
+  employment_type = excluded.employment_type,
+  posted_at = excluded.posted_at,
+  last_seen_at = excluded.last_seen_at,
+  is_active = 1;`);
+    }
+
+    // Write the fresh roles first, so the close check only sees the leftovers.
+    if (statements.length > 0) await db.run(statements.join('\n'));
+
+    const closed = (
+      await db.query(
+        `SELECT count(*) AS n FROM jobs
+         WHERE company_id = ${sql(company.id)} AND is_active = 1 AND last_seen_at < ${sql(runStart)}`,
+      )
+    )[0].n;
+
+    const updates = [
+      `UPDATE jobs SET is_active = 0
+       WHERE company_id = ${sql(company.id)} AND is_active = 1 AND last_seen_at < ${sql(runStart)};`,
+      `UPDATE companies SET
+         job_count = (SELECT count(*) FROM jobs WHERE company_id = ${sql(company.id)} AND is_active = 1),
+         last_checked_at = ${sql(runStart)},
+         last_error = NULL
+       WHERE id = ${sql(company.id)};`,
+      `DELETE FROM discovery WHERE source = ${sql(company.source)} AND slug = ${sql(company.slug)} AND status = 'error';`,
+    ];
+
+    await db.run(updates.join('\n'));
+    return { added, closed, seen: jobs.length, kept: kept.length };
+  });
+}
+
+async function checkOne(company) {
+  try {
+    const adapter = getSource(company.source);
+    const jobs = await adapter.fetchJobs(company.slug);
+
+    // Drop roles whose title names a place, such as "Marketing - India".
+    const kept = jobs.filter(
+      (job) =>
+        !titleNamesPlace(job.title) &&
+        (job.locations.length === 0 || job.locations.every((place) => isWorldwide([place]))),
+    );
+
+    const result = await save(company, jobs, kept);
+
+    totals.seen += result.seen;
+    totals.kept += result.kept;
+    totals.added += result.added;
+    totals.closed += result.closed;
+    totals.ok += 1;
+
+    console.log(
+      `  ok   ${company.name.padEnd(14)} ${String(result.seen).padStart(4)} roles, ${String(result.kept).padStart(3)} worldwide (+${result.added} new, -${result.closed} closed)`,
+    );
+  } catch (error) {
+    const message = String(error.message ?? error).replace(/\s+/g, ' ').slice(0, 300);
+    await withDatabase(() =>
+      db.run(
+        `UPDATE companies SET last_checked_at = ${sql(runStart)}, last_error = ${sql(message)}
+         WHERE id = ${sql(company.id)};
+         INSERT INTO discovery (name, source, slug, url, status, note)
+         VALUES (${[company.name, company.source, company.slug, null, 'error', message].map(sql).join(', ')})
+         ON CONFLICT (source, slug) DO UPDATE SET
+           status = 'error', note = excluded.note, found_at = datetime('now');`,
+      ),
+    ).catch(() => {});
+    console.log(`  fail ${company.name.padEnd(14)} ${message}`);
+  }
+}
+
+async function worker() {
+  while (cursor < companies.length) {
+    const company = companies[cursor];
+    cursor += 1;
+    await checkOne(company);
+  }
+}
+
+await Promise.all(Array.from({ length: CONCURRENCY }, worker));
+
+await withDatabase(() =>
+  db.run(
+    `UPDATE runs SET
+       finished_at = datetime('now'),
+       companies_read = ${companies.length},
+       companies_ok = ${totals.ok},
+       jobs_seen = ${totals.seen},
+       jobs_kept = ${totals.kept},
+       jobs_added = ${totals.added},
+       jobs_closed = ${totals.closed}
+     WHERE id = ${runId};
+     INSERT INTO settings (key, value, updated_at) VALUES
+       ('last_crawled_at', ${sql(runStart)}, datetime('now')),
+       ('last_run_id', ${sql(String(runId))}, datetime('now'))
+     ON CONFLICT (key) DO UPDATE SET value = excluded.value, updated_at = datetime('now');`,
+  ),
+);
+
+console.log(
+  `\nDone. ${totals.ok}/${companies.length} pages read, ${totals.kept} worldwide roles, ${totals.added} new, ${totals.closed} closed.`,
+);

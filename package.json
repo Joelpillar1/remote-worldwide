@@ -1,0 +1,24 @@
+{
+  "name": "remote-worldwide",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "typecheck": "tsc --noEmit",
+    "db:local": "wrangler d1 execute DB --local --file=./schema.sql",
+    "db:remote": "wrangler d1 execute DB --remote --file=./schema.sql",
+    "seed": "node scripts/seed.mjs --remote",
+    "seed:local": "node scripts/seed.mjs --local",
+    "crawl": "node scripts/crawl.mjs --remote",
+    "crawl:local": "node scripts/crawl.mjs --local",
+    "snapshot": "node scripts/snapshot.mjs",
+    "discover": "node scripts/discover.mjs --remote"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20250906.0",
+    "typescript": "^5.9.2",
+    "wrangler": "^4.35.0"
+  }
+}

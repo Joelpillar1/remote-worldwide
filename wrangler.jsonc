@@ -1,0 +1,21 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "remote-worldwide",
+  "main": "src/index.ts",
+  "compatibility_date": "2025-11-01",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "remote-worldwide",
+      "database_id": "1ad50dc8-a5b9-4033-b3a0-9cbd0532791f"
+    }
+  ],
+  "observability": {
+    "enabled": true
+  }
+}

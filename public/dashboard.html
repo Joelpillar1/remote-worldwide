@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Job board — Remote Worldwide</title>
+    <meta
+      name="description"
+      content="Remote roles with no country attached. Read straight from companies' own career pages."
+    />
+    <meta name="theme-color" content="#fbfaf7" />
+    <link rel="preload" href="/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23b0461f'/%3E%3C/svg%3E" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="wordmark" href="/"><span class="dot" aria-hidden="true"></span>Remote Worldwide</a>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <div class="board-bar">
+        <p class="board-meta">
+          <span id="result-count">Loading…</span>
+          <span id="result-updated"></span>
+        </p>
+      </div>
+
+      <div class="toolbar">
+        <div class="search">
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <circle cx="9" cy="9" r="6.2" stroke="currentColor" stroke-width="1.7" />
+            <path d="m13.6 13.6 4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+          </svg>
+          <label class="visually-hidden" for="search">Search roles</label>
+          <input
+            id="search"
+            type="search"
+            placeholder="Search role, company or team"
+            autocomplete="off"
+            spellcheck="false"
+          />
+        </div>
+
+        <div class="controls">
+          <div class="field" data-dropdown="company">
+            <span class="field-label" id="company-label">Company</span>
+            <div class="dropdown">
+              <button
+                class="dropdown-button"
+                type="button"
+                aria-haspopup="listbox"
+                aria-expanded="false"
+                aria-labelledby="company-label company-value"
+              >
+                <span class="value" id="company-value">All companies</span>
+                <svg viewBox="0 0 12 8" fill="none" aria-hidden="true">
+                  <path d="m1 1.5 5 5 5-5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </button>
+              <ul class="dropdown-menu" role="listbox" aria-labelledby="company-label" hidden></ul>
+            </div>
+          </div>
+
+          <div class="field" data-dropdown="team">
+            <span class="field-label" id="team-label">Team</span>
+            <div class="dropdown">
+              <button
+                class="dropdown-button"
+                type="button"
+                aria-haspopup="listbox"
+                aria-expanded="false"
+                aria-labelledby="team-label team-value"
+              >
+                <span class="value" id="team-value">All teams</span>
+                <svg viewBox="0 0 12 8" fill="none" aria-hidden="true">
+                  <path d="m1 1.5 5 5 5-5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </button>
+              <ul class="dropdown-menu" role="listbox" aria-labelledby="team-label" hidden></ul>
+            </div>
+          </div>
+
+          <button class="clear" type="button" id="saved-toggle" aria-pressed="false" hidden>
+            Saved <span id="saved-count">0</span>
+          </button>
+          <button class="clear" type="button" id="clear-filters" hidden>Clear filters</button>
+        </div>
+      </div>
+
+      <ul class="jobs" id="jobs"></ul>
+      <p class="empty" id="empty" hidden>
+        <strong>No roles match that.</strong>
+        Try a shorter word, or clear the filter.
+      </p>
+      <div class="more" id="more" hidden>
+        <button class="btn btn-ghost" type="button" id="more-button">Show more roles</button>
+      </div>
+    </main>
+
+    <script src="/board.js" type="module"></script>
+  </body>
+</html>

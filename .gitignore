@@ -1,7 +1,8 @@
-# deps and build output
-worker/node_modules/
-worker/.wrangler/
-worker/.dev.vars
-worker/seed.sql
+node_modules/
+.wrangler/
+.dev.vars
+.env
 *.log
 .DS_Store
+tmp/
+/freebuff-sites-build/
