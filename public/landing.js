@@ -1,3 +1,5 @@
+import { initSignin, openSignin } from './auth.js';
+
 const $ = (selector) => document.querySelector(selector);
 
 const menuButton = $('#menu-button');
@@ -111,19 +113,21 @@ const FRESH_COUNT = 10;
 /** A role card with the company blurred out: title, salary and place only. */
 function freshCard(role, index) {
   const item = document.createElement('li');
-  item.className = 'lp-fresh';
+  item.className = 'lp-fresh-item';
   item.style.setProperty('--fresh-tint', String(index % 5));
   item.innerHTML = `
-    <span class="lp-fresh-logo" aria-hidden="true"></span>
-    <span class="lp-fresh-body">
-      <span class="lp-fresh-company" aria-hidden="true"></span>
-      <span class="lp-fresh-title">${escapeHtml(role.title)}</span>
-      <span class="lp-fresh-meta">
-        ${role.salary ? `<span class="lp-fresh-salary">${escapeHtml(role.salary)}</span>` : ''}
-        <span class="lp-fresh-remote">Remote · Worldwide</span>
+    <button class="lp-fresh" type="button" aria-label="${escapeHtml(role.title)}. Sign in to see the company.">
+      <span class="lp-fresh-logo" aria-hidden="true"></span>
+      <span class="lp-fresh-body">
+        <span class="lp-fresh-company" aria-hidden="true"></span>
+        <span class="lp-fresh-title">${escapeHtml(role.title)}</span>
+        <span class="lp-fresh-meta">
+          ${role.salary ? `<span class="lp-fresh-salary">${escapeHtml(role.salary)}</span>` : ''}
+          <span class="lp-fresh-remote">Remote · Worldwide</span>
+        </span>
       </span>
-    </span>
-    <span class="visually-hidden">Company hidden</span>`;
+      <span class="visually-hidden">Company hidden</span>
+    </button>`;
   return item;
 }
 
@@ -331,6 +335,12 @@ fillStats();
 fillFresh();
 fillPicks();
 fillTeams();
+initSignin();
+
+/* Every fresh role opens the Google sign-in modal. */
+document.addEventListener('click', (event) => {
+  if (event.target.closest('#fresh-list .lp-fresh')) openSignin();
+});
 
 /* The picks keep loading while the page scrolls down. */
 document.addEventListener('visibilitychange', () => {

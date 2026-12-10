@@ -519,15 +519,37 @@ body.landing ::selection {
   list-style: none;
 }
 
+.lp-fresh-item {
+  min-width: 0;
+}
+
 .lp-fresh {
   display: grid;
   grid-template-columns: 56px minmax(0, 1fr);
   align-items: center;
   gap: 16px;
+  width: 100%;
   padding: 16px 18px;
   border: 1px solid var(--lp-line);
   border-radius: 20px;
   background: rgba(255, 255, 255, 0.62);
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color var(--lp-speed) ease, background var(--lp-speed) ease,
+    box-shadow var(--lp-speed) ease, transform var(--lp-speed) ease;
+}
+
+.lp-fresh:hover {
+  border-color: #cfd8e6;
+  background: #fff;
+  box-shadow: var(--lp-shadow-soft);
+  transform: translateY(-1px);
+}
+
+.lp-fresh:active {
+  transform: translateY(0);
 }
 
 .lp-fresh-logo {
@@ -539,19 +561,19 @@ body.landing ::selection {
   opacity: 0.9;
 }
 
-.lp-fresh:nth-child(5n + 2) .lp-fresh-logo {
+.lp-fresh-item:nth-child(5n + 2) .lp-fresh-logo {
   background: linear-gradient(135deg, #dcefe2, #e6e0f8);
 }
 
-.lp-fresh:nth-child(5n + 3) .lp-fresh-logo {
+.lp-fresh-item:nth-child(5n + 3) .lp-fresh-logo {
   background: linear-gradient(135deg, #f9e3d3, #d9e6fb);
 }
 
-.lp-fresh:nth-child(5n + 4) .lp-fresh-logo {
+.lp-fresh-item:nth-child(5n + 4) .lp-fresh-logo {
   background: linear-gradient(135deg, #e6e0f8, #fbead9);
 }
 
-.lp-fresh:nth-child(5n + 5) .lp-fresh-logo {
+.lp-fresh-item:nth-child(5n + 5) .lp-fresh-logo {
   background: linear-gradient(135deg, #d9eaf8, #ede4da);
 }
 
@@ -570,11 +592,11 @@ body.landing ::selection {
   opacity: 0.75;
 }
 
-.lp-fresh:nth-child(3n + 2) .lp-fresh-company {
+.lp-fresh-item:nth-child(3n + 2) .lp-fresh-company {
   width: 64px;
 }
 
-.lp-fresh:nth-child(3n) .lp-fresh-company {
+.lp-fresh-item:nth-child(3n) .lp-fresh-company {
   width: 108px;
 }
 
@@ -618,6 +640,17 @@ body.landing ::selection {
   height: 6px;
   border-radius: 50%;
   background: #7fbd93;
+}
+
+.lp-fresh.is-loading {
+  cursor: default;
+}
+
+.lp-fresh.is-loading:hover {
+  border-color: var(--lp-line);
+  background: rgba(255, 255, 255, 0.62);
+  box-shadow: none;
+  transform: none;
 }
 
 .lp-fresh.is-loading .lp-fresh-logo {
@@ -1077,6 +1110,217 @@ body.landing ::selection {
   line-height: 1.6;
 }
 
+/* sign-in modal */
+
+body.lp-modal-open {
+  overflow: hidden;
+}
+
+.lp-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+}
+
+.lp-modal[hidden] {
+  display: none;
+}
+
+.lp-modal-veil {
+  position: absolute;
+  inset: 0;
+  background: rgba(24, 33, 48, 0.44);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+.lp-modal-card {
+  position: relative;
+  width: min(100%, 424px);
+  padding: 34px 30px 26px;
+  border-radius: 28px;
+  background: #fff;
+  box-shadow: 0 30px 70px rgba(20, 28, 42, 0.28);
+  text-align: center;
+  animation: lp-modal-in 200ms ease;
+}
+
+@keyframes lp-modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+}
+
+.lp-modal-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 1px solid var(--lp-line);
+  border-radius: 50%;
+  background: #fff;
+  color: var(--lp-soft);
+  cursor: pointer;
+  transition: background var(--lp-speed) ease;
+}
+
+.lp-modal-close:hover {
+  background: #f4f6fb;
+}
+
+.lp-modal-close svg {
+  width: 13px;
+  height: 13px;
+}
+
+.lp-modal-mark {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  margin: 0 auto 18px;
+  border-radius: 16px;
+  background: linear-gradient(150deg, #6aa5ff, #2f6bff 70%);
+  color: #fff;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.lp-modal-mark svg {
+  width: 28px;
+  height: 28px;
+}
+
+.lp-modal-card h2 {
+  font-size: clamp(1.4rem, 4vw, 1.62rem);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.lp-modal-copy {
+  margin-top: 10px;
+  color: var(--lp-soft);
+  font-size: 15px;
+  text-wrap: pretty;
+}
+
+.lp-google {
+  display: flex;
+  justify-content: center;
+  min-height: 44px;
+  margin-top: 24px;
+}
+
+.lp-google[hidden] {
+  display: none;
+}
+
+.lp-google iframe {
+  max-width: 100%;
+}
+
+.lp-modal-note {
+  margin-top: 12px;
+  color: #96622f;
+  font-size: 13.5px;
+  line-height: 1.45;
+}
+
+.lp-modal-note:empty {
+  display: none;
+}
+
+.lp-modal-user {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 22px;
+  padding: 12px 14px;
+  border: 1px solid var(--lp-line);
+  border-radius: 16px;
+  background: #f7f9fd;
+  text-align: left;
+}
+
+.lp-modal-user[hidden] {
+  display: none;
+}
+
+.lp-modal-user img {
+  width: 44px;
+  height: 44px;
+  flex: none;
+  border-radius: 50%;
+  background: #e6ebf4;
+  object-fit: cover;
+}
+
+.lp-modal-user span {
+  display: grid;
+  min-width: 0;
+}
+
+.lp-modal-user strong {
+  overflow: hidden;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lp-modal-user small {
+  overflow: hidden;
+  color: var(--lp-muted);
+  font-size: 12.5px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lp-modal-cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 14px;
+  padding: 13px 18px;
+  border-radius: 14px;
+  background: var(--lp-orange);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background var(--lp-speed) ease;
+}
+
+.lp-modal-cta[hidden] {
+  display: none;
+}
+
+.lp-modal-cta:hover {
+  background: var(--lp-orange-dark);
+}
+
+.lp-modal-fine {
+  margin-top: 16px;
+  color: var(--lp-muted);
+  font-size: 12.5px;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.lp-modal-fine[hidden] {
+  display: none;
+}
+
 /* focus */
 
 body.landing a:focus-visible,
@@ -1166,6 +1410,17 @@ body.landing input:focus-visible {
     gap: 13px;
     padding: 13px 14px;
     border-radius: 16px;
+  }
+
+  .lp-modal {
+    padding: 12px;
+    align-items: end;
+  }
+
+  .lp-modal-card {
+    width: 100%;
+    padding: 30px 20px 22px;
+    border-radius: 24px;
   }
 
   .lp-fresh-logo {
