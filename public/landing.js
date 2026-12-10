@@ -202,16 +202,93 @@ function fallbackSeats() {
     </li>`;
 }
 
+const PICK_PAGE = 25;
+let pickOffset = 0;
+let pickTotal = 0;
+let pickLoading = false;
+let pickDone = false;
+let pickObserver = null;
+
+function setPickStatus(text) {
+  const status = $('#pick-status');
+  if (status) status.textContent = text;
+}
+
+function appendPicks(jobs) {
+  const list = $('#pick-list');
+  if (!list || !jobs.length) return;
+  const fragment = document.createDocumentFragment();
+  for (const job of jobs) fragment.append(pickItem(job));
+  list.append(fragment);
+}
+
+function endPicks() {
+  pickDone = true;
+  if (pickObserver) {
+    pickObserver.disconnect();
+    pickObserver = null;
+  }
+  setPickStatus(
+    pickOffset > 0 ? `All ${pickTotal.toLocaleString()} ${pickTotal === 1 ? 'role' : 'roles'} on the board are listed here.` : '',
+  );
+}
+
+async function loadMorePicks() {
+  if (pickLoading || pickDone) return;
+  pickLoading = true;
+  setPickStatus('Reading more roles…');
+  const offset = pickOffset;
+  try {
+    const data = await getJSON(`/api/jobs?limit=${PICK_PAGE}&offset=${offset}`);
+    const jobs = data.jobs ?? [];
+    if (!jobs.length) {
+      endPicks();
+      return;
+    }
+    appendPicks(jobs);
+    pickOffset = offset + jobs.length;
+    if (typeof data.total === 'number') pickTotal = data.total;
+    if (data.next === null) endPicks();
+    else setPickStatus('');
+  } catch {
+    pickDone = true;
+    if (pickObserver) {
+      pickObserver.disconnect();
+      pickObserver = null;
+    }
+    setPickStatus('More roles could not load here. The full board has them.');
+  } finally {
+    pickLoading = false;
+  }
+}
+
+function watchPicks() {
+  const sentinel = $('#pick-sentinel');
+  if (!sentinel || typeof IntersectionObserver === 'undefined') return;
+  if (pickObserver) pickObserver.disconnect();
+  pickObserver = new IntersectionObserver(
+    (entries) => {
+      if (entries.some((entry) => entry.isIntersecting)) loadMorePicks();
+    },
+    { rootMargin: '600px 0px' },
+  );
+  pickObserver.observe(sentinel);
+}
+
 async function fillRoles() {
   try {
-    const data = await getJSON('/api/jobs?limit=6');
+    const data = await getJSON(`/api/jobs?limit=${PICK_PAGE}`);
     const jobs = data.jobs ?? [];
     if (!jobs.length) throw new Error('no jobs');
     $('#seat-list').replaceChildren(...jobs.slice(0, 3).map(seatItem));
-    const picks = jobs.length > 3 ? jobs.slice(3, 6) : jobs.slice(0, 3);
-    $('#pick-list').replaceChildren(...picks.map(pickItem));
+    appendPicks(jobs.slice(3));
+    pickOffset = jobs.length;
+    pickTotal = typeof data.total === 'number' ? data.total : jobs.length;
+    if (data.next === null) endPicks();
+    else watchPicks();
   } catch {
     fallbackSeats();
+    setPickStatus('The roles could not load here. The board has them.');
   }
 }
 
@@ -293,3 +370,8 @@ fillLogos();
 fillStats();
 fillRoles();
 fillTeams();
+
+/* The picks keep loading while the page scrolls down. */
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible' && pickOffset > 0 && !pickDone) watchPicks();
+});

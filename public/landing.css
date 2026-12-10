@@ -924,6 +924,28 @@ a.lp-seat-link:hover .lp-round-arrow {
   color: #93a0b4;
 }
 
+.lp-pick-more {
+  position: relative;
+  padding-top: 1px;
+}
+
+.lp-sentinel {
+  display: block;
+  height: 1px;
+}
+
+.lp-pick-status {
+  min-height: 22px;
+  margin-top: 18px;
+  color: var(--lp-muted);
+  font-size: 13.5px;
+  text-align: center;
+}
+
+.lp-pick-status:empty {
+  display: none;
+}
+
 .lp-text-link {
   display: inline-flex;
   align-items: center;
