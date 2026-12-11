@@ -670,13 +670,6 @@ body.landing ::selection {
   border: 1px solid var(--lp-line);
 }
 
-.lp-pick-logo.is-mono {
-  color: #56637a;
-  font-size: 12px;
-  font-weight: 500;
-  letter-spacing: 0.02em;
-}
-
 .lp-round-arrow {
   display: grid;
   place-items: center;
@@ -840,186 +833,10 @@ body.landing ::selection {
   font-size: 14px;
 }
 
-/* picks */
-
-.lp-picks-head {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: end;
-  gap: 26px 40px;
-}
-
-.lp-picks-head .lp-sub {
-  max-width: 34ch;
-}
-
-.lp-stats {
-  display: flex;
-  gap: 34px;
-  margin: 0;
-}
-
-.lp-stats div + div {
-  padding-left: 34px;
-  border-left: 1px solid #d3d9e3;
-}
-
-.lp-stats dt {
-  margin-top: 2px;
-  color: var(--lp-muted);
-  font-size: 13.5px;
-}
-
-.lp-stats dd {
-  margin: 0;
-  color: var(--lp-ink);
-  font-size: clamp(1.9rem, 4vw, 2.6rem);
-  font-weight: 500;
-  line-height: 1;
-  letter-spacing: -0.04em;
-  font-variant-numeric: tabular-nums;
-}
-
-.lp-pick-list {
-  padding: 0;
-  margin: 32px 0 0;
-  list-style: none;
-  border-top: 1px solid var(--lp-line);
-}
-
-.lp-pick {
-  border-bottom: 1px solid var(--lp-line);
-}
-
-.lp-pick a {
-  display: grid;
-  grid-template-columns: 40px minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 14px;
-  padding: 16px 6px;
-  transition: background var(--lp-speed) ease;
-}
-
-.lp-pick a:hover {
-  background: rgba(255, 255, 255, 0.7);
-}
-
-.lp-pick-logo {
-  display: grid;
-  place-items: center;
-  width: 40px;
-  height: 40px;
-  overflow: hidden;
-  border: 1px solid var(--lp-line);
-  border-radius: 12px;
-  background: #fff;
-}
-
-.lp-pick-logo img {
-  max-width: 24px;
-  max-height: 24px;
-  object-fit: contain;
-}
-
-.lp-pick-logo.monogram {
-  color: #56637a;
-  font-size: 12px;
-}
-
-.lp-pick-body {
-  min-width: 0;
-}
-
-.lp-pick-title {
-  display: block;
-  overflow: hidden;
-  font-size: 16px;
-  font-weight: 500;
-  letter-spacing: -0.015em;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.lp-pick a:hover .lp-pick-title {
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
-.lp-pick-meta {
-  display: block;
-  margin-top: 2px;
-  overflow: hidden;
-  color: var(--lp-muted);
-  font-size: 14px;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.lp-pick-side {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  color: var(--lp-muted);
-  font-size: 13.5px;
-  white-space: nowrap;
-}
-
-.lp-pick-side svg {
-  width: 14px;
-  height: 14px;
-  color: #93a0b4;
-}
-
-.lp-pick-more {
-  position: relative;
-  padding-top: 1px;
-}
-
-.lp-sentinel {
-  display: block;
-  height: 1px;
-}
-
-.lp-pick-status {
-  min-height: 22px;
-  margin-top: 18px;
-  color: var(--lp-muted);
-  font-size: 13.5px;
-  text-align: center;
-}
-
-.lp-pick-status:empty {
-  display: none;
-}
-
-.lp-text-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  margin-top: 22px;
-  color: var(--lp-ink);
-  font-size: 15px;
-  font-weight: 500;
-  white-space: nowrap;
-  text-decoration: underline;
-  text-underline-offset: 4px;
-  text-decoration-thickness: 1px;
-}
-
-.lp-text-link svg {
-  width: 15px;
-  height: 15px;
-  flex: none;
-}
-
 .lp-cta svg {
   width: 17px;
   height: 17px;
   flex: none;
-}
-
-.lp-text-link:hover .lp-arrow {
-  transform: translateX(3px);
 }
 
 /* closing */
@@ -1444,28 +1261,6 @@ body.landing input:focus-visible {
 
   .lp-team-track {
     grid-auto-columns: 76%;
-  }
-
-  .lp-picks-head {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .lp-stats {
-    gap: 26px;
-  }
-
-  .lp-stats div + div {
-    padding-left: 26px;
-  }
-
-  .lp-pick a {
-    grid-template-columns: 38px minmax(0, 1fr);
-    gap: 12px;
-    padding: 14px 2px;
-  }
-
-  .lp-pick-side {
-    display: none;
   }
 
   .lp-closing-card {

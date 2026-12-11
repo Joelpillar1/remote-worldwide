@@ -592,15 +592,17 @@ input:focus-visible {
 
 .toolbar {
   position: sticky;
-  top: 64px;
+  top: 10px;
   z-index: 20;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: end;
-  gap: 12px;
-  padding-bottom: 14px;
-  background: var(--color-page);
-  border-bottom: 1px solid var(--color-line);
+  gap: 8px;
+  margin-bottom: 18px;
+  padding: 10px;
+  border: 1px solid var(--color-line);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: 0 6px 22px rgba(27, 36, 52, 0.05);
+  backdrop-filter: blur(10px);
 }
 
 .search {
@@ -611,23 +613,24 @@ input:focus-visible {
 
 .search svg {
   position: absolute;
-  left: 14px;
-  width: 17px;
-  height: 17px;
+  left: 15px;
+  width: 18px;
+  height: 18px;
   color: var(--color-muted);
   pointer-events: none;
 }
 
 .search input {
   width: 100%;
-  padding: 13px 16px 13px 40px;
-  border: 1px solid var(--color-line-strong);
-  border-radius: var(--radius);
-  background: var(--color-page);
+  height: 48px;
+  padding: 0 16px 0 43px;
+  border: 1px solid transparent;
+  border-radius: 14px;
+  background: var(--color-surface);
   color: var(--color-ink);
   font: inherit;
-  font-size: 15.5px;
-  transition: border-color var(--speed) var(--ease);
+  font-size: 15px;
+  transition: background var(--speed) var(--ease), border-color var(--speed) var(--ease);
   appearance: none;
 }
 
@@ -637,7 +640,8 @@ input:focus-visible {
 
 .search input:focus {
   outline: none;
-  border-color: var(--color-ink);
+  background: #fff;
+  border-color: var(--color-line-strong);
 }
 
 .search input:focus-visible {
@@ -648,18 +652,22 @@ input:focus-visible {
 .controls {
   display: flex;
   flex-wrap: wrap;
-  align-items: end;
-  gap: 10px;
+  align-items: center;
+  gap: 8px;
 }
 
 .field {
-  display: grid;
-  gap: 6px;
+  flex: 1 1 150px;
+  min-width: 0;
 }
 
 .field-label {
+  display: block;
   color: var(--color-muted);
-  font-size: 13px;
+  font-size: 11px;
+  line-height: 1.3;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
 
 .dropdown {
@@ -670,24 +678,33 @@ input:focus-visible {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 8px;
   width: 100%;
-  min-width: 168px;
-  height: 46px;
-  padding: 0 12px 0 14px;
-  border: 1px solid var(--color-line-strong);
-  border-radius: var(--radius);
-  background: var(--color-page);
+  min-width: 0;
+  height: 48px;
+  padding: 0 14px;
+  border: 1px solid transparent;
+  border-radius: 14px;
+  background: var(--color-surface);
   color: var(--color-ink);
   font: inherit;
-  font-size: 15px;
+  font-size: 14.5px;
   text-align: left;
   cursor: pointer;
-  transition: border-color var(--speed) var(--ease);
+  transition: background var(--speed) var(--ease), border-color var(--speed) var(--ease);
+}
+
+.dropdown-text {
+  display: grid;
+  min-width: 0;
+  gap: 1px;
 }
 
 .dropdown-button .value {
   overflow: hidden;
+  color: var(--color-ink);
+  font-size: 14.5px;
+  line-height: 1.3;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -701,7 +718,7 @@ input:focus-visible {
 }
 
 .dropdown-button:hover {
-  border-color: var(--color-ink);
+  background: var(--color-surface-hover);
 }
 
 .dropdown-button:focus-visible {
@@ -710,7 +727,8 @@ input:focus-visible {
 }
 
 .dropdown-button[aria-expanded='true'] {
-  border-color: var(--color-ink);
+  background: #fff;
+  border-color: var(--color-line-strong);
 }
 
 .dropdown-button[aria-expanded='true'] svg {
@@ -774,17 +792,17 @@ input:focus-visible {
 }
 
 .clear {
-  height: 46px;
-  padding: 0 2px;
-  border: 0;
-  background: none;
+  height: 48px;
+  padding: 0 16px;
+  border: 1px solid var(--color-line-strong);
+  border-radius: 14px;
+  background: #fff;
   color: var(--color-muted);
   font: inherit;
-  font-size: 14px;
-  text-decoration: underline;
-  text-underline-offset: 4px;
+  font-size: 13.5px;
+  white-space: nowrap;
   cursor: pointer;
-  transition: color var(--speed) var(--ease);
+  transition: color var(--speed) var(--ease), border-color var(--speed) var(--ease);
 }
 
 .clear:hover {
@@ -1487,15 +1505,36 @@ main.wrap {
 
 @media (max-width: 960px) {
   .board-layout {
-    grid-template-columns: 1fr;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+  }
+
+  .board-main {
+    display: contents;
+  }
+
+  .board-bar {
+    order: 1;
+    padding-block: 4px 14px;
+  }
+
+  .toolbar {
+    order: 2;
+    top: 0;
   }
 
   .board-side {
     position: static;
-    order: 2;
+    order: 3;
+    flex-direction: column;
+    gap: 12px;
   }
 
-  .board-main {
-    order: 1;
+  .jobs,
+  .empty,
+  .more {
+    order: 4;
   }
 }
