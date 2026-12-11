@@ -28,6 +28,11 @@ const sideToggle = document.querySelector('#side-toggle');
 const sideClose = document.querySelector('#side-close');
 const sideVeil = document.querySelector('#side-veil');
 const sideBadge = document.querySelector('#side-badge');
+const profileAvatar = document.querySelector('#profile-avatar');
+const profileInitials = document.querySelector('#profile-initials');
+const profileName = document.querySelector('#profile-name');
+const profileEmail = document.querySelector('#profile-email');
+const profileAction = document.querySelector('#profile-action');
 
 const state = {
   q: '',
@@ -40,6 +45,7 @@ const state = {
 
 const SAVED_KEY = 'remote-worldwide:saved';
 const APPLIED_KEY = 'remote-worldwide:applied';
+const USER_KEY = 'rw-user';
 
 function readIds(key) {
   try {
@@ -354,6 +360,62 @@ function updateApplied() {
   updateBadge();
 }
 
+/* Profile: the Google account saved when you sign in on the home page. */
+function readUser() {
+  try {
+    const user = JSON.parse(localStorage.getItem(USER_KEY) ?? 'null');
+    return user && typeof user.name === 'string' ? user : null;
+  } catch {
+    return null;
+  }
+}
+
+function renderProfile() {
+  const user = readUser();
+
+  if (!user) {
+    profileAvatar.hidden = true;
+    profileInitials.hidden = false;
+    profileInitials.textContent = '?';
+    profileName.textContent = 'Not signed in';
+    profileEmail.textContent = 'Sign in with Google';
+    profileAction.textContent = 'Sign in';
+    return;
+  }
+
+  profileName.textContent = user.name;
+  profileEmail.textContent = user.email ?? '';
+  profileAction.textContent = 'Sign out';
+
+  if (user.picture) {
+    profileAvatar.src = user.picture;
+    profileAvatar.referrerPolicy = 'no-referrer';
+    profileAvatar.hidden = false;
+    profileInitials.hidden = true;
+  } else {
+    profileAvatar.hidden = true;
+    profileInitials.hidden = false;
+    profileInitials.textContent = initials(user.name);
+  }
+}
+
+profileAction.addEventListener('click', () => {
+  if (!readUser()) {
+    window.location.href = '/';
+    return;
+  }
+  try {
+    localStorage.removeItem(USER_KEY);
+  } catch {
+    // A private window may refuse storage. The page still works.
+  }
+  renderProfile();
+});
+
+window.addEventListener('storage', (event) => {
+  if (event.key === USER_KEY) renderProfile();
+});
+
 function updateBadge() {
   const total = saved.size + applied.size;
   sideBadge.textContent = String(total);
@@ -664,6 +726,7 @@ moreButton.addEventListener('click', () => {
 syncControls();
 updateSaved();
 updateApplied();
+renderProfile();
 skeletons(5);
 load({ reset: true });
 loadFilters();
