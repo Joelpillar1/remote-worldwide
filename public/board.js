@@ -625,6 +625,18 @@ function showQuestion(step) {
   }
 }
 
+/* Only 29 weekly spots, so the paywall shows how many are left. */
+const SPOTS_TOTAL = 29;
+const SPOTS_CLAIMED = 4;
+
+function spotsBar() {
+  let bar = '';
+  for (let i = 0; i < SPOTS_TOTAL; i += 1) {
+    bar += `<span class="gate-spot${i < SPOTS_CLAIMED ? ' is-on' : ''}"></span>`;
+  }
+  return bar;
+}
+
 function showPaywall(user) {
   showGate();
   gateCard.innerHTML = `
@@ -638,15 +650,22 @@ function showPaywall(user) {
       <span class="gate-amount">$2.99</span>
       <span class="gate-period">per week</span>
     </div>
+    <div class="gate-spots">
+      <span class="gate-spots-track" aria-hidden="true">${spotsBar()}</span>
+      <p class="gate-spots-meta">
+        <span>${SPOTS_CLAIMED} of ${SPOTS_TOTAL} claimed</span>
+        <strong>${SPOTS_TOTAL - SPOTS_CLAIMED} left</strong>
+      </p>
+    </div>
+    <button class="gate-cta gate-cta-buy" type="button" id="gate-pay">Start weekly access ${ARROW}</button>
+    <p class="gate-note" id="gate-note" role="status"></p>
     <ul class="gate-perks">
       <li>All worldwide roles</li>
       <li>New roles as the boards are read</li>
       <li>Your saved and applied lists</li>
       <li>Cancel anytime</li>
     </ul>
-    <button class="gate-cta gate-cta-buy" type="button" id="gate-pay">Start weekly access ${ARROW}</button>
-    <p class="gate-note" id="gate-note" role="status"></p>
-    <p class="gate-fine">Secure card payment. Billed every week until you cancel.</p>
+    <p class="gate-fine">Secure card payment through Whop. Billed every week until you cancel.</p>
     <button class="gate-link" type="button" id="gate-switch">Use a different account</button>`;
 
   const note = gateCard.querySelector('#gate-note');
@@ -666,7 +685,7 @@ function showPaywall(user) {
       if (!data.url) throw new Error('no checkout url');
       window.location.href = data.url;
     } catch {
-      note.textContent = 'Card payments are not connected yet. Please try again later.';
+      note.textContent = 'Weekly checkout is not connected yet. Please try again later.';
       pay.disabled = false;
       pay.innerHTML = `Start weekly access ${ARROW}`;
     }

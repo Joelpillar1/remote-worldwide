@@ -15,6 +15,28 @@ import { companies as snapshotCompanies, jobs as snapshotJobs, updatedAt } from 
 export interface Env {
   DB: D1Database;
   ASSETS: Fetcher;
+  /** Full Whop checkout link, e.g. https://whop.com/checkout/plan_xxx/ */
+  WHOP_CHECKOUT_URL?: string;
+  /** Whop plan ID, used when no full link is set. */
+  WHOP_PLAN_ID?: string;
+}
+
+/* The paywall asks for this, then sends the visitor to Whop. */
+function checkoutLink(env: Env): Response {
+  const link = (env.WHOP_CHECKOUT_URL ?? '').trim();
+  const plan = (env.WHOP_PLAN_ID ?? '').trim();
+  const target = link || (plan ? `https://whop.com/checkout/${plan}/` : '');
+
+  if (!target) {
+    return new Response(JSON.stringify({ url: null, error: 'Whop is not connected yet.' }), {
+      status: 503,
+      headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' },
+    });
+  }
+
+  return new Response(JSON.stringify({ url: target }), {
+    headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' },
+  });
 }
 
 const MAX_LIMIT = 50;
@@ -493,6 +515,7 @@ export default {
         if (url.pathname === '/api/companies') return await listCompanies(url, env);
         if (url.pathname === '/api/teams') return await listTeams(env);
         if (url.pathname === '/api/stats') return await getStats(env);
+        if (url.pathname === '/api/checkout') return checkoutLink(env);
         return json({ error: 'Not found' }, 404);
       } catch (error) {
         console.error('api error', url.pathname, error);

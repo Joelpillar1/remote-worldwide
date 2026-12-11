@@ -1969,6 +1969,10 @@ body.gate-pending .app-shell {
   background: var(--lp-orange);
 }
 
+.gate-cta-buy + .gate-perks {
+  margin-top: 20px;
+}
+
 .gate-cta-buy:hover {
   background: var(--lp-orange-dark);
 }
@@ -1992,6 +1996,42 @@ body.gate-pending .app-shell {
 .gate-period {
   color: var(--lp-muted);
   font-size: 14px;
+}
+
+.gate-spots {
+  margin-top: 18px;
+}
+
+.gate-spots-track {
+  display: flex;
+  gap: 3px;
+}
+
+.gate-spot {
+  flex: 1;
+  height: 6px;
+  border-radius: 999px;
+  background: #e9edf4;
+}
+
+.gate-spot.is-on {
+  background: var(--lp-orange);
+}
+
+.gate-spots-meta {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 10px;
+  color: var(--lp-muted);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.gate-spots-meta strong {
+  color: var(--lp-orange-dark);
+  font-weight: 600;
 }
 
 .gate-perks {
@@ -2035,6 +2075,10 @@ body.gate-pending .app-shell {
 
 .gate-note:empty {
   display: none;
+}
+
+.gate-perks + .gate-fine {
+  margin-top: 18px;
 }
 
 .gate-fine {
