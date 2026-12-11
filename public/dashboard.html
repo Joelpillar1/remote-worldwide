@@ -18,127 +18,9 @@
     </style>
   </head>
   <body class="landing">
-    <main class="wrap dash-main">
-      <div class="board-layout">
-        <section class="board-main">
-      <div class="board-bar">
-        <p class="board-meta">
-          <span id="result-count">Loading…</span>
-          <span id="result-updated"></span>
-        </p>
-      </div>
-
-      <div class="toolbar">
-        <div class="search">
-          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
-            <circle cx="9" cy="9" r="6.2" stroke="currentColor" stroke-width="1.7" />
-            <path d="m13.6 13.6 4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
-          </svg>
-          <label class="visually-hidden" for="search">Search roles</label>
-          <input
-            id="search"
-            type="search"
-            placeholder="Search role, company or team"
-            autocomplete="off"
-            spellcheck="false"
-          />
-        </div>
-
-        <div class="controls">
-          <div class="field" data-dropdown="company">
-            <div class="dropdown">
-              <button
-                class="dropdown-button"
-                type="button"
-                aria-haspopup="listbox"
-                aria-expanded="false"
-                aria-labelledby="company-label company-value"
-              >
-                <span class="dropdown-text">
-                  <span class="field-label" id="company-label">Company</span>
-                  <span class="value" id="company-value">All companies</span>
-                </span>
-                <svg viewBox="0 0 12 8" fill="none" aria-hidden="true">
-                  <path d="m1 1.5 5 5 5-5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
-                </svg>
-              </button>
-              <ul class="dropdown-menu" role="listbox" aria-labelledby="company-label" hidden></ul>
-            </div>
-          </div>
-
-          <div class="field" data-dropdown="team">
-            <div class="dropdown">
-              <button
-                class="dropdown-button"
-                type="button"
-                aria-haspopup="listbox"
-                aria-expanded="false"
-                aria-labelledby="team-label team-value"
-              >
-                <span class="dropdown-text">
-                  <span class="field-label" id="team-label">Team</span>
-                  <span class="value" id="team-value">All teams</span>
-                </span>
-                <svg viewBox="0 0 12 8" fill="none" aria-hidden="true">
-                  <path d="m1 1.5 5 5 5-5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
-                </svg>
-              </button>
-              <ul class="dropdown-menu" role="listbox" aria-labelledby="team-label" hidden></ul>
-            </div>
-          </div>
-
-          <button class="clear" type="button" id="saved-toggle" aria-pressed="false" hidden>
-            Saved <span id="saved-count">0</span>
-          </button>
-          <button class="clear" type="button" id="clear-filters" hidden>Clear filters</button>
-        </div>
-      </div>
-
-      <ul class="jobs" id="jobs"></ul>
-      <p class="empty" id="empty" hidden>
-        <strong>No roles match that.</strong>
-        Try a shorter word, or clear the filter.
-      </p>
-      <div class="more" id="more" hidden>
-        <button class="btn btn-ghost" type="button" id="more-button">Show more roles</button>
-      </div>
-        </section>
-
-        <aside class="board-side" aria-label="Saved and applied roles">
-          <div class="side-card">
-            <div class="side-head">
-              <h2>Saved</h2>
-              <span class="side-count" id="side-saved-count">0</span>
-            </div>
-            <ul class="side-list" id="side-saved"></ul>
-            <p class="side-empty" id="side-saved-empty">No saved roles yet.</p>
-            <div class="side-pager" id="side-saved-pager" hidden>
-              <button class="side-page" type="button" id="side-saved-prev" aria-label="Previous saved roles">Prev</button>
-              <span class="side-page-status" id="side-saved-status" aria-live="polite">Page 1 of 1</span>
-              <button class="side-page" type="button" id="side-saved-next" aria-label="Next saved roles">Next</button>
-            </div>
-          </div>
-
-          <div class="side-card">
-            <div class="side-head">
-              <h2>Applied</h2>
-              <span class="side-count" id="side-applied-count">0</span>
-            </div>
-            <ul class="side-list" id="side-applied"></ul>
-            <p class="side-empty" id="side-applied-empty">No applied roles yet.</p>
-            <div class="side-pager" id="side-applied-pager" hidden>
-              <button class="side-page" type="button" id="side-applied-prev" aria-label="Previous applied roles">Prev</button>
-              <span class="side-page-status" id="side-applied-status" aria-live="polite">Page 1 of 1</span>
-              <button class="side-page" type="button" id="side-applied-next" aria-label="Next applied roles">Next</button>
-            </div>
-          </div>
-        </aside>
-      </div>
-    </main>
-
-    <footer class="lp-footer">
-      <div class="lp-footer-inner">
-        <div class="lp-footer-brand">
+    <div class="app-shell">
+      <aside class="app-side" id="app-side" aria-label="Saved and applied roles">
+        <div class="app-side-head">
           <a class="lp-brand" href="/">
             <span class="lp-mark" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none">
@@ -148,17 +30,172 @@
             </span>
             Remote Worldwide
           </a>
-          <p>A small board for remote roles with no country attached.</p>
+          <button class="side-close" type="button" id="side-close" aria-label="Close menu">
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 3.5l9 9m0-9-9 9" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" /></svg>
+          </button>
         </div>
-        <nav class="lp-footer-links" aria-label="Footer">
-          <a href="/">Home</a>
+
+        <nav class="app-nav" aria-label="Board">
+          <a class="app-link" href="/dashboard" aria-current="page">
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="2.5" y="2.5" width="6" height="6" rx="1.6" stroke="currentColor" stroke-width="1.5" /><rect x="11.5" y="2.5" width="6" height="6" rx="1.6" stroke="currentColor" stroke-width="1.5" /><rect x="2.5" y="11.5" width="6" height="6" rx="1.6" stroke="currentColor" stroke-width="1.5" /><rect x="11.5" y="11.5" width="6" height="6" rx="1.6" stroke="currentColor" stroke-width="1.5" /></svg>
+            Board
+          </a>
+          <a class="app-link" href="/">
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 9.5 10 3l7 6.5M4.5 8.5v8h11v-8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            Home
+          </a>
         </nav>
+
+        <section class="app-group" aria-labelledby="side-saved-title">
+          <div class="app-group-head">
+            <h2 id="side-saved-title">Saved</h2>
+            <span class="app-count" id="side-saved-count">0</span>
+          </div>
+          <ul class="app-list" id="side-saved"></ul>
+          <p class="side-empty" id="side-saved-empty">No saved roles yet.</p>
+          <div class="side-pager" id="side-saved-pager" hidden>
+            <button class="side-page" type="button" id="side-saved-prev" aria-label="Previous saved roles">Prev</button>
+            <span class="side-page-status" id="side-saved-status" aria-live="polite">Page 1 of 1</span>
+            <button class="side-page" type="button" id="side-saved-next" aria-label="Next saved roles">Next</button>
+          </div>
+        </section>
+
+        <section class="app-group" aria-labelledby="side-applied-title">
+          <div class="app-group-head">
+            <h2 id="side-applied-title">Applied</h2>
+            <span class="app-count" id="side-applied-count">0</span>
+          </div>
+          <ul class="app-list" id="side-applied"></ul>
+          <p class="side-empty" id="side-applied-empty">No applied roles yet.</p>
+          <div class="side-pager" id="side-applied-pager" hidden>
+            <button class="side-page" type="button" id="side-applied-prev" aria-label="Previous applied roles">Prev</button>
+            <span class="side-page-status" id="side-applied-status" aria-live="polite">Page 1 of 1</span>
+            <button class="side-page" type="button" id="side-applied-next" aria-label="Next applied roles">Next</button>
+          </div>
+        </section>
+      </aside>
+
+      <div class="app-body">
+        <div class="app-bar">
+          <button class="side-toggle" type="button" id="side-toggle" aria-expanded="false" aria-controls="app-side" aria-label="Open saved and applied roles">
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 5.5h14M3 10h14M3 14.5h14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" /></svg>
+            <span class="side-badge" id="side-badge" hidden>0</span>
+          </button>
+          <a class="app-bar-title" href="/">Remote Worldwide</a>
+          <a class="app-bar-action" href="/dashboard">Board</a>
+        </div>
+
+        <main class="wrap dash-main">
+          <div class="board-bar">
+            <p class="board-meta">
+              <span id="result-count">Loading…</span>
+              <span id="result-updated"></span>
+            </p>
+          </div>
+
+          <div class="toolbar">
+            <div class="search">
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <circle cx="9" cy="9" r="6.2" stroke="currentColor" stroke-width="1.7" />
+                <path d="m13.6 13.6 4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+              </svg>
+              <label class="visually-hidden" for="search">Search roles</label>
+              <input
+                id="search"
+                type="search"
+                placeholder="Search role, company or team"
+                autocomplete="off"
+                spellcheck="false"
+              />
+            </div>
+
+            <div class="controls">
+              <div class="field" data-dropdown="company">
+                <div class="dropdown">
+                  <button
+                    class="dropdown-button"
+                    type="button"
+                    aria-haspopup="listbox"
+                    aria-expanded="false"
+                    aria-labelledby="company-label company-value"
+                  >
+                    <span class="dropdown-text">
+                      <span class="field-label" id="company-label">Company</span>
+                      <span class="value" id="company-value">All companies</span>
+                    </span>
+                    <svg viewBox="0 0 12 8" fill="none" aria-hidden="true">
+                      <path d="m1 1.5 5 5 5-5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  </button>
+                  <ul class="dropdown-menu" role="listbox" aria-labelledby="company-label" hidden></ul>
+                </div>
+              </div>
+
+              <div class="field" data-dropdown="team">
+                <div class="dropdown">
+                  <button
+                    class="dropdown-button"
+                    type="button"
+                    aria-haspopup="listbox"
+                    aria-expanded="false"
+                    aria-labelledby="team-label team-value"
+                  >
+                    <span class="dropdown-text">
+                      <span class="field-label" id="team-label">Team</span>
+                      <span class="value" id="team-value">All teams</span>
+                    </span>
+                    <svg viewBox="0 0 12 8" fill="none" aria-hidden="true">
+                      <path d="m1 1.5 5 5 5-5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  </button>
+                  <ul class="dropdown-menu" role="listbox" aria-labelledby="team-label" hidden></ul>
+                </div>
+              </div>
+
+              <button class="clear" type="button" id="saved-toggle" aria-pressed="false" hidden>
+                Saved <span id="saved-count">0</span>
+              </button>
+              <button class="clear" type="button" id="clear-filters" hidden>Clear filters</button>
+            </div>
+          </div>
+
+          <ul class="jobs" id="jobs"></ul>
+          <p class="empty" id="empty" hidden>
+            <strong>No roles match that.</strong>
+            Try a shorter word, or clear the filter.
+          </p>
+          <div class="more" id="more" hidden>
+            <button class="btn btn-ghost" type="button" id="more-button">Show more roles</button>
+          </div>
+        </main>
+
+        <footer class="lp-footer">
+          <div class="lp-footer-inner">
+            <div class="lp-footer-brand">
+              <a class="lp-brand" href="/">
+                <span class="lp-mark" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <circle cx="12" cy="12" r="7.4" stroke="currentColor" stroke-width="1.7" />
+                    <path d="M4.6 12h14.8M12 4.6c2.5 2.3 3.7 4.7 3.7 7.4S14.5 17.1 12 19.4c-2.5-2.3-3.7-4.7-3.7-7.4S9.5 6.9 12 4.6Z" stroke="currentColor" stroke-width="1.7" />
+                  </svg>
+                </span>
+                Remote Worldwide
+              </a>
+              <p>A small board for remote roles with no country attached.</p>
+            </div>
+            <nav class="lp-footer-links" aria-label="Footer">
+              <a href="/">Home</a>
+            </nav>
+          </div>
+          <p class="lp-footer-fine">
+            Read from Greenhouse, Lever, Ashby, Workable and SmartRecruiters. Apply links go to the
+            company's own page.
+          </p>
+        </footer>
       </div>
-      <p class="lp-footer-fine">
-        Read from Greenhouse, Lever, Ashby, Workable and SmartRecruiters. Apply links go to the
-        company's own page.
-      </p>
-    </footer>
+    </div>
+
+    <div class="app-veil" id="side-veil"></div>
 
     <script src="/board.js" type="module"></script>
   </body>

@@ -24,6 +24,10 @@ const sideSavedStatus = document.querySelector('#side-saved-status');
 const sideAppliedPrev = document.querySelector('#side-applied-prev');
 const sideAppliedNext = document.querySelector('#side-applied-next');
 const sideAppliedStatus = document.querySelector('#side-applied-status');
+const sideToggle = document.querySelector('#side-toggle');
+const sideClose = document.querySelector('#side-close');
+const sideVeil = document.querySelector('#side-veil');
+const sideBadge = document.querySelector('#side-badge');
 
 const state = {
   q: '',
@@ -342,11 +346,80 @@ function updateSaved() {
   sideSavedCount.textContent = String(saved.size);
   savedToggle.hidden = saved.size === 0 && !savedOnly;
   savedToggle.setAttribute('aria-pressed', String(savedOnly));
+  updateBadge();
 }
 
 function updateApplied() {
   sideAppliedCount.textContent = String(applied.size);
+  updateBadge();
 }
+
+function updateBadge() {
+  const total = saved.size + applied.size;
+  sideBadge.textContent = String(total);
+  sideBadge.hidden = total === 0;
+}
+
+/* A compact rail row: the whole row opens the role, the x removes the mark. */
+function sideItem(job, kind) {
+  jobCache.set(job.id, job);
+
+  const item = document.createElement('li');
+  item.className = 'side-job';
+  item.dataset.id = job.id;
+
+  const removeLabel =
+    kind === 'saved'
+      ? `Remove saved role: ${job.title}`
+      : `Remove applied mark: ${job.title}`;
+
+  item.innerHTML = `
+    <a class="side-link" href="${escapeHtml(job.url)}" target="_blank" rel="noopener noreferrer">
+      ${logo(job.company)}
+      <span class="side-body">
+        <span class="side-title">${escapeHtml(job.title)}</span>
+        <span class="side-meta">${escapeHtml(job.company.name)}</span>
+      </span>
+    </a>
+    <button class="side-remove" type="button" aria-label="${escapeHtml(removeLabel)}" title="${escapeHtml(removeLabel)}">
+      <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 3.5l9 9m0-9-9 9" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" /></svg>
+    </button>`;
+
+  item.querySelector('.side-link').addEventListener('click', () => closeSide({ restoreFocus: false }));
+  item.querySelector('.side-remove').addEventListener('click', () => {
+    if (kind === 'saved') toggleSaved(job.id);
+    else setApplied(job.id, false);
+  });
+
+  return item;
+}
+
+/* The rail slides out on phones. */
+function openSide() {
+  document.body.classList.add('side-open');
+  sideToggle.setAttribute('aria-expanded', 'true');
+  window.setTimeout(() => sideClose.focus({ preventScroll: true }), 0);
+}
+
+function closeSide({ restoreFocus = true } = {}) {
+  if (!document.body.classList.contains('side-open')) return;
+  document.body.classList.remove('side-open');
+  sideToggle.setAttribute('aria-expanded', 'false');
+  if (restoreFocus) sideToggle.focus({ preventScroll: true });
+}
+
+sideToggle.addEventListener('click', openSide);
+sideClose.addEventListener('click', () => closeSide());
+sideVeil.addEventListener('click', () => closeSide());
+
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape') closeSide();
+});
+
+const wideScreen = window.matchMedia('(min-width: 961px)');
+wideScreen.addEventListener('change', (event) => {
+  if (event.matches) closeSide({ restoreFocus: false });
+});
 
 const sides = {
   saved: {
@@ -391,11 +464,11 @@ async function ensureJobs(ids) {
   }
 }
 
-function paintSide(side, ids) {
+function paintSide(side, name, ids) {
   side.list.innerHTML = '';
   for (const id of ids) {
     const job = jobCache.get(id);
-    if (job) side.list.append(jobItem(job));
+    if (job) side.list.append(sideItem(job, name));
   }
 }
 
@@ -419,7 +492,7 @@ async function renderSide(name) {
   if (pageIds.length === 0) return;
 
   if (pageIds.every((id) => jobCache.has(id))) {
-    paintSide(side, pageIds);
+    paintSide(side, name, pageIds);
     return;
   }
 
@@ -434,7 +507,7 @@ async function renderSide(name) {
     return;
   }
 
-  paintSide(side, pageIds);
+  paintSide(side, name, pageIds);
 }
 
 function skeletons(count) {
