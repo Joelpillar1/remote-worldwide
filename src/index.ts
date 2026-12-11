@@ -397,11 +397,8 @@ async function saveSignup(request: Request, env: Env): Promise<Response> {
     : '';
   const answers = cleanAnswers(body.answers);
 
-  const trace: string[] = [];
   try {
-    trace.push('schema');
     await ensureSchema(env);
-    trace.push('insert');
     await env.DB.prepare(
       `INSERT INTO signups (email, name, picture, answers)
        VALUES (?, ?, ?, ?)
@@ -413,12 +410,10 @@ async function saveSignup(request: Request, env: Env): Promise<Response> {
     )
       .bind(email, name, picture, JSON.stringify(answers))
       .run();
-    trace.push('done');
     return privateJson({ ok: true });
   } catch (error) {
     console.error('signup error', error);
-    const reason = error instanceof Error ? `${error.name}: ${error.message}` : String(error);
-    return privateJson({ error: 'Could not save.', reason: reason.slice(0, 400), trace }, 502);
+    return privateJson({ error: 'Could not save.' }, 502);
   }
 }
 
