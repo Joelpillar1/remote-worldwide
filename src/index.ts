@@ -31,6 +31,12 @@ export interface Env {
   ADMIN_KEY?: string;
   /** Only for tests and the Whop sandbox. Defaults to the live API. */
   WHOP_API_BASE?: string;
+  /** Systeme.io public API key. When set, every sign-up becomes a contact. */
+  SYSTEME_API_KEY?: string;
+  /** Numeric Systeme.io tag id. The rule on this tag sends the welcome mail. */
+  SYSTEME_TAG_ID?: string;
+  /** Only for tests. Defaults to the live Systeme.io API. */
+  SYSTEME_API_BASE?: string;
 }
 
 /* ---- Paid access -------------------------------------------------------
@@ -372,7 +378,7 @@ function cleanAnswers(raw: unknown): Record<string, string | string[]> {
   return out;
 }
 
-async function saveSignup(request: Request, env: Env): Promise<Response> {
+async function saveSignup(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
   if (request.method !== 'POST') return privateJson({ error: 'Use POST.' }, 405);
   if (!env.DB) return privateJson({ error: 'Sign-ups are not connected yet.' }, 503);
 
@@ -410,10 +416,115 @@ async function saveSignup(request: Request, env: Env): Promise<Response> {
     )
       .bind(email, name, picture, JSON.stringify(answers))
       .run();
+
+    // The reply does not wait for Systeme.io.
+    ctx.waitUntil(syncMailingList(env, { email, name }));
+
     return privateJson({ ok: true });
   } catch (error) {
     console.error('signup error', error);
     return privateJson({ error: 'Could not save.' }, 502);
+  }
+}
+
+/* ---- Mailing -----------------------------------------------------------
+ * Every saved sign-up is copied to Systeme.io as a contact. A tag on that
+ * contact starts the welcome mail in the Systeme.io dashboard, so the mail
+ * text lives there and not in this repo. A failure here never blocks a
+ * sign-up: the row in D1 is already written.
+ */
+
+const SYSTEME_API = 'https://api.systeme.io';
+
+type MailingPerson = { email: string; name: string };
+
+type SystemeField = { slug: string; value: string | null };
+
+function systemeBase(env: Env): string {
+  return ((env.SYSTEME_API_BASE ?? '').trim() || SYSTEME_API).replace(/\/+$/, '');
+}
+
+function systemeTag(env: Env): number | null {
+  const id = Number.parseInt((env.SYSTEME_TAG_ID ?? '').trim(), 10);
+  return Number.isFinite(id) && id > 0 ? id : null;
+}
+
+/** Cuts "Ada King" into the two name fields Systeme.io has by default. */
+function nameFields(name: string): SystemeField[] {
+  const parts = name.trim().split(/\s+/).filter((part) => part.length > 0);
+  if (parts.length === 0) return [];
+  const fields: SystemeField[] = [{ slug: 'first_name', value: parts[0].slice(0, 60) }];
+  const surname = parts.slice(1).join(' ').slice(0, 60);
+  if (surname) fields.push({ slug: 'surname', value: surname });
+  return fields;
+}
+
+async function systemeSend(env: Env, path: string, body: unknown): Promise<Response> {
+  return fetch(`${systemeBase(env)}${path}`, {
+    method: 'POST',
+    headers: {
+      'x-api-key': (env.SYSTEME_API_KEY ?? '').trim(),
+      'content-type': 'application/json',
+      accept: 'application/json',
+    },
+    body: JSON.stringify(body),
+    signal: AbortSignal.timeout(8000),
+  });
+}
+
+/** Adds the contact, or finds the old one, then puts the tag on it. */
+async function syncMailingList(env: Env, person: MailingPerson): Promise<void> {
+  if (!(env.SYSTEME_API_KEY ?? '').trim()) return;
+
+  const fields = nameFields(person.name);
+  let contactId: number | null = null;
+
+  try {
+    const created = await systemeSend(env, '/api/contacts', {
+      email: person.email,
+      locale: 'en',
+      ...(fields.length > 0 ? { fields } : {}),
+    });
+
+    if (created.ok) {
+      const data = (await created.json()) as { id?: unknown };
+      contactId = Number(data?.id) > 0 ? Number(data.id) : null;
+    } else if (created.status === 422) {
+      // The email is already a contact. Look it up, so the tag still lands.
+      const query = new URLSearchParams({ email: person.email, limit: '10' });
+      const found = await fetch(`${systemeBase(env)}/api/contacts?${query.toString()}`, {
+        headers: {
+          'x-api-key': (env.SYSTEME_API_KEY ?? '').trim(),
+          accept: 'application/json',
+        },
+        signal: AbortSignal.timeout(8000),
+      });
+      if (found.ok) {
+        const list = (await found.json()) as { items?: { id?: unknown; email?: unknown }[] };
+        const match = (list.items ?? []).find(
+          (item) => String(item.email ?? '').trim().toLowerCase() === person.email,
+        );
+        contactId = Number(match?.id) > 0 ? Number(match?.id) : null;
+      }
+    } else {
+      console.error('systeme contact', created.status, (await created.text()).slice(0, 200));
+      return;
+    }
+  } catch (error) {
+    console.error('systeme contact error', error);
+    return;
+  }
+
+  const tagId = systemeTag(env);
+  if (!contactId || !tagId) return;
+
+  try {
+    const tagged = await systemeSend(env, `/api/contacts/${contactId}/tags`, { tagId });
+    if (!tagged.ok && tagged.status !== 409) {
+      console.error('systeme tag', tagged.status, (await tagged.text()).slice(0, 200));
+    }
+  } catch (error) {
+    console.error('systeme tag error', error);
   }
 }
 
@@ -1197,18 +1308,18 @@ function snapshotResponse(url: URL): Response {
 }
 
 export default {
-  async fetch(request: Request, env: Env): Promise<Response> {
+  async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
     const url = new URL(request.url);
 
     if (url.pathname.startsWith('/api/')) {
-      return hardened(await handleApi(request, url, env));
+      return hardened(await handleApi(request, url, env, ctx));
     }
 
     return hardened(await env.ASSETS.fetch(request));
   },
 };
 
-async function handleApi(request: Request, url: URL, env: Env): Promise<Response> {
+async function handleApi(request: Request, url: URL, env: Env, ctx: ExecutionContext): Promise<Response> {
   if (url.pathname === '/api/checkout') return checkoutLink(env);
   if (url.pathname === '/api/unlock') return unlock(request, env);
   if (url.pathname === '/api/whop-webhook') return whopWebhook(request, env);
@@ -1217,7 +1328,7 @@ async function handleApi(request: Request, url: URL, env: Env): Promise<Response
     if (request.method !== 'POST') return json({ error: 'Use POST.' }, 405, true);
     return signOut();
   }
-  if (url.pathname === '/api/signup') return saveSignup(request, env);
+  if (url.pathname === '/api/signup') return saveSignup(request, env, ctx);
   if (url.pathname === '/api/admin/signups') return adminSignups(request, env);
 
   // The roles themselves need the paid cookie. Stats, teams and company
