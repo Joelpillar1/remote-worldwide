@@ -16,7 +16,7 @@
     }
   ],
   "vars": {
-    "WHOP_CHECKOUT_URL": "https://whop.com/careerhut/weekly-pass-b9-edf7/"
+    "WHOP_CHECKOUT_URL": "https://whop.com/checkout/plan_HrGEnUtQV0AtQ/"
   },
   "observability": {
     "enabled": true
