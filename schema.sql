@@ -61,6 +61,13 @@ CREATE TABLE IF NOT EXISTS settings (
   updated_at TEXT NOT NULL DEFAULT (datetime('now'))
 );
 
+-- Memberships that Whop marked invalid. A revoked membership loses access at
+-- once, even while its cookie is still signed and in date.
+CREATE TABLE IF NOT EXISTS revoked_memberships (
+  membership_id TEXT PRIMARY KEY,
+  revoked_at    TEXT NOT NULL DEFAULT (datetime('now'))
+);
+
 CREATE TABLE IF NOT EXISTS runs (
   id             INTEGER PRIMARY KEY AUTOINCREMENT,
   started_at     TEXT NOT NULL DEFAULT (datetime('now')),

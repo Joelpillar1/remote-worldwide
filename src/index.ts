@@ -25,6 +25,8 @@ export interface Env {
   WHOP_API_TOKEN?: string;
   /** Extra secret for the access cookie. Falls back to the Whop key. */
   SESSION_SECRET?: string;
+  /** Signing secret of the Whop webhook endpoint (`ws_...`). */
+  WHOP_WEBHOOK_SECRET?: string;
   /** Only for tests and the Whop sandbox. Defaults to the live API. */
   WHOP_API_BASE?: string;
 }
@@ -268,6 +270,17 @@ async function sessionInfo(request: Request, env: Env): Promise<Response> {
   const access = await readAccess(request, env);
   if (!access.ok || !access.membershipId) return privateJson({ active: false });
 
+  // Whop may have ended the membership after the cookie was issued.
+  if (await isRevoked(env, access.membershipId)) {
+    return new Response(JSON.stringify({ active: false }), {
+      headers: {
+        'content-type': 'application/json; charset=utf-8',
+        'cache-control': 'no-store',
+        'set-cookie': accessCookie('', 0),
+      },
+    });
+  }
+
   const cached = memberCache.get(access.membershipId);
   const fresh = cached ? Date.now() - cached.at < SESSION_CACHE_MS : false;
   let membership = fresh ? cached!.data : null;
@@ -315,6 +328,142 @@ function signOut(): Response {
       'set-cookie': accessCookie('', 0),
     },
   });
+}
+
+/* ---- Whop webhook ------------------------------------------------------
+ * Whop signs each delivery with the Standard Webhooks scheme: HMAC-SHA256
+ * over "{webhook-id}.{webhook-timestamp}.{raw body}", keyed with the literal
+ * secret bytes, `ws_` prefix included.
+ */
+
+const WEBHOOK_TOLERANCE_SEC = 5 * 60;
+const MAX_WEBHOOK_BYTES = 256 * 1024;
+
+type WhopEvent = {
+  type?: string;
+  data?: { id?: string | null; membership_id?: string | null } | null;
+};
+
+function bytesEqual(a: Uint8Array, b: Uint8Array): boolean {
+  if (a.length !== b.length) return false;
+  let diff = 0;
+  for (let index = 0; index < a.length; index += 1) diff |= a[index] ^ b[index];
+  return diff === 0;
+}
+
+function base64Bytes(text: string): Uint8Array {
+  const binary = atob(text);
+  const out = new Uint8Array(binary.length);
+  for (let index = 0; index < binary.length; index += 1) out[index] = binary.charCodeAt(index);
+  return out;
+}
+
+async function webhookIsReal(request: Request, env: Env, raw: string): Promise<boolean> {
+  const secret = (env.WHOP_WEBHOOK_SECRET ?? '').trim();
+  if (!secret) return false;
+
+  const id = request.headers.get('webhook-id');
+  const stamp = request.headers.get('webhook-timestamp');
+  const signatures = request.headers.get('webhook-signature');
+  if (!id || !stamp || !signatures) return false;
+
+  const seconds = Number(stamp);
+  if (!Number.isFinite(seconds)) return false;
+  if (Math.abs(Math.floor(Date.now() / 1000) - seconds) > WEBHOOK_TOLERANCE_SEC) return false;
+
+  const key = await crypto.subtle.importKey(
+    'raw',
+    encoder.encode(secret),
+    { name: 'HMAC', hash: 'SHA-256' },
+    false,
+    ['sign'],
+  );
+  const expected = new Uint8Array(
+    await crypto.subtle.sign('HMAC', key, encoder.encode(`${id}.${stamp}.${raw}`)),
+  );
+
+  for (const entry of signatures.split(' ')) {
+    const comma = entry.indexOf(',');
+    if (comma < 0) continue;
+    if (entry.slice(0, comma).trim() !== 'v1') continue;
+    try {
+      if (bytesEqual(base64Bytes(entry.slice(comma + 1).trim()), expected)) return true;
+    } catch {
+      // A signature that is not base64 is not a match.
+    }
+  }
+  return false;
+}
+
+async function isRevoked(env: Env, membershipId: string): Promise<boolean> {
+  if (!env.DB) return false;
+  try {
+    await ensureData(env);
+    const row = await env.DB.prepare(
+      'SELECT membership_id FROM revoked_memberships WHERE membership_id = ?',
+    )
+      .bind(membershipId)
+      .first<{ membership_id: string }>();
+    return row !== null && row !== undefined;
+  } catch {
+    // A database outage must not close the door on a paid member.
+    return false;
+  }
+}
+
+async function setRevoked(env: Env, membershipId: string, revoked: boolean): Promise<void> {
+  memberCache.delete(membershipId);
+  if (!env.DB) return;
+  await ensureData(env);
+  if (revoked) {
+    await env.DB.prepare(
+      `INSERT INTO revoked_memberships (membership_id, revoked_at) VALUES (?, ?)
+       ON CONFLICT(membership_id) DO UPDATE SET revoked_at = excluded.revoked_at`,
+    )
+      .bind(membershipId, new Date().toISOString())
+      .run();
+  } else {
+    await env.DB.prepare('DELETE FROM revoked_memberships WHERE membership_id = ?')
+      .bind(membershipId)
+      .run();
+  }
+}
+
+/* Whop calls this when a membership starts or ends. */
+async function whopWebhook(request: Request, env: Env): Promise<Response> {
+  if (request.method !== 'POST') return privateJson({ error: 'Use POST.' }, 405);
+  if (!(env.WHOP_WEBHOOK_SECRET ?? '').trim()) {
+    return privateJson({ error: 'The webhook is not connected yet.' }, 503);
+  }
+
+  const raw = await request.text();
+  if (raw.length > MAX_WEBHOOK_BYTES) return privateJson({ error: 'Too big.' }, 413);
+  if (!(await webhookIsReal(request, env, raw))) {
+    return privateJson({ error: 'Bad signature.' }, 401);
+  }
+
+  let event: WhopEvent = {};
+  try {
+    event = JSON.parse(raw) as WhopEvent;
+  } catch {
+    return privateJson({ error: 'Bad JSON.' }, 400);
+  }
+
+  const type = String(event.type ?? '');
+  const membershipId = String(event.data?.id ?? event.data?.membership_id ?? '').trim();
+
+  // Payment events need no action here: /api/unlock already checks them.
+  if (!/^mem_[A-Za-z0-9_-]{4,64}$/.test(membershipId)) {
+    return privateJson({ ok: true, ignored: true });
+  }
+
+  if (type === 'membership.went_invalid') {
+    await setRevoked(env, membershipId, true);
+  } else if (type === 'membership.went_valid') {
+    await setRevoked(env, membershipId, false);
+  }
+
+  return privateJson({ ok: true, type });
 }
 
 const SECURITY_HEADERS: Record<string, string> = {
@@ -844,6 +993,7 @@ export default {
 async function handleApi(request: Request, url: URL, env: Env): Promise<Response> {
   if (url.pathname === '/api/checkout') return checkoutLink(env);
   if (url.pathname === '/api/unlock') return unlock(request, env);
+  if (url.pathname === '/api/whop-webhook') return whopWebhook(request, env);
   if (url.pathname === '/api/session') return sessionInfo(request, env);
   if (url.pathname === '/api/signout') {
     if (request.method !== 'POST') return json({ error: 'Use POST.' }, 405, true);
@@ -854,7 +1004,11 @@ async function handleApi(request: Request, url: URL, env: Env): Promise<Response
   // names stay public for the landing page.
   if (url.pathname === '/api/jobs') {
     const access = await readAccess(request, env);
-    if (!access.ok) {
+    if (!access.ok || !access.membershipId) {
+      return json({ error: 'Payment required.', code: 'locked' }, 401, true);
+    }
+    // A cancelled or refunded membership loses access before the cookie ends.
+    if (await isRevoked(env, access.membershipId)) {
       return json({ error: 'Payment required.', code: 'locked' }, 401, true);
     }
   }
