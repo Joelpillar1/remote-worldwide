@@ -1,3 +1,5 @@
+import { initSignin, openSignin, closeSignin } from './auth.js';
+
 const LIMIT = 50;
 
 const jobsList = document.querySelector('#jobs');
@@ -33,6 +35,8 @@ const profileInitials = document.querySelector('#profile-initials');
 const profileName = document.querySelector('#profile-name');
 const profileEmail = document.querySelector('#profile-email');
 const profileAction = document.querySelector('#profile-action');
+const gate = document.querySelector('#gate');
+const gateCard = document.querySelector('#gate-card');
 
 const state = {
   q: '',
@@ -410,10 +414,279 @@ profileAction.addEventListener('click', () => {
     // A private window may refuse storage. The page still works.
   }
   renderProfile();
+  resolveGate();
 });
 
 window.addEventListener('storage', (event) => {
   if (event.key === USER_KEY) renderProfile();
+});
+
+/* Account gate: sign in, a short onboarding, then access. */
+
+const ONBOARDING_KEY = 'remote-worldwide:onboarding';
+const ACCESS_KEY = 'remote-worldwide:access';
+
+const ARROW =
+  '<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.5 8h10M8.5 3.5 13 8l-4.5 4.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" /></svg>';
+
+const QUESTIONS = [
+  {
+    id: 'work',
+    title: 'What work do you want?',
+    hint: 'Pick the closest match.',
+    multi: false,
+    options: ['Engineering', 'Design', 'Product', 'Marketing', 'Data', 'Operations'],
+  },
+  {
+    id: 'level',
+    title: 'How much experience do you have?',
+    hint: 'This helps us tune the list.',
+    multi: false,
+    options: ['Student or new', '1 to 3 years', '4 to 7 years', '8 years or more'],
+  },
+  {
+    id: 'size',
+    title: 'What company size do you prefer?',
+    hint: 'Choose one.',
+    multi: false,
+    options: ['Startup', 'Growing company', 'Large company', 'No preference'],
+  },
+  {
+    id: 'region',
+    title: 'Where are you based?',
+    hint: 'Every role is open worldwide.',
+    multi: false,
+    options: ['Africa', 'Asia', 'Europe', 'North America', 'South America', 'Oceania'],
+  },
+  {
+    id: 'priorities',
+    title: 'What matters most in a role?',
+    hint: 'Pick one or more.',
+    multi: true,
+    options: ['Salary shown', 'Remote-first team', 'Fast hiring', 'Career growth', 'Work-life balance'],
+  },
+];
+
+function readOnboarding() {
+  try {
+    const value = JSON.parse(localStorage.getItem(ONBOARDING_KEY) ?? 'null');
+    if (value && typeof value === 'object') return value;
+  } catch {
+    // A private window may refuse storage.
+  }
+  return { answers: {}, step: 0, complete: false, email: '' };
+}
+
+function saveOnboarding() {
+  try {
+    localStorage.setItem(ONBOARDING_KEY, JSON.stringify(gateState));
+  } catch {
+    // The flow still works for this visit.
+  }
+}
+
+function hasAccess(user) {
+  try {
+    return localStorage.getItem(ACCESS_KEY) === user.email;
+  } catch {
+    return false;
+  }
+}
+
+let gateState = readOnboarding();
+
+function openApp() {
+  gate.hidden = true;
+  document.body.classList.remove('gate-pending');
+}
+
+function showGate() {
+  gate.hidden = false;
+  document.body.classList.add('gate-pending');
+}
+
+function resolveGate() {
+  const user = readUser();
+
+  if (!user) {
+    showSigninGate();
+    return;
+  }
+
+  if (gateState.email !== user.email) {
+    gateState = { answers: {}, step: 0, complete: false, email: user.email };
+    saveOnboarding();
+  }
+
+  if (!gateState.complete) {
+    showQuestion(Math.min(gateState.step ?? 0, QUESTIONS.length - 1));
+    return;
+  }
+
+  if (!hasAccess(user)) {
+    showPaywall(user);
+    return;
+  }
+
+  openApp();
+}
+
+function showSigninGate() {
+  showGate();
+  gateCard.innerHTML = `
+    <span class="gate-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="7.4" stroke="currentColor" stroke-width="1.7" /><path d="M4.6 12h14.8M12 4.6c2.5 2.3 3.7 4.7 3.7 7.4S14.5 17.1 12 19.4c-2.5-2.3-3.7-4.7-3.7-7.4S9.5 6.9 12 4.6Z" stroke="currentColor" stroke-width="1.7" /></svg>
+    </span>
+    <p class="gate-kicker">Step 1 of 3</p>
+    <h1 class="gate-title">Create your account</h1>
+    <p class="gate-copy">Sign in with Google. Then answer five quick questions and choose your access.</p>
+    <button class="gate-cta" type="button" id="gate-signin">Continue with Google ${ARROW}</button>
+    <p class="gate-fine">Free to join. We ask Google for your name, email and picture only.</p>`;
+
+  gateCard.querySelector('#gate-signin').addEventListener('click', () => openSignin());
+}
+
+function selectedAnswers(id) {
+  const value = gateState.answers[id];
+  if (Array.isArray(value)) return new Set(value);
+  return value ? new Set([value]) : new Set();
+}
+
+function showQuestion(step) {
+  showGate();
+  const question = QUESTIONS[step];
+  const selection = selectedAnswers(question.id);
+  const card = gateCard;
+
+  card.innerHTML = `
+    <div class="gate-progress">
+      <span>Question ${step + 1} of ${QUESTIONS.length}</span>
+      <span class="gate-progress-track"><span class="gate-progress-fill" style="width:${Math.round(((step + 1) / QUESTIONS.length) * 100)}%"></span></span>
+    </div>
+    <h1 class="gate-title">${escapeHtml(question.title)}</h1>
+    <p class="gate-copy">${escapeHtml(question.hint)}</p>
+    <div class="gate-options" role="${question.multi ? 'group' : 'radiogroup'}" aria-label="${escapeHtml(question.title)}">
+      ${question.options
+        .map(
+          (option) => `
+        <button class="gate-option" type="button" role="${question.multi ? 'checkbox' : 'radio'}" aria-checked="${selection.has(option)}" data-value="${escapeHtml(option)}">
+          <span class="gate-option-mark" aria-hidden="true"></span>
+          <span>${escapeHtml(option)}</span>
+        </button>`,
+        )
+        .join('')}
+    </div>
+    <div class="gate-actions">
+      ${step > 0 ? '<button class="gate-back" type="button" id="gate-back">Back</button>' : ''}
+      <button class="gate-cta" type="button" id="gate-next" ${selection.size ? '' : 'disabled'}>${step === QUESTIONS.length - 1 ? 'Finish' : 'Continue'}</button>
+    </div>`;
+
+  const options = [...card.querySelectorAll('.gate-option')];
+  const next = card.querySelector('#gate-next');
+
+  options.forEach((button) => {
+    button.addEventListener('click', () => {
+      const value = button.dataset.value;
+      if (question.multi) {
+        if (selection.has(value)) selection.delete(value);
+        else selection.add(value);
+      } else {
+        selection.clear();
+        selection.add(value);
+      }
+      for (const node of options) {
+        node.setAttribute('aria-checked', String(selection.has(node.dataset.value)));
+      }
+      next.disabled = selection.size === 0;
+    });
+  });
+
+  next.addEventListener('click', () => {
+    gateState.answers[question.id] = question.multi ? [...selection] : [...selection][0];
+    if (step === QUESTIONS.length - 1) {
+      gateState.complete = true;
+      gateState.step = step;
+      saveOnboarding();
+      showPaywall(readUser());
+      return;
+    }
+    gateState.step = step + 1;
+    saveOnboarding();
+    showQuestion(step + 1);
+  });
+
+  const back = card.querySelector('#gate-back');
+  if (back) {
+    back.addEventListener('click', () => {
+      gateState.step = Math.max(0, step - 1);
+      saveOnboarding();
+      showQuestion(gateState.step);
+    });
+  }
+}
+
+function showPaywall(user) {
+  showGate();
+  gateCard.innerHTML = `
+    <span class="gate-plan-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none"><rect x="3.5" y="5.5" width="17" height="15" rx="3.2" stroke="currentColor" stroke-width="1.7" /><path d="M3.5 10h17" stroke="currentColor" stroke-width="1.7" /><path d="M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" /></svg>
+    </span>
+    <p class="gate-kicker">Last step</p>
+    <h1 class="gate-title">Weekly access</h1>
+    <p class="gate-copy">See every role on the board, as soon as it is read.</p>
+    <div class="gate-price">
+      <span class="gate-amount">$2.99</span>
+      <span class="gate-period">per week</span>
+    </div>
+    <ul class="gate-perks">
+      <li>All worldwide roles</li>
+      <li>New roles as the boards are read</li>
+      <li>Your saved and applied lists</li>
+      <li>Cancel anytime</li>
+    </ul>
+    <button class="gate-cta gate-cta-buy" type="button" id="gate-pay">Start weekly access ${ARROW}</button>
+    <p class="gate-note" id="gate-note" role="status"></p>
+    <p class="gate-fine">Secure card payment. Billed every week until you cancel.</p>
+    <button class="gate-link" type="button" id="gate-switch">Use a different account</button>`;
+
+  const note = gateCard.querySelector('#gate-note');
+  const pay = gateCard.querySelector('#gate-pay');
+
+  pay.addEventListener('click', async () => {
+    pay.disabled = true;
+    pay.textContent = 'Opening payment\u2026';
+    try {
+      const response = await fetch('/api/checkout', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ email: user?.email ?? '' }),
+      });
+      if (!response.ok) throw new Error('checkout failed');
+      const data = await response.json();
+      if (!data.url) throw new Error('no checkout url');
+      window.location.href = data.url;
+    } catch {
+      note.textContent = 'Card payments are not connected yet. Please try again later.';
+      pay.disabled = false;
+      pay.innerHTML = `Start weekly access ${ARROW}`;
+    }
+  });
+
+  gateCard.querySelector('#gate-switch').addEventListener('click', () => {
+    try {
+      localStorage.removeItem(USER_KEY);
+    } catch {
+      // Nothing to clear.
+    }
+    renderProfile();
+    resolveGate();
+  });
+}
+
+document.addEventListener('rw:userchange', () => {
+  closeSignin();
+  gateState = readOnboarding();
+  resolveGate();
 });
 
 function updateBadge() {
@@ -727,6 +1000,8 @@ syncControls();
 updateSaved();
 updateApplied();
 renderProfile();
+initSignin();
+resolveGate();
 skeletons(5);
 load({ reset: true });
 loadFilters();

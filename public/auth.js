@@ -94,6 +94,7 @@ function onCredential(response) {
   });
   render();
   setNote('');
+  document.dispatchEvent(new CustomEvent('rw:userchange', { detail: signedIn }));
 }
 
 function setNote(text) {
@@ -170,7 +171,10 @@ function render() {
     return;
   }
 
-  title.textContent = 'Sign in to see the company';
+  title.textContent = modal.dataset.title || 'Sign in to see the company';
+  copy.textContent =
+    modal.dataset.copy ||
+    'Fresh roles keep the company hidden. Sign in with Google to see who is hiring and open the role.';
   copy.hidden = false;
   google.hidden = false;
   fine.hidden = false;
@@ -231,4 +235,8 @@ export function initSignin() {
 export function openSignin() {
   if (!modal) initSignin();
   openModal();
+}
+
+export function closeSignin() {
+  closeModal();
 }

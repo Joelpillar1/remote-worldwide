@@ -17,7 +17,22 @@
       .dash-main { padding-top: 22px; }
     </style>
   </head>
-  <body class="landing">
+  <body class="landing gate-pending">
+    <div class="gate" id="gate">
+      <div class="gate-shell">
+        <a class="gate-brand" href="/">
+          <span class="lp-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <circle cx="12" cy="12" r="7.4" stroke="currentColor" stroke-width="1.7" />
+              <path d="M4.6 12h14.8M12 4.6c2.5 2.3 3.7 4.7 3.7 7.4S14.5 17.1 12 19.4c-2.5-2.3-3.7-4.7-3.7-7.4S9.5 6.9 12 4.6Z" stroke="currentColor" stroke-width="1.7" />
+            </svg>
+          </span>
+          Remote Worldwide
+        </a>
+        <section class="gate-card" id="gate-card" aria-live="polite"></section>
+      </div>
+    </div>
+
     <div class="app-shell">
       <aside class="app-side" id="app-side" aria-label="Saved and applied roles">
         <div class="app-side-head">
@@ -201,6 +216,50 @@
     </div>
 
     <div class="app-veil" id="side-veil"></div>
+
+    <div
+      class="lp-modal"
+      id="signin-modal"
+      data-title="Create your account"
+      data-copy="Sign in with Google to continue. Then answer five quick questions about the work you want."
+      hidden
+    >
+      <div class="lp-modal-veil" data-close></div>
+      <div class="lp-modal-card" role="dialog" aria-modal="true" aria-labelledby="signin-title" aria-describedby="signin-copy" tabindex="-1">
+        <button class="lp-modal-close" type="button" data-close aria-label="Close">
+          <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 3.5l9 9m0-9-9 9" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" /></svg>
+        </button>
+
+        <span class="lp-modal-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <circle cx="12" cy="12" r="7.4" stroke="currentColor" stroke-width="1.7" />
+            <path d="M4.6 12h14.8M12 4.6c2.5 2.3 3.7 4.7 3.7 7.4S14.5 17.1 12 19.4c-2.5-2.3-3.7-4.7-3.7-7.4S9.5 6.9 12 4.6Z" stroke="currentColor" stroke-width="1.7" />
+          </svg>
+        </span>
+
+        <h2 id="signin-title">Create your account</h2>
+        <p class="lp-modal-copy" id="signin-copy">
+          Sign in with Google to continue. Then answer five quick questions about the work you want.
+        </p>
+
+        <div class="lp-google" id="google-button"></div>
+        <p class="lp-modal-note" id="signin-note" role="status"></p>
+
+        <div class="lp-modal-user" id="signin-user" hidden>
+          <img id="signin-avatar" alt="" width="44" height="44" />
+          <span>
+            <strong id="signin-name"></strong>
+            <small id="signin-email"></small>
+          </span>
+        </div>
+        <a class="lp-modal-cta" id="signin-board" href="/dashboard" hidden>Continue</a>
+
+        <p class="lp-modal-fine" id="signin-fine">
+          We ask Google for your name, email and picture only. We do not post or email
+          for you.
+        </p>
+      </div>
+    </div>
 
     <script src="/board.js" type="module"></script>
   </body>
