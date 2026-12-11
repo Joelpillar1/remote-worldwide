@@ -705,17 +705,55 @@ const SNAPSHOT_MARK = `snapshot:${snapshotCompanies.length}:${snapshotJobs.lengt
   snapshotJobs[0]?.id ?? '-'
 }:${snapshotJobs[snapshotJobs.length - 1]?.id ?? '-'}`;
 
+/** Columns an older copy of the companies table may not have. */
+const COMPANY_COLUMNS: [string, string][] = [
+  ['source', "TEXT NOT NULL DEFAULT ''"],
+  ['slug', "TEXT NOT NULL DEFAULT ''"],
+  ['domain', 'TEXT'],
+  ['logo', 'TEXT'],
+  ['accent', 'TEXT'],
+  ['active', 'INTEGER NOT NULL DEFAULT 1'],
+  ['job_count', 'INTEGER NOT NULL DEFAULT 0'],
+  ['last_checked_at', 'TEXT'],
+  ['last_error', 'TEXT'],
+  ['created_at', "TEXT NOT NULL DEFAULT ''"],
+];
+
+/** Adds a missing column, so an old table does not block the rest. */
+async function repairCompanies(env: Env): Promise<void> {
+  const info = await env.DB.prepare('PRAGMA table_info(companies)').all<{ name: string }>();
+  const have = new Set((info.results ?? []).map((row) => row.name));
+  if (have.size === 0) return;
+  for (const [name, type] of COMPANY_COLUMNS) {
+    if (have.has(name)) continue;
+    await env.DB.prepare(`ALTER TABLE companies ADD COLUMN ${name} ${type}`).run();
+  }
+}
+
 /** Creates the tables. One call, so it fits the free plan's call limit. */
 let schemaReady: Promise<void> | null = null;
 
 function ensureSchema(env: Env): Promise<void> {
   if (!schemaReady) {
-    schemaReady = env.DB.batch(SCHEMA.map((statement) => env.DB.prepare(statement)))
-      .then(() => undefined)
-      .catch((error) => {
-        schemaReady = null;
-        throw error;
-      });
+    schemaReady = (async () => {
+      await repairCompanies(env);
+      try {
+        await env.DB.batch(SCHEMA.map((statement) => env.DB.prepare(statement)));
+      } catch {
+        // One statement may still fail on an old table. Run them one by one
+        // so the later tables, such as signups, are still created.
+        for (const statement of SCHEMA) {
+          try {
+            await env.DB.prepare(statement).run();
+          } catch (error) {
+            console.error('schema statement failed', error);
+          }
+        }
+      }
+    })().catch((error) => {
+      schemaReady = null;
+      throw error;
+    });
   }
   return schemaReady;
 }
