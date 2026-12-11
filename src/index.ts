@@ -398,7 +398,7 @@ async function saveSignup(request: Request, env: Env): Promise<Response> {
   const answers = cleanAnswers(body.answers);
 
   try {
-    await ensureData(env);
+    await ensureSchema(env);
     await env.DB.prepare(
       `INSERT INTO signups (email, name, picture, answers)
        VALUES (?, ?, ?, ?)
@@ -428,7 +428,7 @@ async function adminSignups(request: Request, env: Env): Promise<Response> {
 
   if (!env.DB) return privateJson({ error: 'No database.' }, 503);
   try {
-    await ensureData(env);
+    await ensureSchema(env);
     const rows = await env.DB.prepare(
       `SELECT email, name, answers, created_at, updated_at
        FROM signups ORDER BY created_at DESC LIMIT 1000`,
@@ -531,7 +531,7 @@ async function webhookIsReal(request: Request, env: Env, raw: string): Promise<b
 async function isRevoked(env: Env, membershipId: string): Promise<boolean> {
   if (!env.DB) return false;
   try {
-    await ensureData(env);
+    await ensureSchema(env);
     const row = await env.DB.prepare(
       'SELECT membership_id FROM revoked_memberships WHERE membership_id = ?',
     )
@@ -547,7 +547,7 @@ async function isRevoked(env: Env, membershipId: string): Promise<boolean> {
 async function setRevoked(env: Env, membershipId: string, revoked: boolean): Promise<void> {
   memberCache.delete(membershipId);
   if (!env.DB) return;
-  await ensureData(env);
+  await ensureSchema(env);
   if (revoked) {
     await env.DB.prepare(
       `INSERT INTO revoked_memberships (membership_id, revoked_at) VALUES (?, ?)
@@ -700,9 +700,24 @@ const SNAPSHOT_MARK = `snapshot:${snapshotCompanies.length}:${snapshotJobs.lengt
   snapshotJobs[0]?.id ?? '-'
 }:${snapshotJobs[snapshotJobs.length - 1]?.id ?? '-'}`;
 
+/** Creates the tables. One call, so it fits the free plan's call limit. */
+let schemaReady: Promise<void> | null = null;
+
+function ensureSchema(env: Env): Promise<void> {
+  if (!schemaReady) {
+    schemaReady = env.DB.batch(SCHEMA.map((statement) => env.DB.prepare(statement)))
+      .then(() => undefined)
+      .catch((error) => {
+        schemaReady = null;
+        throw error;
+      });
+  }
+  return schemaReady;
+}
+
 /** Runs once per Worker instance: create the tables and fill an empty database. */
 async function prepare(env: Env): Promise<void> {
-  await env.DB.batch(SCHEMA.map((statement) => env.DB.prepare(statement)));
+  await ensureSchema(env);
 
   // A cold start must not rewrite the whole snapshot. The free plan limits
   // database writes per day, so leave a warm database alone.
@@ -712,11 +727,17 @@ async function prepare(env: Env): Promise<void> {
     env.DB.prepare('SELECT count(*) AS n FROM companies').first<{ n: number }>(),
   ]);
 
-  if (
-    lastRun?.note === SNAPSHOT_MARK &&
-    jobCount?.n === snapshotJobs.length &&
-    companyCount?.n === snapshotCompanies.length
-  ) {
+  // The rows are already in place. Only record the run, so a cold start on
+  // the free plan stays under its limited number of calls.
+  if (jobCount?.n === snapshotJobs.length && companyCount?.n === snapshotCompanies.length) {
+    if (lastRun?.note !== SNAPSHOT_MARK) {
+      await env.DB.prepare(
+        `INSERT INTO runs (finished_at, companies_read, companies_ok, jobs_seen, jobs_kept, jobs_added, jobs_closed, note)
+         VALUES (?, ?, ?, ?, ?, 0, 0, ?)`,
+      )
+        .bind(updatedAt, snapshotCompanies.length, snapshotCompanies.length, snapshotJobs.length, snapshotJobs.length, SNAPSHOT_MARK)
+        .run();
+    }
     return;
   }
 
