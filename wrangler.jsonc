@@ -15,6 +15,9 @@
       "database_id": "1ad50dc8-a5b9-4033-b3a0-9cbd0532791f"
     }
   ],
+  "vars": {
+    "WHOP_CHECKOUT_URL": "https://whop.com/careerhut/weekly-pass-b9-edf7/"
+  },
   "observability": {
     "enabled": true
   }

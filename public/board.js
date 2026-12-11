@@ -648,6 +648,7 @@ function showPaywall(user) {
     <p class="gate-copy">See every role on the board, as soon as it is read.</p>
     <div class="gate-price">
       <span class="gate-amount">$2.99</span>
+      <span class="gate-was">$5.98</span>
       <span class="gate-period">per week</span>
     </div>
     <div class="gate-spots">

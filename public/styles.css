@@ -1993,6 +1993,16 @@ body.gate-pending .app-shell {
   font-variant-numeric: tabular-nums;
 }
 
+.gate-was {
+  color: var(--lp-muted);
+  font-size: clamp(1.4rem, 4.5vw, 1.7rem);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  text-decoration: line-through;
+  font-variant-numeric: tabular-nums;
+}
+
 .gate-period {
   color: var(--lp-muted);
   font-size: 14px;
