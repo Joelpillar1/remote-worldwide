@@ -377,6 +377,10 @@ async function getStats(env: Env): Promise<Response> {
 function snapshotResponse(url: URL): Response {
   const path = url.pathname;
 
+  if (path === '/api/checkout') {
+    return json({ url: null, error: 'Whop is not connected yet.' }, 503);
+  }
+
   if (path === '/api/stats') {
     const companyIds = new Set(snapshotJobs.map((job) => job.company_id));
     const sources = new Map<string, { jobs: number; companies: Set<string> }>();
@@ -507,6 +511,8 @@ export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
 
+    if (url.pathname === '/api/checkout') return checkoutLink(env);
+
     if (url.pathname.startsWith('/api/')) {
       if (!env.DB) return snapshotResponse(url);
       try {
@@ -515,7 +521,6 @@ export default {
         if (url.pathname === '/api/companies') return await listCompanies(url, env);
         if (url.pathname === '/api/teams') return await listTeams(env);
         if (url.pathname === '/api/stats') return await getStats(env);
-        if (url.pathname === '/api/checkout') return checkoutLink(env);
         return json({ error: 'Not found' }, 404);
       } catch (error) {
         console.error('api error', url.pathname, error);
