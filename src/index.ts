@@ -418,7 +418,10 @@ async function saveSignup(request: Request, env: Env): Promise<Response> {
 }
 
 async function adminSignups(request: Request, env: Env): Promise<Response> {
-  if (request.method !== 'GET') return privateJson({ error: 'Use GET.' }, 405);
+  const method = request.method;
+  if (method !== 'GET' && method !== 'DELETE') {
+    return privateJson({ error: 'Use GET or DELETE.' }, 405);
+  }
 
   const key = (env.ADMIN_KEY ?? '').trim();
   if (!key) return privateJson({ error: 'Set ADMIN_KEY in Cloudflare first.' }, 503);
@@ -427,6 +430,29 @@ async function adminSignups(request: Request, env: Env): Promise<Response> {
   }
 
   if (!env.DB) return privateJson({ error: 'No database.' }, 503);
+
+  // DELETE removes one row. The email comes in the body or in the query.
+  if (method === 'DELETE') {
+    let raw = '';
+    try {
+      raw = String(((await request.json()) as { email?: unknown }).email ?? '');
+    } catch {
+      // No JSON body. Try the query string instead.
+    }
+    if (!raw) raw = new URL(request.url).searchParams.get('email') ?? '';
+    const email = raw.trim().toLowerCase().slice(0, 160);
+    if (!email) return privateJson({ error: 'An email is required.' }, 400);
+
+    try {
+      await ensureSchema(env);
+      const result = await env.DB.prepare('DELETE FROM signups WHERE email = ?').bind(email).run();
+      return privateJson({ ok: true, removed: result.meta?.changes ?? 0 });
+    } catch (error) {
+      console.error('admin delete error', error);
+      return privateJson({ error: 'Could not remove the sign-up.' }, 502);
+    }
+  }
+
   try {
     await ensureSchema(env);
     const rows = await env.DB.prepare(

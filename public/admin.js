@@ -33,7 +33,7 @@ function writeKey(value) {
 }
 
 function empty(message) {
-  rows.innerHTML = `<tr><td colspan="4" class="ad-empty">${message}</td></tr>`;
+  rows.innerHTML = `<tr><td colspan="5" class="ad-empty">${message}</td></tr>`;
 }
 
 function answersText(answers) {
@@ -76,10 +76,44 @@ function render() {
     answers.className = 'ad-answers';
     answers.textContent = answersText(person.answers);
 
-    row.append(joined, name, email, answers);
+    const remove = document.createElement('td');
+    remove.className = 'ad-cell-remove';
+    const removeButton = document.createElement('button');
+    removeButton.type = 'button';
+    removeButton.className = 'ad-remove';
+    removeButton.textContent = 'Delete';
+    removeButton.setAttribute('aria-label', `Delete ${person.email}`);
+    removeButton.addEventListener('click', () => removePerson(person));
+    remove.append(removeButton);
+
+    row.append(joined, name, email, answers, remove);
     rows.append(row);
   }
   countLabel.textContent = `${list.length} sign-up${list.length === 1 ? '' : 's'}, newest first.`;
+}
+
+async function removePerson(person) {
+  if (!confirm(`Delete ${person.email}? This cannot be undone.`)) return;
+  note.textContent = 'Deleting…';
+  try {
+    const response = await fetch('/api/admin/signups', {
+      method: 'DELETE',
+      headers: { 'x-admin-key': key, 'content-type': 'application/json' },
+      body: JSON.stringify({ email: person.email }),
+    });
+    const data = await response.json().catch(() => ({}));
+    if (response.status === 401) {
+      note.textContent = 'That key is wrong.';
+      return;
+    }
+    if (!response.ok) throw new Error('delete failed');
+    list = list.filter((item) => item.email !== person.email);
+    render();
+    csvButton.disabled = list.length === 0;
+    note.textContent = data.removed ? `Deleted ${person.email}.` : `No row for ${person.email}.`;
+  } catch {
+    note.textContent = 'The sign-up could not be deleted. Try again.';
+  }
 }
 
 async function load() {
