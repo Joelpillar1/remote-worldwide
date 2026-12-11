@@ -2117,6 +2117,60 @@ body.gate-pending .app-shell {
   color: var(--lp-ink);
 }
 
+/* payment received page */
+
+a.gate-cta {
+  text-decoration: none;
+}
+
+.gate-icon.is-ok {
+  background: linear-gradient(150deg, #6ede9f, #159d63 70%);
+}
+
+.gate-receipt {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 16px;
+  padding: 10px 13px;
+  border: 1px dashed var(--lp-line);
+  border-radius: 12px;
+  color: var(--lp-muted);
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.gate-next {
+  display: grid;
+  gap: 10px;
+  margin-top: 22px;
+  padding: 0;
+  list-style: none;
+}
+
+.gate-next li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  color: var(--lp-soft);
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.gate-next-mark {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #eef3ff;
+  color: #2f6bff;
+  font-size: 11.5px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
 @media (max-width: 420px) {
   .gate-card {
     padding: 24px 18px 20px;
