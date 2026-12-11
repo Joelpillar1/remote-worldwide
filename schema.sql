@@ -68,6 +68,19 @@ CREATE TABLE IF NOT EXISTS revoked_memberships (
   revoked_at    TEXT NOT NULL DEFAULT (datetime('now'))
 );
 
+-- People who finished the five questions. One row per email, so a repeat
+-- visit updates the answers instead of adding a second row.
+CREATE TABLE IF NOT EXISTS signups (
+  email      TEXT PRIMARY KEY,
+  name       TEXT,
+  picture    TEXT,
+  answers    TEXT,
+  created_at TEXT NOT NULL DEFAULT (datetime('now')),
+  updated_at TEXT NOT NULL DEFAULT (datetime('now'))
+);
+
+CREATE INDEX IF NOT EXISTS signups_created ON signups (created_at DESC);
+
 CREATE TABLE IF NOT EXISTS runs (
   id             INTEGER PRIMARY KEY AUTOINCREMENT,
   started_at     TEXT NOT NULL DEFAULT (datetime('now')),

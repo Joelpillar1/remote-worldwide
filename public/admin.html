@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Sign-ups — Remote Worldwide</title>
+    <meta name="theme-color" content="#f4f6fa" />
+    <link rel="preload" href="/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%234c8dff'/%3E%3C/svg%3E" />
+    <style>
+      :root {
+        --ad-ink: #1b2434;
+        --ad-soft: #3f4b60;
+        --ad-muted: #6c7889;
+        --ad-line: #e3e7ef;
+        --ad-page: #f4f6fa;
+        --ad-blue: #4c8dff;
+      }
+      body {
+        margin: 0;
+        background: var(--ad-page);
+        color: var(--ad-ink);
+        font-family: 'Bricolage Grotesque', system-ui, sans-serif;
+        font-size: 16px;
+        line-height: 1.5;
+      }
+      .ad-wrap {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 40px 20px 64px;
+      }
+      .ad-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 22px;
+      }
+      .ad-head h1 {
+        margin: 0;
+        font-size: 30px;
+        letter-spacing: -0.02em;
+      }
+      .ad-head p {
+        margin: 4px 0 0;
+        color: var(--ad-muted);
+        font-size: 15px;
+      }
+      .ad-key {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .ad-key input {
+        padding: 11px 13px;
+        border: 1px solid var(--ad-line);
+        border-radius: 12px;
+        background: #fff;
+        font: inherit;
+        font-size: 15px;
+        min-width: 220px;
+      }
+      .ad-key input:focus-visible {
+        outline: 2px solid var(--ad-blue);
+        outline-offset: 1px;
+      }
+      button {
+        padding: 11px 16px;
+        border: 0;
+        border-radius: 12px;
+        background: var(--ad-ink);
+        color: #fff;
+        font: inherit;
+        font-size: 15px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      button:disabled {
+        opacity: 0.55;
+        cursor: default;
+      }
+      .ad-ghost {
+        background: #fff;
+        color: var(--ad-ink);
+        border: 1px solid var(--ad-line);
+      }
+      .ad-note {
+        margin: 0 0 18px;
+        min-height: 22px;
+        color: var(--ad-soft);
+        font-size: 15px;
+      }
+      .ad-card {
+        background: #fff;
+        border: 1px solid var(--ad-line);
+        border-radius: 18px;
+        overflow: hidden;
+      }
+      .ad-scroll {
+        overflow-x: auto;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 14.5px;
+      }
+      th,
+      td {
+        padding: 12px 14px;
+        text-align: left;
+        vertical-align: top;
+        border-bottom: 1px solid var(--ad-line);
+        white-space: nowrap;
+      }
+      th {
+        font-size: 12.5px;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        color: var(--ad-muted);
+        background: #fafbfd;
+      }
+      td.ad-answers {
+        white-space: normal;
+        min-width: 320px;
+        color: var(--ad-soft);
+      }
+      tr:last-child td {
+        border-bottom: 0;
+      }
+      .ad-empty {
+        padding: 32px 18px;
+        color: var(--ad-muted);
+        text-align: center;
+      }
+      .ad-tools {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        flex-wrap: wrap;
+        margin-top: 16px;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="ad-wrap">
+      <header class="ad-head">
+        <div>
+          <h1>Sign-ups</h1>
+          <p id="ad-count">Enter your key to load the list.</p>
+        </div>
+        <form class="ad-key" id="ad-form">
+          <label for="ad-key" class="sr-only" style="position: absolute; left: -9999px">Admin key</label>
+          <input id="ad-key" type="password" autocomplete="current-password" placeholder="Admin key" />
+          <button type="submit" id="ad-load">Load</button>
+        </form>
+      </header>
+
+      <p class="ad-note" id="ad-note" role="status"></p>
+
+      <div class="ad-card">
+        <div class="ad-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Joined</th>
+                <th scope="col">Name</th>
+                <th scope="col">Email</th>
+                <th scope="col">Answers</th>
+              </tr>
+            </thead>
+            <tbody id="ad-rows">
+              <tr>
+                <td colspan="4" class="ad-empty">Nothing loaded yet.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="ad-tools">
+        <button type="button" class="ad-ghost" id="ad-csv" disabled>Download CSV</button>
+        <button type="button" class="ad-ghost" id="ad-reload" disabled>Refresh</button>
+      </div>
+    </main>
+
+    <script type="module" src="/admin.js"></script>
+  </body>
+</html>

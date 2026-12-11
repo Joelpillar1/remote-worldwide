@@ -487,6 +487,30 @@ function saveOnboarding() {
 }
 
 /*
+ * The answers go to the Worker, which keeps one row per email. This is what
+ * fills the private list at /admin. A failure here never blocks the flow.
+ */
+let signupPosted = '';
+
+function reportSignup(user) {
+  if (!user?.email) return;
+  const answers = { ...gateState.answers };
+  const stamp = `${user.email}|${JSON.stringify(answers)}`;
+  if (signupPosted === stamp) return;
+  signupPosted = stamp;
+  fetch('/api/signup', {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({
+      email: user.email,
+      name: user.name ?? '',
+      picture: user.picture ?? '',
+      answers,
+    }),
+  }).catch(() => {});
+}
+
+/*
  * Paid access lives in an HttpOnly cookie that only the Worker can set, after
  * it asks Whop if the payment and the membership are real. The page cannot
  * read or fake that cookie, so it asks /api/session instead.
@@ -536,6 +560,8 @@ async function resolveGate() {
     return;
   }
 
+  reportSignup(user);
+
   const current = await readSession(true);
   if (run !== gateRun) return;
 
@@ -557,7 +583,7 @@ function showSigninGate() {
     <h1 class="gate-title">Create your account</h1>
     <p class="gate-copy">Sign in with Google. Then answer five quick questions and choose your access.</p>
     <button class="gate-cta" type="button" id="gate-signin">Continue with Google ${ARROW}</button>
-    <p class="gate-fine">Free to join. We ask Google for your name, email and picture only.</p>`;
+    <p class="gate-fine">Free to join. We keep your name, email and answers to improve the list. We do not sell them.</p>`;
 
   gateCard.querySelector('#gate-signin').addEventListener('click', () => openSignin());
 }
@@ -623,6 +649,7 @@ function showQuestion(step) {
       gateState.complete = true;
       gateState.step = step;
       saveOnboarding();
+      reportSignup(readUser());
       showPaywall(readUser());
       return;
     }

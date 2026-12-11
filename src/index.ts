@@ -27,6 +27,8 @@ export interface Env {
   SESSION_SECRET?: string;
   /** Signing secret of the Whop webhook endpoint (`ws_...`). */
   WHOP_WEBHOOK_SECRET?: string;
+  /** Password for the private sign-up list at /admin. Set it yourself. */
+  ADMIN_KEY?: string;
   /** Only for tests and the Whop sandbox. Defaults to the live API. */
   WHOP_API_BASE?: string;
 }
@@ -328,6 +330,137 @@ function signOut(): Response {
       'set-cookie': accessCookie('', 0),
     },
   });
+}
+
+/* ---- Sign-ups ----------------------------------------------------------
+ * The five onboarding answers are sent here when a visitor finishes them.
+ * One row per email. The list is private: /admin needs the ADMIN_KEY secret.
+ */
+
+const SIGNUP_FIELDS = new Set(['work', 'level', 'size', 'region', 'priorities']);
+const signupTries = new Map<string, { count: number; reset: number }>();
+
+function tooManySignups(ip: string): boolean {
+  const now = Date.now();
+  const entry = signupTries.get(ip);
+  if (!entry || entry.reset < now) {
+    signupTries.set(ip, { count: 1, reset: now + 60 * 60 * 1000 });
+    return false;
+  }
+  entry.count += 1;
+  return entry.count > 30;
+}
+
+/** Keeps only the known questions and plain text answers. */
+function cleanAnswers(raw: unknown): Record<string, string | string[]> {
+  const out: Record<string, string | string[]> = {};
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return out;
+  for (const [key, value] of Object.entries(raw as Record<string, unknown>)) {
+    if (!SIGNUP_FIELDS.has(key)) continue;
+    if (typeof value === 'string') {
+      const text = value.trim().slice(0, 40);
+      if (text) out[key] = text;
+    } else if (Array.isArray(value)) {
+      const list = value
+        .filter((item): item is string => typeof item === 'string')
+        .map((item) => item.trim().slice(0, 40))
+        .filter((item) => item.length > 0)
+        .slice(0, 6);
+      if (list.length > 0) out[key] = list;
+    }
+  }
+  return out;
+}
+
+async function saveSignup(request: Request, env: Env): Promise<Response> {
+  if (request.method !== 'POST') return privateJson({ error: 'Use POST.' }, 405);
+  if (!env.DB) return privateJson({ error: 'Sign-ups are not connected yet.' }, 503);
+
+  const ip = request.headers.get('cf-connecting-ip') ?? 'unknown';
+  if (tooManySignups(ip)) return privateJson({ error: 'Too many tries. Wait a while.' }, 429);
+
+  let body: { email?: unknown; name?: unknown; picture?: unknown; answers?: unknown } = {};
+  try {
+    body = (await request.json()) as typeof body;
+  } catch {
+    return privateJson({ error: 'Bad JSON.' }, 400);
+  }
+
+  const email = String(body.email ?? '').trim().toLowerCase().slice(0, 160);
+  if (!/^[^\s@]+@[^\s@.]+\.[^\s@]{2,}$/.test(email)) {
+    return privateJson({ error: 'A valid email is required.' }, 400);
+  }
+
+  const name = String(body.name ?? '').trim().slice(0, 80);
+  const picture = /^https:\/\//.test(String(body.picture ?? '').trim())
+    ? String(body.picture).trim().slice(0, 400)
+    : '';
+  const answers = cleanAnswers(body.answers);
+
+  try {
+    await ensureData(env);
+    await env.DB.prepare(
+      `INSERT INTO signups (email, name, picture, answers)
+       VALUES (?, ?, ?, ?)
+       ON CONFLICT(email) DO UPDATE SET
+         name = excluded.name,
+         picture = excluded.picture,
+         answers = excluded.answers,
+         updated_at = datetime('now')`,
+    )
+      .bind(email, name, picture, JSON.stringify(answers))
+      .run();
+    return privateJson({ ok: true });
+  } catch (error) {
+    console.error('signup error', error);
+    return privateJson({ error: 'Could not save.' }, 502);
+  }
+}
+
+async function adminSignups(request: Request, env: Env): Promise<Response> {
+  if (request.method !== 'GET') return privateJson({ error: 'Use GET.' }, 405);
+
+  const key = (env.ADMIN_KEY ?? '').trim();
+  if (!key) return privateJson({ error: 'Set ADMIN_KEY in Cloudflare first.' }, 503);
+  if (!sameText((request.headers.get('x-admin-key') ?? '').trim(), key)) {
+    return privateJson({ error: 'Wrong key.' }, 401);
+  }
+
+  if (!env.DB) return privateJson({ error: 'No database.' }, 503);
+  try {
+    await ensureData(env);
+    const rows = await env.DB.prepare(
+      `SELECT email, name, answers, created_at, updated_at
+       FROM signups ORDER BY created_at DESC LIMIT 1000`,
+    ).all<{ email: string; name: string | null; answers: string | null; created_at: string; updated_at: string }>();
+
+    const signups = (rows.results ?? []).map((row) => {
+      let answers: Record<string, string | string[]> = {};
+      try {
+        answers = JSON.parse(row.answers ?? '{}') as Record<string, string | string[]>;
+      } catch {
+        // An old row may hold text that is not JSON.
+      }
+      return {
+        email: row.email,
+        name: row.name ?? '',
+        answers,
+        joinedAt: row.created_at,
+        updatedAt: row.updated_at,
+      };
+    });
+
+    return new Response(JSON.stringify({ signups, count: signups.length }), {
+      headers: {
+        'content-type': 'application/json; charset=utf-8',
+        'cache-control': 'no-store',
+        'x-robots-tag': 'noindex',
+      },
+    });
+  } catch (error) {
+    console.error('admin signups error', error);
+    return privateJson({ error: 'Could not read the list.' }, 502);
+  }
 }
 
 /* ---- Whop webhook ------------------------------------------------------
@@ -999,6 +1132,8 @@ async function handleApi(request: Request, url: URL, env: Env): Promise<Response
     if (request.method !== 'POST') return json({ error: 'Use POST.' }, 405, true);
     return signOut();
   }
+  if (url.pathname === '/api/signup') return saveSignup(request, env);
+  if (url.pathname === '/api/admin/signups') return adminSignups(request, env);
 
   // The roles themselves need the paid cookie. Stats, teams and company
   // names stay public for the landing page.
