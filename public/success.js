@@ -5,10 +5,13 @@
  *   status=success  and payment_id=pay_...   (hosted checkout link)
  *   status=succeeded and payment=pay_...     (embedded checkout return)
  * A failed or canceled payment arrives with status=failed or status=canceled.
+ *
+ * The page does not unlock anything itself. It sends the payment id to
+ * /api/unlock. The Worker asks Whop if the payment is paid and the membership
+ * is active, then sets an HttpOnly cookie. Only that cookie opens the board.
  */
 
 const USER_KEY = 'rw-user';
-const ACCESS_KEY = 'remote-worldwide:access';
 
 const card = document.querySelector('#success-card');
 
@@ -40,30 +43,50 @@ function readUser() {
   }
 }
 
-/* The board reads this key, then opens without the paywall. */
-function grantAccess(email) {
-  if (!email) return false;
-  try {
-    localStorage.setItem(ACCESS_KEY, email);
-    return true;
-  } catch {
-    return false;
-  }
-}
-
 function shortId(id) {
   return id.length > 18 ? `${id.slice(0, 14)}…` : id;
 }
 
-function showPaid() {
+async function checkPayment(id) {
+  try {
+    const response = await fetch('/api/unlock', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ paymentId: id }),
+    });
+    const data = await response.json().catch(() => ({}));
+    return { ok: response.ok && data.active === true, data };
+  } catch {
+    return { ok: false, data: {} };
+  }
+}
+
+async function checkSession() {
+  try {
+    const response = await fetch('/api/session', { headers: { accept: 'application/json' } });
+    const data = response.ok ? await response.json() : {};
+    return { ok: data.active === true, data };
+  } catch {
+    return { ok: false, data: {} };
+  }
+}
+
+function showChecking() {
+  card.innerHTML = `
+    <span class="gate-icon" aria-hidden="true">${CARD_ICON}</span>
+    <p class="gate-kicker">Payment received</p>
+    <h1 class="gate-title">Confirming your weekly pass</h1>
+    <p class="gate-copy">This takes a few seconds. Do not close this page.</p>`;
+}
+
+function showPaid(email) {
   const user = readUser();
-  const unlocked = grantAccess(user?.email);
   const who = user?.name ? escapeHtml(user.name.split(/\s+/)[0]) : '';
 
   card.innerHTML = `
     <span class="gate-icon is-ok" aria-hidden="true">${CHECK}</span>
     <p class="gate-kicker">Payment successful</p>
-    <h1 class="gate-title">${unlocked && who ? `${who}, you are in` : 'You are in'}</h1>
+    <h1 class="gate-title">${who ? `${who}, you are in` : 'You are in'}</h1>
     <p class="gate-copy">Your weekly access is on. The board is ready for you.</p>
     <div class="gate-price">
       <span class="gate-amount">$2.99</span>
@@ -81,16 +104,24 @@ function showPaid() {
     </ul>
     <a class="gate-cta gate-cta-buy" id="success-go" href="/dashboard">Open the board ${ARROW}</a>
     <p class="gate-fine">Billed every week through Whop until you cancel. A receipt is in your email. Cancel anytime in your Whop account.</p>
-    ${
-      user
-        ? '<p class="gate-note" id="success-note">Signed in as ' + escapeHtml(user.email ?? '') + '</p>'
-        : '<p class="gate-note" id="success-note">Sign in with the same email you paid with, then the board opens.</p>'
-    }`;
+    <p class="gate-note" id="success-note">${
+      email ? `Signed in as ${escapeHtml(email)}.` : 'Signed in with your Google account.'
+    }</p>`;
 
-  if (!unlocked && !user) {
+  if (!user) {
     const go = card.querySelector('#success-go');
     go.textContent = 'Sign in and open the board';
   }
+}
+
+function showUnconfirmed(message) {
+  card.innerHTML = `
+    <span class="gate-icon" aria-hidden="true">${CARD_ICON}</span>
+    <p class="gate-kicker">Payment received</p>
+    <h1 class="gate-title">We could not confirm it yet</h1>
+    <p class="gate-copy">${escapeHtml(message)} Your card may not be charged if Whop shows no payment.</p>
+    <a class="gate-cta" href="/dashboard">Open the board ${ARROW}</a>
+    <p class="gate-fine">If the card was charged, keep this address and open it again in a minute. The pass turns on as soon as Whop confirms.</p>`;
 }
 
 function showFailed() {
@@ -113,6 +144,34 @@ function showUnknown() {
     <p class="gate-fine">Paid but still locked? Send your Whop receipt to the address in the footer and we will open access.</p>`;
 }
 
-if (status === 'success' || status === 'succeeded') showPaid();
-else if (status === 'failed' || status === 'canceled' || status === 'error') showFailed();
-else showUnknown();
+async function start() {
+  if (status === 'failed' || status === 'canceled' || status === 'error') {
+    showFailed();
+    return;
+  }
+
+  if (status !== 'success' && status !== 'succeeded') {
+    // A returning buyer may already have the cookie.
+    const current = await checkSession();
+    if (current.ok) showPaid(current.data.email ?? '');
+    else showUnknown();
+    return;
+  }
+
+  if (!paymentId) {
+    const current = await checkSession();
+    if (current.ok) showPaid(current.data.email ?? '');
+    else showUnconfirmed('The address did not include a payment id.');
+    return;
+  }
+
+  showChecking();
+  const result = await checkPayment(paymentId);
+  if (result.ok) {
+    showPaid(result.data.email ?? '');
+    return;
+  }
+  showUnconfirmed(result.data.error ?? 'Whop did not answer.');
+}
+
+start();

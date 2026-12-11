@@ -413,6 +413,8 @@ profileAction.addEventListener('click', () => {
   } catch {
     // A private window may refuse storage. The page still works.
   }
+  session = null;
+  fetch('/api/signout', { method: 'POST' }).catch(() => {});
   renderProfile();
   resolveGate();
 });
@@ -424,7 +426,6 @@ window.addEventListener('storage', (event) => {
 /* Account gate: sign in, a short onboarding, then access. */
 
 const ONBOARDING_KEY = 'remote-worldwide:onboarding';
-const ACCESS_KEY = 'remote-worldwide:access';
 
 const ARROW =
   '<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.5 8h10M8.5 3.5 13 8l-4.5 4.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" /></svg>';
@@ -485,12 +486,23 @@ function saveOnboarding() {
   }
 }
 
-function hasAccess(user) {
+/*
+ * Paid access lives in an HttpOnly cookie that only the Worker can set, after
+ * it asks Whop if the payment and the membership are real. The page cannot
+ * read or fake that cookie, so it asks /api/session instead.
+ */
+let session = null;
+let gateRun = 0;
+
+async function readSession(force = false) {
+  if (session && !force) return session;
   try {
-    return localStorage.getItem(ACCESS_KEY) === user.email;
+    const response = await fetch('/api/session', { headers: { accept: 'application/json' } });
+    session = response.ok ? await response.json() : { active: false };
   } catch {
-    return false;
+    session = { active: false };
   }
+  return session;
 }
 
 let gateState = readOnboarding();
@@ -505,7 +517,8 @@ function showGate() {
   document.body.classList.add('gate-pending');
 }
 
-function resolveGate() {
+async function resolveGate() {
+  const run = (gateRun += 1);
   const user = readUser();
 
   if (!user) {
@@ -523,7 +536,10 @@ function resolveGate() {
     return;
   }
 
-  if (!hasAccess(user)) {
+  const current = await readSession(true);
+  if (run !== gateRun) return;
+
+  if (!current.active) {
     showPaywall(user);
     return;
   }
@@ -698,6 +714,8 @@ function showPaywall(user) {
     } catch {
       // Nothing to clear.
     }
+    session = null;
+    fetch('/api/signout', { method: 'POST' }).catch(() => {});
     renderProfile();
     resolveGate();
   });
@@ -935,6 +953,13 @@ async function load({ reset = false } = {}) {
 
   try {
     const response = await fetch(`/api/jobs?${query.toString()}`);
+    if (response.status === 401) {
+      session = { active: false };
+      jobsList.innerHTML = '';
+      countLabel.textContent = '';
+      resolveGate();
+      return;
+    }
     if (!response.ok) throw new Error('jobs request failed');
     const data = await response.json();
 

@@ -19,6 +19,319 @@ export interface Env {
   WHOP_CHECKOUT_URL?: string;
   /** Whop plan ID, used when no full link is set. */
   WHOP_PLAN_ID?: string;
+  /** Whop API key, read-only. Stored as a Worker secret, never in the repo. */
+  WHOP_API_KEY?: string;
+  /** Older name for the same key. */
+  WHOP_API_TOKEN?: string;
+  /** Extra secret for the access cookie. Falls back to the Whop key. */
+  SESSION_SECRET?: string;
+  /** Only for tests and the Whop sandbox. Defaults to the live API. */
+  WHOP_API_BASE?: string;
+}
+
+/* ---- Paid access -------------------------------------------------------
+ * Flow: Whop sends the buyer to /success with a payment id. The page posts
+ * that id to /api/unlock. This Worker asks Whop if the payment is paid and
+ * if the membership is active, then sets a signed HttpOnly cookie. Only a
+ * request with that cookie may read /api/jobs.
+ */
+
+const WHOP_API = 'https://api.whop.com/api/v1';
+const WEEKLY_PLAN = 'plan_HrGEnUtQV0AtQ';
+const COOKIE_NAME = 'rw_access';
+const COOKIE_TTL = 60 * 60 * 24 * 7;
+const SESSION_CACHE_MS = 5 * 60 * 1000;
+const ACTIVE_MEMBERSHIP = new Set(['active', 'trialing', 'past_due', 'completed']);
+
+const encoder = new TextEncoder();
+
+class LockedError extends Error {
+  constructor(readonly status: number, readonly code: string) {
+    super(code);
+  }
+}
+
+function planId(env: Env): string {
+  return (env.WHOP_PLAN_ID ?? '').trim() || WEEKLY_PLAN;
+}
+
+function whopBase(env: Env): string {
+  return ((env.WHOP_API_BASE ?? '').trim() || WHOP_API).replace(/\/$/, '');
+}
+
+function whopKey(env: Env): string {
+  return ((env.WHOP_API_KEY ?? env.WHOP_API_TOKEN) ?? '').trim();
+}
+
+async function whopGet<T>(env: Env, path: string): Promise<T> {
+  const key = whopKey(env);
+  if (!key) throw new LockedError(503, 'no_key');
+
+  let response: Response;
+  try {
+    response = await fetch(`${whopBase(env)}${path}`, {
+      headers: { authorization: `Bearer ${key}`, accept: 'application/json' },
+      signal: AbortSignal.timeout(8000),
+    });
+  } catch {
+    throw new LockedError(502, 'whop_unreachable');
+  }
+
+  if (response.status === 404) throw new LockedError(404, 'not_found');
+  if (!response.ok) throw new LockedError(502, `whop_${response.status}`);
+  return (await response.json()) as T;
+}
+
+function signingKey(env: Env): string {
+  return (env.SESSION_SECRET ?? '').trim() || whopKey(env);
+}
+
+function base64url(bytes: ArrayBuffer | Uint8Array): string {
+  const view = bytes instanceof Uint8Array ? bytes : new Uint8Array(bytes);
+  let binary = '';
+  for (const byte of view) binary += String.fromCharCode(byte);
+  return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+
+async function sign(env: Env, data: string): Promise<string> {
+  const key = await crypto.subtle.importKey(
+    'raw',
+    encoder.encode(signingKey(env)),
+    { name: 'HMAC', hash: 'SHA-256' },
+    false,
+    ['sign'],
+  );
+  return base64url(await crypto.subtle.sign('HMAC', key, encoder.encode(data)));
+}
+
+function sameText(a: string, b: string): boolean {
+  if (a.length !== b.length) return false;
+  let diff = 0;
+  for (let index = 0; index < a.length; index += 1) diff |= a.charCodeAt(index) ^ b.charCodeAt(index);
+  return diff === 0;
+}
+
+function cookieFrom(request: Request, name: string): string | null {
+  const raw = request.headers.get('cookie');
+  if (!raw) return null;
+  for (const part of raw.split(';')) {
+    const index = part.indexOf('=');
+    if (index < 0) continue;
+    if (part.slice(0, index).trim() === name) return part.slice(index + 1).trim();
+  }
+  return null;
+}
+
+function accessCookie(value: string, maxAge: number): string {
+  return `${COOKIE_NAME}=${value}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${maxAge}`;
+}
+
+async function issueAccess(env: Env, membershipId: string): Promise<{ cookie: string; expiresAt: number }> {
+  const expiresAt = Math.floor(Date.now() / 1000) + COOKIE_TTL;
+  const signature = await sign(env, `${expiresAt}.${membershipId}`);
+  return { cookie: accessCookie(`${expiresAt}.${membershipId}.${signature}`, COOKIE_TTL), expiresAt };
+}
+
+/** Checks only the signature and the date, so /api/jobs stays fast. */
+async function readAccess(request: Request, env: Env): Promise<{ ok: boolean; membershipId?: string }> {
+  if (!signingKey(env)) return { ok: false };
+  const raw = cookieFrom(request, COOKIE_NAME);
+  if (!raw) return { ok: false };
+
+  const parts = raw.split('.');
+  if (parts.length !== 3) return { ok: false };
+  const [expiresAt, membershipId, signature] = parts;
+  if (!/^\d{1,12}$/.test(expiresAt)) return { ok: false };
+  if (!/^mem_[A-Za-z0-9_-]{4,64}$/.test(membershipId)) return { ok: false };
+
+  const expected = await sign(env, `${expiresAt}.${membershipId}`);
+  if (!sameText(signature, expected)) return { ok: false };
+  if (Number(expiresAt) < Math.floor(Date.now() / 1000)) return { ok: false };
+  return { ok: true, membershipId };
+}
+
+type WhopPayment = {
+  id?: string;
+  status?: string | null;
+  substatus?: string | null;
+  membership_id?: string | null;
+  variant_id?: string | null;
+  customer_email?: string | null;
+  user?: { email?: string | null } | null;
+};
+
+type WhopMembership = {
+  id?: string;
+  status?: string | null;
+  variant_id?: string | null;
+  current_period_end?: string | null;
+  email?: string | null;
+  user?: { email?: string | null } | null;
+};
+
+/* A short memory limit, so one address cannot use /api/unlock as a probe. */
+const tries = new Map<string, { count: number; reset: number }>();
+
+function tooManyTries(ip: string): boolean {
+  const now = Date.now();
+  const entry = tries.get(ip);
+  if (!entry || entry.reset < now) {
+    tries.set(ip, { count: 1, reset: now + 10 * 60 * 1000 });
+    return false;
+  }
+  entry.count += 1;
+  return entry.count > 12;
+}
+
+const privateJson = (body: unknown, status = 200): Response => json(body, status, true);
+
+/* Whop calls this when the buyer lands on /success. */
+async function unlock(request: Request, env: Env): Promise<Response> {
+  if (request.method !== 'POST') return privateJson({ error: 'Use POST.' }, 405);
+  if (!whopKey(env)) return privateJson({ error: 'Unlock is not connected yet.' }, 503);
+
+  const ip = request.headers.get('cf-connecting-ip') ?? 'unknown';
+  if (tooManyTries(ip)) return privateJson({ error: 'Too many tries. Wait a few minutes.' }, 429);
+
+  let body: { paymentId?: unknown; payment_id?: unknown } = {};
+  try {
+    body = (await request.json()) as typeof body;
+  } catch {
+    // An empty body is answered below.
+  }
+
+  const raw = String(body?.paymentId ?? body?.payment_id ?? '').trim();
+  const paymentId = raw.split('_secret_')[0] ?? '';
+  if (!/^pay_[A-Za-z0-9]{6,80}$/.test(paymentId)) {
+    return privateJson({ error: 'A payment id is required.' }, 400);
+  }
+
+  try {
+    const payment = await whopGet<WhopPayment>(env, `/payments/${encodeURIComponent(paymentId)}`);
+    const paid = String(payment.status ?? '').toLowerCase() === 'paid';
+    const refunded = String(payment.substatus ?? '').toLowerCase().includes('refund');
+    if (!paid || refunded) return privateJson({ error: 'That payment is not complete.', code: 'unpaid' }, 402);
+
+    if (payment.variant_id && payment.variant_id !== planId(env)) {
+      return privateJson({ error: 'That payment is not for the weekly pass.' }, 403);
+    }
+
+    if (!payment.membership_id) return privateJson({ error: 'That payment has no membership.' }, 409);
+
+    const membership = await whopGet<WhopMembership>(
+      env,
+      `/memberships/${encodeURIComponent(payment.membership_id)}`,
+    );
+    const active = ACTIVE_MEMBERSHIP.has(String(membership.status ?? '').toLowerCase());
+    if (!active) return privateJson({ error: 'The weekly pass is not active.', code: 'inactive' }, 402);
+
+    if (membership.variant_id && membership.variant_id !== planId(env)) {
+      return privateJson({ error: 'That membership is not the weekly pass.' }, 403);
+    }
+
+    const membershipId = membership.id ?? payment.membership_id;
+    if (!/^mem_[A-Za-z0-9_-]{4,64}$/.test(membershipId)) {
+      return privateJson({ error: 'Whop did not return a membership id.' }, 502);
+    }
+
+    const email = (
+      payment.customer_email ?? membership.email ?? membership.user?.email ?? payment.user?.email ?? ''
+    )
+      .trim()
+      .toLowerCase()
+      .slice(0, 160);
+
+    const { cookie } = await issueAccess(env, membershipId);
+    return new Response(
+      JSON.stringify({ active: true, email, renewsAt: membership.current_period_end ?? null }),
+      {
+        headers: {
+          'content-type': 'application/json; charset=utf-8',
+          'cache-control': 'no-store',
+          'set-cookie': cookie,
+        },
+      },
+    );
+  } catch (error) {
+    if (error instanceof LockedError && error.status === 404) {
+      return privateJson({ error: 'That payment was not found.' }, 404);
+    }
+    console.error('unlock error', error);
+    return privateJson({ error: 'Whop did not answer. Try again.' }, 502);
+  }
+}
+
+const memberCache = new Map<string, { at: number; data: WhopMembership | null; offline: boolean }>();
+
+/* Used by the board to decide between the paywall and the roles. */
+async function sessionInfo(request: Request, env: Env): Promise<Response> {
+  const access = await readAccess(request, env);
+  if (!access.ok || !access.membershipId) return privateJson({ active: false });
+
+  const cached = memberCache.get(access.membershipId);
+  const fresh = cached ? Date.now() - cached.at < SESSION_CACHE_MS : false;
+  let membership = fresh ? cached!.data : null;
+  let offline = false;
+
+  if (!fresh) {
+    try {
+      membership = await whopGet<WhopMembership>(
+        env,
+        `/memberships/${encodeURIComponent(access.membershipId)}`,
+      );
+    } catch (error) {
+      // A 404 means the membership is gone. Any other error is an outage:
+      // the signed cookie still counts until it expires.
+      offline = !(error instanceof LockedError) || error.status !== 404;
+      membership = offline ? (cached?.data ?? null) : null;
+    }
+    memberCache.set(access.membershipId, { at: Date.now(), data: membership, offline });
+  }
+
+  const valid = membership ? ACTIVE_MEMBERSHIP.has(String(membership.status ?? '').toLowerCase()) : offline;
+
+  if (!valid || (membership?.variant_id && membership.variant_id !== planId(env))) {
+    return new Response(JSON.stringify({ active: false }), {
+      headers: {
+        'content-type': 'application/json; charset=utf-8',
+        'cache-control': 'no-store',
+        'set-cookie': accessCookie('', 0),
+      },
+    });
+  }
+
+  return privateJson({
+    active: true,
+    renewsAt: membership?.current_period_end ?? null,
+    plan: membership?.variant_id ?? planId(env),
+  });
+}
+
+function signOut(): Response {
+  return new Response(JSON.stringify({ ok: true }), {
+    headers: {
+      'content-type': 'application/json; charset=utf-8',
+      'cache-control': 'no-store',
+      'set-cookie': accessCookie('', 0),
+    },
+  });
+}
+
+const SECURITY_HEADERS: Record<string, string> = {
+  'content-security-policy':
+    "default-src 'self'; img-src 'self' data: https:; font-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'",
+  'strict-transport-security': 'max-age=31536000; includeSubDomains',
+  'x-content-type-options': 'nosniff',
+  'x-frame-options': 'DENY',
+  'referrer-policy': 'strict-origin-when-cross-origin',
+  'permissions-policy': 'geolocation=(), microphone=(), camera=()',
+};
+
+function hardened(response: Response): Response {
+  const empty = response.body === null || response.status === 204 || response.status === 304;
+  const out = empty ? new Response(null, response) : new Response(response.body, response);
+  for (const [name, value] of Object.entries(SECURITY_HEADERS)) out.headers.set(name, value);
+  return out;
 }
 
 /* The paywall asks for this, then sends the visitor to Whop. */
@@ -47,8 +360,9 @@ const CACHE = {
   'cache-control': 'public, max-age=60',
 };
 
-function json(body: unknown, status = 200): Response {
-  return new Response(JSON.stringify(body), { status, headers: CACHE });
+function json(body: unknown, status = 200, noStore = false): Response {
+  const headers = noStore ? { ...CACHE, 'cache-control': 'no-store' } : CACHE;
+  return new Response(JSON.stringify(body), { status, headers });
 }
 
 function readText(url: URL, key: string, maxLength = 80): string {
@@ -288,11 +602,15 @@ async function listJobs(url: URL, env: Env): Promise<Response> {
     },
   }));
 
-  return json({
-    jobs,
-    total: total?.n ?? 0,
-    next: offset + jobs.length < (total?.n ?? 0) ? offset + jobs.length : null,
-  });
+  return json(
+    {
+      jobs,
+      total: total?.n ?? 0,
+      next: offset + jobs.length < (total?.n ?? 0) ? offset + jobs.length : null,
+    },
+    200,
+    true,
+  );
 }
 
 async function listCompanies(url: URL, env: Env): Promise<Response> {
@@ -497,11 +815,15 @@ function snapshotResponse(url: URL): Response {
       };
     });
 
-    return json({
-      jobs,
-      total: filtered.length,
-      next: offset + jobs.length < filtered.length ? offset + jobs.length : null,
-    });
+    return json(
+      {
+        jobs,
+        total: filtered.length,
+        next: offset + jobs.length < filtered.length ? offset + jobs.length : null,
+      },
+      200,
+      true,
+    );
   }
 
   return json({ error: 'Not found' }, 404);
@@ -511,23 +833,42 @@ export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
 
-    if (url.pathname === '/api/checkout') return checkoutLink(env);
-
     if (url.pathname.startsWith('/api/')) {
-      if (!env.DB) return snapshotResponse(url);
-      try {
-        await ensureData(env);
-        if (url.pathname === '/api/jobs') return await listJobs(url, env);
-        if (url.pathname === '/api/companies') return await listCompanies(url, env);
-        if (url.pathname === '/api/teams') return await listTeams(env);
-        if (url.pathname === '/api/stats') return await getStats(env);
-        return json({ error: 'Not found' }, 404);
-      } catch (error) {
-        console.error('api error', url.pathname, error);
-        return snapshotResponse(url);
-      }
+      return hardened(await handleApi(request, url, env));
     }
 
-    return env.ASSETS.fetch(request);
+    return hardened(await env.ASSETS.fetch(request));
   },
 };
+
+async function handleApi(request: Request, url: URL, env: Env): Promise<Response> {
+  if (url.pathname === '/api/checkout') return checkoutLink(env);
+  if (url.pathname === '/api/unlock') return unlock(request, env);
+  if (url.pathname === '/api/session') return sessionInfo(request, env);
+  if (url.pathname === '/api/signout') {
+    if (request.method !== 'POST') return json({ error: 'Use POST.' }, 405, true);
+    return signOut();
+  }
+
+  // The roles themselves need the paid cookie. Stats, teams and company
+  // names stay public for the landing page.
+  if (url.pathname === '/api/jobs') {
+    const access = await readAccess(request, env);
+    if (!access.ok) {
+      return json({ error: 'Payment required.', code: 'locked' }, 401, true);
+    }
+  }
+
+  if (!env.DB) return snapshotResponse(url);
+  try {
+    await ensureData(env);
+    if (url.pathname === '/api/jobs') return await listJobs(url, env);
+    if (url.pathname === '/api/companies') return await listCompanies(url, env);
+    if (url.pathname === '/api/teams') return await listTeams(env);
+    if (url.pathname === '/api/stats') return await getStats(env);
+    return json({ error: 'Not found' }, 404);
+  } catch (error) {
+    console.error('api error', url.pathname, error);
+    return snapshotResponse(url);
+  }
+}

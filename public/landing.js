@@ -171,12 +171,11 @@ function teamCard(team, logos, index) {
 async function fillTeams() {
   const section = $('#teams');
   try {
-    const [teamsData, jobsData, companiesData] = await Promise.all([
+    // The roles need the paid pass, so the team cards use company logos only.
+    const [teamsData, companiesData] = await Promise.all([
       getJSON('/api/teams'),
-      getJSON('/api/jobs?limit=50'),
       getJSON('/api/companies?limit=50'),
     ]);
-    const jobs = jobsData.jobs ?? [];
     const teams = (teamsData.teams ?? []).filter((team) => team.jobs > 1).slice(0, 6);
     if (!teams.length) throw new Error('no teams');
 
@@ -185,13 +184,6 @@ async function fillTeams() {
     const cards = teams.map((team, index) => {
       const own = [];
       const ownLogos = new Set();
-      for (const job of jobs) {
-        const name = (job.department ?? '').toLowerCase();
-        if (name !== team.name.toLowerCase()) continue;
-        if (!job.company.logo || ownLogos.has(job.company.logo)) continue;
-        ownLogos.add(job.company.logo);
-        own.push(job.company);
-      }
       for (const company of pool) {
         if (own.length >= 3) break;
         if (ownLogos.has(company.logo)) continue;
