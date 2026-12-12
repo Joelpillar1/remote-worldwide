@@ -85,10 +85,14 @@ async function fillStats() {
   try {
     const data = await getJSON('/api/stats');
     const roles = data.jobs.toLocaleString();
-    $('#stat-jobs').textContent = roles;
-    $('#stat-companies').textContent = data.companies.toLocaleString();
+    const companies = data.companies.toLocaleString();
+    // The two stat boxes only exist on some pages, so check them first.
+    const stats = document.querySelector('#stat-jobs');
+    if (stats) stats.textContent = roles;
+    const companyStats = document.querySelector('#stat-companies');
+    if (companyStats) companyStats.textContent = companies;
     $('#live-roles').textContent = `${roles} roles live`;
-    $('#live-companies').textContent = `${data.companies.toLocaleString()} companies`;
+    $('#live-companies').textContent = `${companies} companies`;
   } catch {
     // The static numbers in the markup stay.
   }
