@@ -95,6 +95,17 @@ body.landing ::selection {
   white-space: nowrap;
 }
 
+/* The "Hut" half of the name stays in the app blue. */
+.brand-name {
+  display: inline-flex;
+  align-items: baseline;
+}
+
+.brand-hut {
+  color: #2f6bff;
+  font-weight: 600;
+}
+
 .lp-mark {
   display: grid;
   place-items: center;

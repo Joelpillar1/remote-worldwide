@@ -1754,6 +1754,17 @@ body.gate-pending .app-shell {
   letter-spacing: -0.01em;
 }
 
+/* The "Hut" half of the name stays in the app blue. */
+.brand-name {
+  display: inline-flex;
+  align-items: baseline;
+}
+
+.brand-hut {
+  color: #2f6bff;
+  font-weight: 600;
+}
+
 .gate-brand .lp-mark {
   width: 30px;
   height: 30px;

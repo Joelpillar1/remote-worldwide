@@ -1,6 +1,6 @@
 {
-  "name": "Remote Worldwide",
-  "short_name": "Remote Worldwide",
+  "name": "RemoteHut",
+  "short_name": "RemoteHut",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#f5f6fa",
