@@ -856,6 +856,86 @@ body.landing ::selection {
   flex: none;
 }
 
+/* faq */
+
+.lp-faq-list {
+  margin-top: clamp(20px, 3vw, 30px);
+  border-top: 1px solid var(--lp-line);
+}
+
+.lp-faq-item {
+  border-bottom: 1px solid var(--lp-line);
+}
+
+.lp-faq-item summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 19px 2px;
+  color: var(--lp-ink);
+  font-size: clamp(15.5px, 1.9vw, 17.5px);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.35;
+  list-style: none;
+  cursor: pointer;
+}
+
+.lp-faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.lp-faq-item summary:hover {
+  color: #1a45c2;
+}
+
+.lp-faq-item summary:focus-visible {
+  outline: 2px solid var(--lp-ink);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.lp-faq-icon {
+  position: relative;
+  width: 22px;
+  height: 22px;
+  flex: none;
+  border: 1px solid var(--lp-line);
+  border-radius: 50%;
+  color: var(--lp-ink);
+}
+
+.lp-faq-icon::before,
+.lp-faq-icon::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 10px;
+  height: 1.6px;
+  border-radius: 2px;
+  background: currentColor;
+  transform: translate(-50%, -50%);
+}
+
+.lp-faq-icon::after {
+  transform: translate(-50%, -50%) rotate(90deg);
+  transition: transform var(--lp-speed, 0.2s) ease;
+}
+
+.lp-faq-item[open] .lp-faq-icon::after {
+  transform: translate(-50%, -50%) rotate(0deg);
+}
+
+.lp-faq-item p {
+  max-width: 68ch;
+  padding: 0 40px 20px 2px;
+  color: var(--lp-soft);
+  font-size: clamp(14.5px, 1.7vw, 16px);
+  line-height: 1.55;
+}
+
 /* closing */
 
 .lp-closing {
