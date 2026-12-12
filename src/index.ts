@@ -29,6 +29,10 @@ export interface Env {
   WHOP_WEBHOOK_SECRET?: string;
   /** Password for the private sign-up list at /admin. Set it yourself. */
   ADMIN_KEY?: string;
+  /** Comma list of owner emails that skip the paywall and may read /admin. */
+  OWNER_EMAILS?: string;
+  /** Google OAuth client ID, used to check the owner's ID token. */
+  GOOGLE_CLIENT_ID?: string;
   /** Only for tests and the Whop sandbox. Defaults to the live API. */
   WHOP_API_BASE?: string;
   /** Systeme.io public API key. When set, every sign-up becomes a contact. */
@@ -52,6 +56,12 @@ const COOKIE_NAME = 'rw_access';
 const COOKIE_TTL = 60 * 60 * 24 * 7;
 const SESSION_CACHE_MS = 5 * 60 * 1000;
 const ACTIVE_MEMBERSHIP = new Set(['active', 'trialing', 'past_due', 'completed']);
+
+/* The owner signs in with Google and skips the paywall and the questions. */
+const OWNER_MEMBERSHIP = 'mem_owner';
+const DEFAULT_OWNER_EMAILS = 'cvarchitectapp@gmail.com';
+const PUBLIC_GOOGLE_CLIENT_ID =
+  '478205313738-3sh0g69nd0oc86cc0qqqubt02lk5kull.apps.googleusercontent.com';
 
 const encoder = new TextEncoder();
 
@@ -278,6 +288,11 @@ async function sessionInfo(request: Request, env: Env): Promise<Response> {
   const access = await readAccess(request, env);
   if (!access.ok || !access.membershipId) return privateJson({ active: false });
 
+  // The owner cookie is not a Whop membership, so skip the Whop check.
+  if (access.membershipId === OWNER_MEMBERSHIP) {
+    return privateJson({ active: true, owner: true, plan: 'owner' });
+  }
+
   // Whop may have ended the membership after the cookie was issued.
   if (await isRevoked(env, access.membershipId)) {
     return new Response(JSON.stringify({ active: false }), {
@@ -334,6 +349,80 @@ function signOut(): Response {
       'content-type': 'application/json; charset=utf-8',
       'cache-control': 'no-store',
       'set-cookie': accessCookie('', 0),
+    },
+  });
+}
+
+/* ---- Owner access ------------------------------------------------------
+ * The owner email skips the paywall. The browser sends the Google ID token
+ * from the sign-in button, and Google confirms the address before the Worker
+ * sets the same signed cookie a paid member gets.
+ */
+
+function ownerEmails(env: Env): Set<string> {
+  const list = (env.OWNER_EMAILS ?? '').trim() || DEFAULT_OWNER_EMAILS;
+  return new Set(
+    list
+      .split(',')
+      .map((item) => item.trim().toLowerCase())
+      .filter((item) => item.length > 0),
+  );
+}
+
+function googleClientId(env: Env): string {
+  return (env.GOOGLE_CLIENT_ID ?? '').trim() || PUBLIC_GOOGLE_CLIENT_ID;
+}
+
+/** Asks Google about the ID token and returns the address, or an empty text. */
+async function confirmedGoogleEmail(env: Env, credential: string): Promise<string> {
+  const response = await fetch(
+    `https://oauth2.googleapis.com/tokeninfo?id_token=${encodeURIComponent(credential)}`,
+    { headers: { accept: 'application/json' } },
+  );
+  if (!response.ok) return '';
+  const data = (await response.json()) as {
+    aud?: string;
+    email?: string;
+    email_verified?: string | boolean;
+  };
+  const verified = data.email_verified === true || data.email_verified === 'true';
+  if (!verified) return '';
+  if ((data.aud ?? '') !== googleClientId(env)) return '';
+  return String(data.email ?? '').trim().toLowerCase();
+}
+
+async function ownerSignin(request: Request, env: Env): Promise<Response> {
+  if (request.method !== 'POST') return privateJson({ error: 'Use POST.' }, 405);
+  if (!signingKey(env)) return privateJson({ error: 'The access cookie needs a secret first.' }, 503);
+
+  let credential = '';
+  try {
+    credential = String(((await request.json()) as { credential?: unknown }).credential ?? '');
+  } catch {
+    return privateJson({ error: 'Bad JSON.' }, 400);
+  }
+  if (!credential || credential.length > 4096) {
+    return privateJson({ error: 'No Google sign-in was sent.' }, 400);
+  }
+
+  let email = '';
+  try {
+    email = await confirmedGoogleEmail(env, credential);
+  } catch (error) {
+    console.error('owner signin google error', error);
+    return privateJson({ error: 'Google did not answer. Try again.' }, 502);
+  }
+  if (!email) return privateJson({ error: 'Google could not confirm that account.' }, 401);
+
+  // Everyone else keeps the normal path: questions, then the paywall.
+  if (!ownerEmails(env).has(email)) return privateJson({ owner: false });
+
+  const { cookie } = await issueAccess(env, OWNER_MEMBERSHIP);
+  return new Response(JSON.stringify({ owner: true, email }), {
+    headers: {
+      'content-type': 'application/json; charset=utf-8',
+      'cache-control': 'no-store',
+      'set-cookie': cookie,
     },
   });
 }
@@ -534,10 +623,14 @@ async function adminSignups(request: Request, env: Env): Promise<Response> {
     return privateJson({ error: 'Use GET or DELETE.' }, 405);
   }
 
-  const key = (env.ADMIN_KEY ?? '').trim();
-  if (!key) return privateJson({ error: 'Set ADMIN_KEY in Cloudflare first.' }, 503);
-  if (!sameText((request.headers.get('x-admin-key') ?? '').trim(), key)) {
-    return privateJson({ error: 'Wrong key.' }, 401);
+  // The owner gets in with the signed cookie from the Google sign-in.
+  const byOwner = (await readAccess(request, env)).membershipId === OWNER_MEMBERSHIP;
+  if (!byOwner) {
+    const key = (env.ADMIN_KEY ?? '').trim();
+    if (!key) return privateJson({ error: 'Set ADMIN_KEY in Cloudflare first.' }, 503);
+    if (!sameText((request.headers.get('x-admin-key') ?? '').trim(), key)) {
+      return privateJson({ error: 'Wrong key.' }, 401);
+    }
   }
 
   if (!env.DB) return privateJson({ error: 'No database.' }, 503);
@@ -1329,6 +1422,7 @@ async function handleApi(request: Request, url: URL, env: Env, ctx: ExecutionCon
     return signOut();
   }
   if (url.pathname === '/api/signup') return saveSignup(request, env, ctx);
+  if (url.pathname === '/api/owner/signin') return ownerSignin(request, env);
   if (url.pathname === '/api/admin/signups') return adminSignups(request, env);
 
   // The roles themselves need the paid cookie. Stats, teams and company

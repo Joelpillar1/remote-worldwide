@@ -80,7 +80,27 @@ function loadGoogleScript() {
   return googlePromise;
 }
 
-function onCredential(response) {
+/**
+ * Asks the Worker to check the account. The owner email gets the access
+ * cookie here, so the board opens without the paywall. Everyone else just
+ * gets `{ owner: false }` and keeps the normal path.
+ */
+async function askOwnerAccess(credential) {
+  if (!credential) return;
+  try {
+    const response = await fetch('/api/owner/signin', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ credential }),
+    });
+    if (!response.ok) return;
+    await response.json();
+  } catch {
+    // The normal gate and paywall still work.
+  }
+}
+
+async function onCredential(response) {
   if (!response?.credential) return;
   const claims = decodeCredential(response.credential);
   if (!claims?.email) {
@@ -94,6 +114,7 @@ function onCredential(response) {
   });
   render();
   setNote('');
+  await askOwnerAccess(response.credential);
   document.dispatchEvent(new CustomEvent('rw:userchange', { detail: signedIn }));
 }
 

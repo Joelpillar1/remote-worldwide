@@ -559,15 +559,23 @@ async function resolveGate() {
     saveOnboarding();
   }
 
+  const current = await readSession(true);
+  if (run !== gateRun) return;
+
+  // The owner email skips the questions and the paywall.
+  if (current.owner) {
+    gateState.complete = true;
+    saveOnboarding();
+    openApp();
+    return;
+  }
+
   if (!gateState.complete) {
     showQuestion(Math.min(gateState.step ?? 0, QUESTIONS.length - 1));
     return;
   }
 
   reportSignup(user);
-
-  const current = await readSession(true);
-  if (run !== gateRun) return;
 
   if (!current.active) {
     showPaywall(user);

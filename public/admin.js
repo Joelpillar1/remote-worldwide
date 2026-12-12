@@ -117,10 +117,7 @@ async function removePerson(person) {
 }
 
 async function load() {
-  if (!key) {
-    note.textContent = 'Enter the key to load the list.';
-    return;
-  }
+  // With no key the request still goes out: the owner cookie may open it.
   loadButton.disabled = true;
   note.textContent = 'Loading…';
 
@@ -131,10 +128,10 @@ async function load() {
     const data = await response.json().catch(() => ({}));
 
     if (response.status === 401) {
-      note.textContent = 'That key is wrong.';
+      note.textContent = key ? 'That key is wrong.' : 'Sign in on the board with the owner account, or enter the key.';
       list = [];
       render();
-      empty('Wrong key.');
+      empty(key ? 'Wrong key.' : 'No access.');
       return;
     }
     if (response.status === 503) {
@@ -146,7 +143,11 @@ async function load() {
     list = Array.isArray(data.signups) ? data.signups : [];
     writeKey(key);
     render();
-    note.textContent = list.length ? 'Loaded. Save the key if you want to come back.' : 'The list is empty.';
+    note.textContent = list.length
+      ? key
+        ? 'Loaded. Save the key if you want to come back.'
+        : 'Loaded with your owner sign-in.'
+      : 'The list is empty.';
     csvButton.disabled = list.length === 0;
     reloadButton.disabled = false;
   } catch {
@@ -198,7 +199,5 @@ csvButton.addEventListener('click', download);
 reloadButton.addEventListener('click', load);
 
 key = readKey();
-if (key) {
-  keyInput.value = key;
-  load();
-}
+if (key) keyInput.value = key;
+load();
