@@ -101,15 +101,17 @@ body.landing ::selection {
   width: 36px;
   height: 36px;
   flex: none;
+  overflow: hidden;
   border-radius: 10px;
-  background: linear-gradient(150deg, #6aa5ff, #2f6bff 70%);
-  color: #fff;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  background: #2f6bff;
 }
 
-.lp-mark svg {
-  width: 22px;
-  height: 22px;
+.lp-mark img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  object-fit: cover;
 }
 
 .lp-menu-button {
@@ -1004,15 +1006,17 @@ body.lp-modal-open {
   width: 52px;
   height: 52px;
   margin: 0 auto 18px;
+  overflow: hidden;
   border-radius: 16px;
-  background: linear-gradient(150deg, #6aa5ff, #2f6bff 70%);
-  color: #fff;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  background: #2f6bff;
 }
 
-.lp-modal-mark svg {
-  width: 28px;
-  height: 28px;
+.lp-modal-mark img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  object-fit: cover;
 }
 
 .lp-modal-card h2 {
@@ -1169,9 +1173,9 @@ body.landing input:focus-visible {
     border-radius: 9px;
   }
 
-  .lp-mark svg {
-    width: 19px;
-    height: 19px;
+  .lp-mark img {
+    width: 100%;
+    height: 100%;
   }
 
   .lp-menu-button {
