@@ -263,6 +263,9 @@ function jobItem(job) {
   const meta = [escapeHtml(job.company.name)];
   if (job.department) meta.push(escapeHtml(job.department));
 
+  // The pay the company publishes, or nothing when it publishes none.
+  const salary = String(job.salary ?? '').trim();
+
   // A remote role may name one place. Show it, so nobody expects worldwide.
   const place = String(job.location ?? '').trim();
   const workLabel = place && !/^remote(\s+only)?$/i.test(place) ? place : 'Worldwide';
@@ -280,6 +283,7 @@ function jobItem(job) {
         <span class="job-meta">${meta.join('<span class="sep">·</span>')}</span>
         <div class="job-foot">
           <span class="job-remote" title="${escapeHtml(workLabel)}">${escapeHtml(workLabel)}</span>
+          ${salary ? `<span class="job-salary" title="Published pay">${escapeHtml(salary)}</span>` : ''}
           <time>${escapeHtml(timeAgo(job.postedAt))}</time>
         </div>
       </div>

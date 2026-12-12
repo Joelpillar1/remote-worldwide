@@ -68,7 +68,7 @@ async function save(company, jobs, kept) {
       if (addOnly && existing.has(job.id)) continue;
       if (!existing.has(job.id)) added += 1;
       statements.push(`INSERT INTO jobs
-  (id, company_id, title, location, url, department, employment_type, posted_at, first_seen_at, last_seen_at, is_active)
+  (id, company_id, title, location, url, department, employment_type, salary, posted_at, first_seen_at, last_seen_at, is_active)
 VALUES (${[
         job.id,
         company.id,
@@ -77,6 +77,7 @@ VALUES (${[
         job.url,
         job.department,
         job.employmentType,
+        job.salary ?? null,
         job.postedAt,
         runStart,
         runStart,
@@ -90,6 +91,7 @@ ON CONFLICT (id) DO UPDATE SET
   url = excluded.url,
   department = excluded.department,
   employment_type = excluded.employment_type,
+  salary = coalesce(excluded.salary, jobs.salary),
   posted_at = excluded.posted_at,
   last_seen_at = excluded.last_seen_at,
   is_active = 1;`);

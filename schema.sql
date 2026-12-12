@@ -30,6 +30,7 @@ CREATE TABLE IF NOT EXISTS jobs (
   url             TEXT NOT NULL,
   department      TEXT,
   employment_type TEXT,
+  salary          TEXT,
   posted_at       TEXT,
   first_seen_at   TEXT NOT NULL DEFAULT (datetime('now')),
   last_seen_at    TEXT NOT NULL DEFAULT (datetime('now')),

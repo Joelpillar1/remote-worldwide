@@ -17,7 +17,9 @@
     "snapshot": "node scripts/snapshot.mjs",
     "fresh": "node scripts/fresh.mjs",
     "discover": "node scripts/discover.mjs --remote",
-    "browserless": "node scripts/browserless.mjs"
+    "browserless": "node scripts/browserless.mjs",
+    "salaries": "node scripts/salaries.mjs --remote",
+    "salaries:local": "node scripts/salaries.mjs --local"
   },
   "devDependencies": {
     "@cloudflare/workers-types": "^4.20250906.0",

@@ -906,8 +906,8 @@ ON CONFLICT(id) DO UPDATE SET
   active = 1`;
 
 const INSERT_JOB = `INSERT INTO jobs
-  (id, company_id, title, location, url, department, employment_type, posted_at, first_seen_at, last_seen_at, is_active)
-VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1)
+  (id, company_id, title, location, url, department, employment_type, salary, posted_at, first_seen_at, last_seen_at, is_active)
+VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1)
 ON CONFLICT(id) DO UPDATE SET
   company_id = excluded.company_id,
   title = excluded.title,
@@ -915,6 +915,7 @@ ON CONFLICT(id) DO UPDATE SET
   url = excluded.url,
   department = excluded.department,
   employment_type = excluded.employment_type,
+  salary = coalesce(excluded.salary, jobs.salary),
   posted_at = excluded.posted_at,
   last_seen_at = excluded.last_seen_at,
   is_active = 1`;
@@ -944,6 +945,20 @@ const COMPANY_COLUMNS: [string, string][] = [
   ['created_at', "TEXT NOT NULL DEFAULT ''"],
 ];
 
+/** Columns an older copy of the jobs table may not have. */
+const JOB_COLUMNS: [string, string][] = [['salary', 'TEXT']];
+
+/** Adds a missing jobs column, so an old table still takes pay. */
+async function repairJobs(env: Env): Promise<void> {
+  const info = await env.DB.prepare('PRAGMA table_info(jobs)').all<{ name: string }>();
+  const have = new Set((info.results ?? []).map((row) => row.name));
+  if (have.size === 0) return;
+  for (const [name, type] of JOB_COLUMNS) {
+    if (have.has(name)) continue;
+    await env.DB.prepare(`ALTER TABLE jobs ADD COLUMN ${name} ${type}`).run();
+  }
+}
+
 /** Adds a missing column, so an old table does not block the rest. */
 async function repairCompanies(env: Env): Promise<void> {
   const info = await env.DB.prepare('PRAGMA table_info(companies)').all<{ name: string }>();
@@ -962,6 +977,7 @@ function ensureSchema(env: Env): Promise<void> {
   if (!schemaReady) {
     schemaReady = (async () => {
       await repairCompanies(env);
+      await repairJobs(env);
       try {
         await env.DB.batch(SCHEMA.map((statement) => env.DB.prepare(statement)));
       } catch {
@@ -1040,6 +1056,7 @@ async function prepare(env: Env): Promise<void> {
           job.url,
           job.department,
           job.employment_type,
+          job.salary,
           job.posted_at,
           job.first_seen_at,
           job.last_seen_at,
@@ -1088,6 +1105,7 @@ type JobRow = {
   url: string;
   department: string | null;
   employment_type: string | null;
+  salary: string | null;
   posted_at: string | null;
   first_seen_at: string;
   company_id: string;
@@ -1142,7 +1160,7 @@ async function listJobs(url: URL, env: Env): Promise<Response> {
   const [rows, total] = await Promise.all([
     env.DB.prepare(
       `SELECT j.id, j.title, j.location, j.url, j.department, j.employment_type,
-              j.posted_at, j.first_seen_at,
+              j.salary, j.posted_at, j.first_seen_at,
               c.id AS company_id, c.name AS company_name, c.logo, c.accent, c.source
        ${from}
        WHERE ${whereSql}
@@ -1163,6 +1181,7 @@ async function listJobs(url: URL, env: Env): Promise<Response> {
     url: row.url,
     department: row.department,
     employmentType: row.employment_type,
+    salary: row.salary,
     postedAt: row.posted_at ?? row.first_seen_at,
     company: {
       id: row.company_id,
@@ -1375,6 +1394,7 @@ function snapshotResponse(url: URL): Response {
         url: job.url,
         department: job.department,
         employmentType: job.employment_type,
+        salary: job.salary,
         postedAt: job.posted_at ?? job.first_seen_at,
         company: {
           id: foundCompany.id,

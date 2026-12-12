@@ -1,15 +1,22 @@
 /**
  * One adapter per applicant tracking system.
  * Each returns jobs as:
- *   { id, title, locations: string[], url, department, employmentType, postedAt }
+ *   { id, title, locations: string[], url, department, employmentType, postedAt, salary }
+ *
+ * salary is the pay the company publishes, short, such as "$120K – $160K".
+ * It is null when the company publishes no pay.
+ *
+ * An adapter may also offer fetchSalary(slug, job) for a source that sends pay
+ * only on the job page, not in the list.
  */
+import { payFromAshby, payFromRange, payFromSmartRecruiters, payFromText } from '../lib/pay.mjs';
 
 const UA = 'RemoteWorldwideBot/1.0 (+https://remote-worldwide.remote-worldwide.workers.dev)';
 
 async function getJson(url) {
   const response = await fetch(url, {
     headers: { 'user-agent': UA, accept: 'application/json' },
-    signal: AbortSignal.timeout(20_000),
+    signal: AbortSignal.timeout(25_000),
   });
   if (!response.ok) {
     throw new Error(`${response.status} ${response.statusText} for ${url}`);
@@ -32,7 +39,7 @@ export const sources = {
     label: 'Greenhouse',
     async fetchJobs(slug) {
       const data = await getJson(
-        `https://boards-api.greenhouse.io/v1/boards/${encodeURIComponent(slug)}/jobs?content=false`,
+        `https://boards-api.greenhouse.io/v1/boards/${encodeURIComponent(slug)}/jobs?content=true`,
       );
       return (data.jobs ?? []).map((job) => ({
         id: `gh:${job.id}`,
@@ -45,6 +52,8 @@ export const sources = {
         department: job.departments?.[0]?.name ?? null,
         employmentType: null,
         postedAt: job.updated_at ?? job.first_published ?? null,
+        // Greenhouse sends no pay field, so read the job page text.
+        salary: payFromText(`${job.title} ${job.content ?? ''}`),
       }));
     },
   },
@@ -65,6 +74,9 @@ export const sources = {
         department: job.categories?.department ?? job.categories?.team ?? null,
         employmentType: job.categories?.commitment ?? null,
         postedAt: job.createdAt ? new Date(job.createdAt).toISOString() : null,
+        salary:
+          payFromRange(job.salaryRange) ||
+          payFromText(`${job.descriptionPlain ?? ''} ${job.additionalPlain ?? ''}`),
       }));
     },
   },
@@ -73,7 +85,7 @@ export const sources = {
     label: 'Ashby',
     async fetchJobs(slug) {
       const data = await getJson(
-        `https://api.ashbyhq.com/posting-api/job-board/${encodeURIComponent(slug)}`,
+        `https://api.ashbyhq.com/posting-api/job-board/${encodeURIComponent(slug)}?includeCompensation=true`,
       );
       return (data.jobs ?? [])
         .filter((job) => job.isListed !== false)
@@ -87,6 +99,7 @@ export const sources = {
           department: job.department ?? job.team ?? null,
           employmentType: job.employmentType ?? null,
           postedAt: job.publishedAt ?? null,
+          salary: payFromAshby(job.compensation) || payFromText(job.descriptionPlain),
         }));
     },
   },
@@ -114,6 +127,17 @@ export const sources = {
           department: job.department ?? null,
           employmentType: job.employment_type ?? null,
           postedAt: job.published_on ?? null,
+          salary:
+            payFromRange(
+              job.salary_from || job.salary_to
+                ? {
+                    min: job.salary_from,
+                    max: job.salary_to,
+                    currency: job.salary_currency,
+                    interval: job.salary_period,
+                  }
+                : null,
+            ) || payFromText(job.description),
         }));
     },
   },
@@ -142,11 +166,26 @@ export const sources = {
             department: job.department?.label ?? null,
             employmentType: job.typeOfEmployment?.label ?? null,
             postedAt: job.releasedDate ?? null,
+            // The list has no pay, so fetchSalary reads the job page instead.
+            salary: null,
           });
         }
         if (content.length < pageSize) break;
       }
       return jobs;
+    },
+
+    /** Reads the pay from one SmartRecruiters job page. */
+    async fetchSalary(slug, job) {
+      const id = String(job.id ?? '').replace(/^sr:/, '');
+      if (!id) return null;
+      const data = await getJson(
+        `https://api.smartrecruiters.com/v1/companies/${encodeURIComponent(slug)}/postings/${encodeURIComponent(id)}`,
+      );
+      const structured = payFromSmartRecruiters(data.compensation);
+      if (structured) return structured;
+      const sections = (data.jobAd?.sections ?? []).map((section) => section.text ?? '').join(' ');
+      return payFromText(sections);
     },
   },
 };

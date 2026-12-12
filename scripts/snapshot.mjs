@@ -20,7 +20,7 @@ const companies = await db.query(
 
 const jobs = await db.query(
   `SELECT id, company_id, title, location, url, department, employment_type,
-          posted_at, first_seen_at, last_seen_at
+          salary, posted_at, first_seen_at, last_seen_at
    FROM jobs
    WHERE is_active = 1
    ORDER BY id`,
@@ -60,6 +60,7 @@ export type SnapshotJob = {
   url: string;
   department: string | null;
   employment_type: string | null;
+  salary: string | null;
   posted_at: string | null;
   first_seen_at: string;
   last_seen_at: string;

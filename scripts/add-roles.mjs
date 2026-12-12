@@ -63,11 +63,18 @@ const statements = [];
 
 for (const { company, kept } of results) {
   for (const job of kept) {
-    if (existing.has(job.id)) continue;
+    if (existing.has(job.id)) {
+      // An old role keeps its data; only an empty salary is filled in.
+      if (job.salary) {
+        statements.push(`UPDATE jobs SET salary = ${sql(job.salary)}
+WHERE id = ${sql(job.id)} AND (salary IS NULL OR trim(salary) = '');`);
+      }
+      continue;
+    }
     existing.add(job.id);
     totals.added += 1;
     statements.push(`INSERT OR IGNORE INTO jobs
-  (id, company_id, title, location, url, department, employment_type, posted_at, first_seen_at, last_seen_at, is_active)
+  (id, company_id, title, location, url, department, employment_type, salary, posted_at, first_seen_at, last_seen_at, is_active)
 VALUES (${[
       job.id,
       company.id,
@@ -76,6 +83,7 @@ VALUES (${[
       job.url,
       job.department,
       job.employmentType,
+      job.salary ?? null,
       job.postedAt,
       runStart,
       runStart,
