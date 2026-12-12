@@ -1716,10 +1716,6 @@ main.wrap {
   min-height: 100vh;
 }
 
-.app-body .lp-footer {
-  margin-top: auto;
-}
-
 .app-bar {
   display: none;
 }
