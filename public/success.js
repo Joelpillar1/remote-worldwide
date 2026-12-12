@@ -98,7 +98,7 @@ function showPaid(email) {
         : ''
     }
     <ul class="gate-next">
-      <li><span class="gate-next-mark">1</span><span>See every worldwide role on the board.</span></li>
+      <li><span class="gate-next-mark">1</span><span>See every remote role on the board.</span></li>
       <li><span class="gate-next-mark">2</span><span>Save the roles you like and mark the ones you applied to.</span></li>
       <li><span class="gate-next-mark">3</span><span>New roles appear as the boards are read.</span></li>
     </ul>

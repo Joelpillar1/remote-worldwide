@@ -263,6 +263,10 @@ function jobItem(job) {
   const meta = [escapeHtml(job.company.name)];
   if (job.department) meta.push(escapeHtml(job.department));
 
+  // A remote role may name one place. Show it, so nobody expects worldwide.
+  const place = String(job.location ?? '').trim();
+  const workLabel = place && !/^remote(\s+only)?$/i.test(place) ? place : 'Worldwide';
+
   const isSaved = saved.has(job.id);
   const isApplied = applied.has(job.id);
   const saveLabel = isSaved ? `Remove saved role: ${job.title}` : `Save role: ${job.title}`;
@@ -275,7 +279,7 @@ function jobItem(job) {
         <a class="job-title" href="${url}" target="_blank" rel="noopener noreferrer">${escapeHtml(job.title)}</a>
         <span class="job-meta">${meta.join('<span class="sep">·</span>')}</span>
         <div class="job-foot">
-          <span class="job-remote">Worldwide</span>
+          <span class="job-remote" title="${escapeHtml(workLabel)}">${escapeHtml(workLabel)}</span>
           <time>${escapeHtml(timeAgo(job.postedAt))}</time>
         </div>
       </div>
@@ -455,7 +459,7 @@ const QUESTIONS = [
   {
     id: 'region',
     title: 'Where are you based?',
-    hint: 'Every role is open worldwide.',
+    hint: 'Every role is remote. The card shows the place.',
     multi: false,
     options: ['Africa', 'Asia', 'Europe', 'North America', 'South America', 'Oceania'],
   },

@@ -80,6 +80,16 @@ function hasPlace(text) {
 /** Words that mean the role needs an office, so it is not open anywhere. */
 const NOT_REMOTE = [/\bhybrid\b/i, /\bon-?site\b/i, /\bin-?office\b/i, /\b(office|commute)\s+(based|required)\b/i];
 
+/** Words that say the role is done from home. */
+const REMOTE = [
+  /\bremote\b/i,
+  /\banywhere\b/i,
+  /\bwork\s+from\s+home\b/i,
+  /\bwfh\b/i,
+  /\btelecommut/i,
+  /\bvirtual\b/i,
+];
+
 export function isWorldwide(locations) {
   const parts = locations
     .filter((item) => typeof item === 'string' && item.trim() !== '')
@@ -100,6 +110,24 @@ export function isWorldwide(locations) {
     .trim();
 
   return rest === '' || rest === '-';
+}
+
+/**
+ * True when a role says it is remote, even when it names a country or a city.
+ * Such a role still needs a person in that place, so the card shows the place.
+ *
+ * @param {Array<string|null|undefined>} locations
+ * @returns {boolean}
+ */
+export function isRemoteRole(locations) {
+  const parts = (locations ?? []).filter(
+    (item) => typeof item === 'string' && item.trim() !== '',
+  );
+  if (parts.length === 0) return false;
+
+  const text = normalize(parts.join(' '));
+  if (NOT_REMOTE.some((pattern) => pattern.test(text))) return false;
+  return REMOTE.some((pattern) => pattern.test(text));
 }
 
 /**

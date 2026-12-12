@@ -1,0 +1,118 @@
+/**
+ * Reads every active company's career page and adds the remote roles that are
+ * not in the database yet. It never changes or closes an old role, so it is
+ * safe to run on the live board.
+ *
+ *   node scripts/add-roles.mjs --local     # local database
+ *   node scripts/add-roles.mjs --remote    # remote database
+ */
+import { connect, sql } from './lib/d1.mjs';
+import { getSource } from './sources/index.mjs';
+import { isRemoteRole, isWorldwide, locationLabel, titleNamesPlace } from './lib/locations.mjs';
+
+const target = process.argv.includes('--remote') ? '--remote' : '--local';
+const CONCURRENCY = 25;
+
+const db = connect(target);
+
+const runStart = (await db.query("SELECT datetime('now') AS t"))[0].t;
+const runId = (
+  await db.query(`INSERT INTO runs (started_at) VALUES (${sql(runStart)}) RETURNING id`)
+)[0].id;
+
+const companies = await db.query(
+  'SELECT id, name, source, slug FROM companies WHERE active = 1 ORDER BY id',
+);
+console.log(`Reading ${companies.length} career pages on the ${target.replace('--', '')} database...`);
+
+const totals = { seen: 0, kept: 0, added: 0, ok: 0, failed: 0 };
+
+async function read(company) {
+  try {
+    const adapter = getSource(company.source);
+    const jobs = await adapter.fetchJobs(company.slug);
+    totals.seen += jobs.length;
+    totals.ok += 1;
+
+    const kept = jobs.filter((job) => {
+      if (isWorldwide(job.locations)) return !titleNamesPlace(job.title);
+      return isRemoteRole(job.locations);
+    });
+    totals.kept += kept.length;
+    return { company, jobs, kept };
+  } catch {
+    totals.failed += 1;
+    return { company, jobs: [], kept: [] };
+  }
+}
+
+const results = [];
+let cursor = 0;
+async function worker() {
+  while (cursor < companies.length) {
+    const company = companies[cursor];
+    cursor += 1;
+    results.push(await read(company));
+    if (results.length % 100 === 0) console.log(`  read ${results.length}/${companies.length}`);
+  }
+}
+await Promise.all(Array.from({ length: CONCURRENCY }, worker));
+
+const existing = new Set((await db.query('SELECT id FROM jobs')).map((row) => row.id));
+const statements = [];
+
+for (const { company, kept } of results) {
+  for (const job of kept) {
+    if (existing.has(job.id)) continue;
+    existing.add(job.id);
+    totals.added += 1;
+    statements.push(`INSERT OR IGNORE INTO jobs
+  (id, company_id, title, location, url, department, employment_type, posted_at, first_seen_at, last_seen_at, is_active)
+VALUES (${[
+      job.id,
+      company.id,
+      job.title,
+      locationLabel(job.locations),
+      job.url,
+      job.department,
+      job.employmentType,
+      job.postedAt,
+      runStart,
+      runStart,
+      1,
+    ]
+      .map(sql)
+      .join(', ')});`);
+  }
+}
+
+for (const { company } of results) {
+  statements.push(`UPDATE companies SET
+  job_count = (SELECT count(*) FROM jobs WHERE company_id = ${sql(company.id)} AND is_active = 1),
+  last_checked_at = ${sql(runStart)},
+  last_error = NULL
+WHERE id = ${sql(company.id)};`);
+}
+
+statements.push(`UPDATE runs SET
+  finished_at = datetime('now'),
+  companies_read = ${companies.length},
+  companies_ok = ${totals.ok},
+  jobs_seen = ${totals.seen},
+  jobs_kept = ${totals.kept},
+  jobs_added = ${totals.added},
+  jobs_closed = 0
+WHERE id = ${runId};
+INSERT INTO settings (key, value, updated_at) VALUES
+  ('last_crawled_at', ${sql(runStart)}, datetime('now')),
+  ('last_run_id', ${sql(String(runId))}, datetime('now'))
+ON CONFLICT (key) DO UPDATE SET value = excluded.value, updated_at = datetime('now');`);
+
+// Chunks keep each SQL file small enough for the Wrangler command line.
+for (let index = 0; index < statements.length; index += 400) {
+  await db.run(statements.slice(index, index + 400).join('\n'));
+}
+
+console.log(
+  `\nDone. ${totals.ok}/${companies.length} pages read, ${totals.kept} remote roles found, ${totals.added} new. Old roles untouched.`,
+);

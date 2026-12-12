@@ -9386,6 +9386,24 @@
       "domain": null,
       "logo": null,
       "accent": null
+    },
+    {
+      "id": "typeform",
+      "name": "Typeform",
+      "source": "greenhouse",
+      "slug": "typeform",
+      "domain": "typeform.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "storyblok",
+      "name": "Storyblok",
+      "source": "greenhouse",
+      "slug": "storyblok",
+      "domain": "storyblok.com",
+      "logo": null,
+      "accent": null
     }
   ]
 }

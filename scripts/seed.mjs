@@ -4,11 +4,13 @@
  *
  *   node scripts/seed.mjs --local
  *   node scripts/seed.mjs --remote
+ *   node scripts/seed.mjs --add-only   # add new companies, leave old rows as they are
  */
 import { readFile } from 'node:fs/promises';
 import { connect, sql } from './lib/d1.mjs';
 
 const target = process.argv.includes('--local') ? '--local' : '--remote';
+const addOnly = process.argv.includes('--add-only');
 const db = connect(target);
 
 const { companies } = JSON.parse(
@@ -29,13 +31,13 @@ VALUES (${[
   ]
     .map(sql)
     .join(', ')})
-ON CONFLICT (id) DO UPDATE SET
+ON CONFLICT (id) DO ${addOnly ? 'NOTHING' : `UPDATE SET
   name = excluded.name,
   source = excluded.source,
   slug = excluded.slug,
   domain = excluded.domain,
   logo = excluded.logo,
-  accent = excluded.accent;`,
+  accent = excluded.accent`};`,
 );
 
 statements.push(`INSERT INTO settings (key, value) VALUES ('schema_version', '1')

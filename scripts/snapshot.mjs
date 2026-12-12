@@ -29,8 +29,12 @@ const jobs = await db.query(
 const run = await db.query('SELECT finished_at FROM runs ORDER BY id DESC LIMIT 1');
 const updatedAt = run[0]?.finished_at ?? null;
 
-function rows(list) {
-  return list.map((row) => `  ${JSON.stringify(row)},`).join('\n');
+/**
+ * One escaped JSON string, parsed at start-up. A big array literal makes
+ * TypeScript give up on 9,000 roles (TS2590).
+ */
+function literal(list) {
+  return JSON.stringify(JSON.stringify(list));
 }
 
 const file = `/**
@@ -63,13 +67,9 @@ export type SnapshotJob = {
 
 export const updatedAt: string | null = ${JSON.stringify(updatedAt)};
 
-export const companies: SnapshotCompany[] = [
-${rows(companies)}
-];
+export const companies: SnapshotCompany[] = JSON.parse(${literal(companies)}) as SnapshotCompany[];
 
-export const jobs: SnapshotJob[] = [
-${rows(jobs)}
-];
+export const jobs: SnapshotJob[] = JSON.parse(${literal(jobs)}) as SnapshotJob[];
 `;
 
 await writeFile(new URL('../src/snapshot.ts', import.meta.url), file, 'utf8');

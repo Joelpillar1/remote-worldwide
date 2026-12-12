@@ -1,18 +1,22 @@
 /**
- * Reads each company's own career page and keeps only roles that are open
- * worldwide. Runs on your machine, not on Cloudflare.
+ * Reads each company's own career page and keeps roles that are open
+ * worldwide, plus remote roles that name one place. Runs on your machine,
+ * not on Cloudflare.
  *
  *   node scripts/crawl.mjs              # remote database
  *   node scripts/crawl.mjs --local      # local database
+ *   node scripts/crawl.mjs --add-only   # add new roles, change no old role
  *   node scripts/crawl.mjs --company=linear
  */
 import { connect, sql } from './lib/d1.mjs';
 import { getSource } from './sources/index.mjs';
-import { isWorldwide, locationLabel, titleNamesPlace } from './lib/locations.mjs';
+import { isRemoteRole, isWorldwide, locationLabel, titleNamesPlace } from './lib/locations.mjs';
 
 const args = process.argv.slice(2);
 const target = args.includes('--local') ? '--local' : '--remote';
 const onlyCompany = args.find((arg) => arg.startsWith('--company='))?.split('=')[1];
+// Add only: new roles go in, and no old role is closed or changed.
+const addOnly = args.includes('--add-only');
 
 // Fetching is parallel. Database writes take turns, so no two CLI calls collide.
 const CONCURRENCY = 3;
@@ -61,6 +65,7 @@ async function save(company, jobs, kept) {
     const statements = [];
 
     for (const job of kept) {
+      if (addOnly && existing.has(job.id)) continue;
       if (!existing.has(job.id)) added += 1;
       statements.push(`INSERT INTO jobs
   (id, company_id, title, location, url, department, employment_type, posted_at, first_seen_at, last_seen_at, is_active)
@@ -93,6 +98,17 @@ ON CONFLICT (id) DO UPDATE SET
     // Write the fresh roles first, so the close check only sees the leftovers.
     if (statements.length > 0) await db.run(statements.join('\n'));
 
+    if (addOnly) {
+      await db.run(
+        `UPDATE companies SET
+           job_count = (SELECT count(*) FROM jobs WHERE company_id = ${sql(company.id)} AND is_active = 1),
+           last_checked_at = ${sql(runStart)},
+           last_error = NULL
+         WHERE id = ${sql(company.id)};`,
+      );
+      return { added, closed: 0, seen: jobs.length, kept: kept.length };
+    }
+
     const closed = (
       await db.query(
         `SELECT count(*) AS n FROM jobs
@@ -121,12 +137,13 @@ async function checkOne(company) {
     const adapter = getSource(company.source);
     const jobs = await adapter.fetchJobs(company.slug);
 
-    // Drop roles whose title names a place, such as "Marketing - India".
-    const kept = jobs.filter(
-      (job) =>
-        !titleNamesPlace(job.title) &&
-        (job.locations.length === 0 || job.locations.every((place) => isWorldwide([place]))),
-    );
+    // Keep worldwide roles, and remote roles that name one place. A role with
+    // no place but a place in its title, such as "Marketing - India", is not
+    // world­wide, so it needs a remote label to get in.
+    const kept = jobs.filter((job) => {
+      if (isWorldwide(job.locations)) return !titleNamesPlace(job.title);
+      return isRemoteRole(job.locations);
+    });
 
     const result = await save(company, jobs, kept);
 
@@ -137,7 +154,7 @@ async function checkOne(company) {
     totals.ok += 1;
 
     console.log(
-      `  ok   ${company.name.padEnd(14)} ${String(result.seen).padStart(4)} roles, ${String(result.kept).padStart(3)} worldwide (+${result.added} new, -${result.closed} closed)`,
+      `  ok   ${company.name.padEnd(14)} ${String(result.seen).padStart(4)} roles, ${String(result.kept).padStart(3)} remote (+${result.added} new, -${result.closed} closed)`,
     );
   } catch (error) {
     const message = String(error.message ?? error).replace(/\s+/g, ' ').slice(0, 300);
@@ -184,5 +201,5 @@ await withDatabase(() =>
 );
 
 console.log(
-  `\nDone. ${totals.ok}/${companies.length} pages read, ${totals.kept} worldwide roles, ${totals.added} new, ${totals.closed} closed.`,
+  `\nDone. ${totals.ok}/${companies.length} pages read, ${totals.kept} remote roles, ${totals.added} new, ${totals.closed} closed.`,
 );
