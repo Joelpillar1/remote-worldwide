@@ -260,15 +260,13 @@ function jobItem(job) {
   item.className = 'job';
   item.dataset.id = job.id;
 
-  const meta = [escapeHtml(job.company.name)];
-  if (job.department) meta.push(escapeHtml(job.department));
-
   // The pay the company publishes, or nothing when it publishes none.
   const salary = String(job.salary ?? '').trim();
 
   // A remote role may name one place. Show it, so nobody expects worldwide.
   const place = String(job.location ?? '').trim();
   const workLabel = place && !/^remote(\s+only)?$/i.test(place) ? place : 'Worldwide';
+  const placeText = workLabel === 'Worldwide' ? 'Remote · Worldwide' : workLabel;
 
   const isSaved = saved.has(job.id);
   const isApplied = applied.has(job.id);
@@ -279,19 +277,14 @@ function jobItem(job) {
     <div class="job-card">
       ${logo(job.company)}
       <div class="job-body">
+        <span class="job-company" title="${escapeHtml(job.company.name)}">${escapeHtml(job.company.name)}</span>
         <a class="job-title" href="${url}" target="_blank" rel="noopener noreferrer">${escapeHtml(job.title)}</a>
-        <span class="job-meta">${meta.join('<span class="sep">·</span>')}</span>
         <div class="job-foot">
-          <span class="job-remote" title="${escapeHtml(workLabel)}">${escapeHtml(workLabel)}</span>
           ${salary ? `<span class="job-salary" title="Published pay">${escapeHtml(salary)}</span>` : ''}
-          <time>${escapeHtml(timeAgo(job.postedAt))}</time>
+          <span class="job-remote" title="${escapeHtml(workLabel)}">${escapeHtml(placeText)}</span>
         </div>
       </div>
       <div class="job-actions">
-        <label class="job-applied">
-          <input type="checkbox" ${isApplied ? 'checked' : ''} />
-          <span>Applied</span>
-        </label>
         <button
           class="job-save"
           type="button"
@@ -302,7 +295,12 @@ function jobItem(job) {
           <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
             <path d="M5 3.2h10v13.6l-5-3.5-5 3.5V3.2Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" />
           </svg>
+          <span class="job-save-label">${isSaved ? 'Saved' : 'Save'}</span>
         </button>
+        <label class="job-applied">
+          <input type="checkbox" ${isApplied ? 'checked' : ''} />
+          <span>Applied</span>
+        </label>
         <a class="btn job-apply" href="${url}" target="_blank" rel="noopener noreferrer">Apply</a>
       </div>
     </div>`;
@@ -330,6 +328,8 @@ function syncCards(id) {
       button.setAttribute('aria-pressed', String(isSaved));
       button.setAttribute('aria-label', saveLabel);
       button.setAttribute('title', saveLabel);
+      const label = button.querySelector('.job-save-label');
+      if (label) label.textContent = isSaved ? 'Saved' : 'Save';
     }
     const box = card.querySelector('.job-applied input');
     if (box) box.checked = isApplied;
