@@ -95,14 +95,18 @@ body.landing ::selection {
   white-space: nowrap;
 }
 
-/* The "Hut" half of the name stays in the app blue. */
+/* The "HUT" half of the name runs across the app blue gradient. */
 .brand-name {
   display: inline-flex;
   align-items: baseline;
 }
 
 .brand-hut {
-  color: #2f6bff;
+  background: linear-gradient(100deg, #9cc3ff, #2f6bff 55%, #1a45c2);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
   font-weight: 600;
 }
 
