@@ -238,8 +238,12 @@ function timeAgo(value) {
   if (!value) return '';
   const then = new Date(value).getTime();
   if (Number.isNaN(then)) return '';
-  const days = Math.floor((Date.now() - then) / 86_400_000);
-  if (days <= 0) return 'Today';
+  const minutes = Math.floor((Date.now() - then) / 60_000);
+  if (minutes < 1) return 'Just now';
+  if (minutes < 60) return minutes === 1 ? '1 minute ago' : `${minutes} minutes ago`;
+  const hours = Math.floor(minutes / 60);
+  if (hours < 24) return hours === 1 ? '1 hour ago' : `${hours} hours ago`;
+  const days = Math.floor(hours / 24);
   if (days === 1) return '1 day ago';
   if (days < 30) return `${days} days ago`;
   const months = Math.floor(days / 30);
@@ -268,6 +272,9 @@ function jobItem(job) {
   const workLabel = place && !/^remote(\s+only)?$/i.test(place) ? place : 'Worldwide';
   const placeText = workLabel === 'Worldwide' ? 'Remote · Worldwide' : workLabel;
 
+  // Rule 3: every role shows when it was posted. The API sends postedAt.
+  const posted = timeAgo(job.postedAt);
+
   const isSaved = saved.has(job.id);
   const isApplied = applied.has(job.id);
   const saveLabel = isSaved ? `Remove saved role: ${job.title}` : `Save role: ${job.title}`;
@@ -281,7 +288,7 @@ function jobItem(job) {
         <a class="job-title" href="${url}" target="_blank" rel="noopener noreferrer">${escapeHtml(job.title)}</a>
         <div class="job-foot">
           ${salary ? `<span class="job-salary" title="Published pay">${escapeHtml(salary)}</span>` : ''}
-          <span class="job-remote" title="${escapeHtml(workLabel)}">${escapeHtml(placeText)}</span>
+          <span class="job-remote" title="${escapeHtml(workLabel)}">${escapeHtml(placeText)}${posted ? ` · ${escapeHtml(posted)}` : ''}</span>
         </div>
       </div>
       <div class="job-actions">

@@ -1284,17 +1284,18 @@ main.wrap {
 }
 
 .job-remote {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
+  display: inline;
 }
 
 .job-remote::before {
   content: '';
+  display: inline-block;
   width: 6px;
   height: 6px;
+  margin-right: 7px;
   border-radius: 50%;
   background: #7fbd93;
+  vertical-align: middle;
 }
 
 .job-salary {
@@ -1302,10 +1303,6 @@ main.wrap {
   font-size: 15.5px;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
-}
-
-.job-remote::before {
-  margin-right: 7px;
 }
 
 .job-card .job-actions {
