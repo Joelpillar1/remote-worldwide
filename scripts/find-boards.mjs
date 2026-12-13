@@ -6,10 +6,13 @@
  * job is kept.
  *
  *   node scripts/find-boards.mjs                 # YC companies, 10+ people
- *   node scripts/find-boards.mjs --min-team=25
+ *   node scripts/find-boards.mjs --min-team=1    # every YC company
  *   node scripts/find-boards.mjs --pages=20      # quick test
+ *   node scripts/find-boards.mjs --add           # also add the finds to the board list
  *
- * The result goes to data/yc-found.json. Nothing is added to the site here.
+ * The result goes to data/yc-found.json. With --add the new boards also go to
+ * data/companies.json, which is the list the site reads.
+ * Boards that are already in the file are not checked again.
  */
 import { readFile, writeFile } from 'node:fs/promises';
 import { getSource } from './sources/index.mjs';
@@ -23,10 +26,34 @@ const MIN_TEAM = arg('min-team', 10);
 const MAX_PAGES = arg('pages', 300);
 // The list is rate limited, so a run can start again from a later page.
 const START_PAGE = arg('start-page', 1);
+const ADD = process.argv.includes('--add');
 const CACHE = new URL('../data/yc-companies.json', import.meta.url);
 const OUT = new URL('../data/yc-found.json', import.meta.url);
-const SOURCES = ['greenhouse', 'ashby', 'lever', 'workable'];
-const CONCURRENCY = 10;
+const BOARD_LIST = new URL('../data/companies.json', import.meta.url);
+const CHECKED_FILE = new URL('../data/yc-checked.json', import.meta.url);
+
+let checkedBefore = [];
+try {
+  checkedBefore = JSON.parse(await readFile(CHECKED_FILE, 'utf8')).slugs ?? [];
+} catch {
+  // First run with the resume file.
+}
+const checked = new Set(checkedBefore);
+// Ashby and Greenhouse answer 404 for a board that is not there; Workable
+// answers 429, so it goes last and a full answer is not expected from it.
+const SOURCES = ['ashby', 'greenhouse', 'lever', 'workable'];
+const CONCURRENCY = 8;
+const pause = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+// One shared gate keeps the whole run under about 7 requests a second, which
+// is the rate the boards accept without a 429.
+let nextAt = 0;
+async function gate() {
+  const now = Date.now();
+  const at = Math.max(now, nextAt);
+  nextAt = at + 140;
+  if (at > now) await pause(at - now);
+}
 
 async function ycCompanies() {
   if (START_PAGE === 1) {
@@ -73,17 +100,61 @@ async function ycCompanies() {
   return companies;
 }
 
-async function findBoard(slug) {
-  for (const source of SOURCES) {
+// A board that answers 429 to everything is blocked, not rate limited. After
+// three of them in a row the run stops asking that source.
+const blocked = new Set();
+const limits = new Map();
+
+// A rate limit is not an answer, so the run waits and tries that board again.
+async function readBoard(source, slug) {
+  if (blocked.has(source)) return null;
+  for (let attempt = 0; attempt < 3; attempt += 1) {
+    await gate();
     try {
       const jobs = await getSource(source).fetchJobs(slug);
-      if (jobs.length > 0) return { source, count: jobs.length };
-    } catch {
-      // Not on this board.
+      limits.set(source, 0);
+      return jobs;
+    } catch (error) {
+      const message = String(error?.message ?? error);
+      const limited = message.startsWith('429');
+      if (!limited && !/timeout|fetch failed/i.test(message)) {
+        limits.set(source, 0);
+        return null;
+      }
+      if (limited) {
+        const count = (limits.get(source) ?? 0) + 1;
+        limits.set(source, count);
+        if (count >= 6) {
+          blocked.add(source);
+          console.log(`  ${source} keeps answering 429; skipped for this run`);
+          return null;
+        }
+      }
+      if (attempt === 2) return null;
+      // A 429 slows every worker, not only this one.
+      if (limited) nextAt = Date.now() + 3000 * (attempt + 1);
+      await pause(1000 * (attempt + 1));
     }
   }
   return null;
 }
+
+async function findBoard(slug) {
+  for (const source of SOURCES) {
+    const jobs = await readBoard(source, slug);
+    if (jobs && jobs.length > 0) return { source, count: jobs.length };
+  }
+  return null;
+}
+
+// Keep what an earlier run found, so a run can stop and start again.
+let previous = [];
+try {
+  previous = JSON.parse(await readFile(OUT, 'utf8')).companies ?? [];
+} catch {
+  // First run.
+}
+const known = new Set(previous.map((company) => company.id));
 
 const all = await ycCompanies();
 const seen = new Set();
@@ -94,6 +165,7 @@ for (const company of all) {
   if (company.status && company.status !== 'Active') continue;
   if (Number(company.teamSize ?? 0) < MIN_TEAM) continue;
   seen.add(slug);
+  if (known.has(slug) || checked.has(slug)) continue;
   targets.push(company);
 }
 
@@ -125,21 +197,52 @@ async function worker() {
       });
       console.log(`  found ${company.name} -> ${board.source} (${board.count} roles)`);
     }
+    checked.add(company.slug.toLowerCase());
     done += 1;
-    if (done % 100 === 0) console.log(`  checked ${done}/${targets.length}, ${found.length} boards found`);
+    if (done % 100 === 0) {
+      console.log(`  checked ${done}/${targets.length}, ${found.length} boards found`);
+      await save();
+      await writeFile(CHECKED_FILE, JSON.stringify({ slugs: [...checked] }));
+    }
   }
 }
-await Promise.all(Array.from({ length: CONCURRENCY }, worker));
 
-// Keep what an earlier run found, so the file is always the full list.
-let previous = [];
-try {
-  previous = JSON.parse(await readFile(OUT, 'utf8')).companies ?? [];
-} catch {
-  // First run.
+async function save() {
+  const byId = new Map(previous.map((company) => [company.id, company]));
+  for (const company of found) byId.set(company.id, company);
+  const merged = [...byId.values()].sort((a, b) => b.jobs - a.jobs);
+  await writeFile(OUT, JSON.stringify({ companies: merged }, null, 2));
+  if (!ADD) return;
+
+  const boardList = JSON.parse(await readFile(BOARD_LIST, 'utf8'));
+  const boards = boardList.companies ?? [];
+  const haveId = new Set(boards.map((company) => company.id));
+  const haveBoard = new Set(boards.map((company) => `${company.source}:${company.slug}`));
+  let count = 0;
+  for (const company of merged) {
+    const board = `${company.source}:${company.slug}`;
+    if (haveId.has(company.id) || haveBoard.has(board)) continue;
+    boards.push({
+      id: company.id,
+      name: company.name,
+      source: company.source,
+      slug: company.slug,
+      domain: company.domain,
+      logo: null,
+      accent: null,
+    });
+    haveId.add(company.id);
+    haveBoard.add(board);
+    count += 1;
+  }
+  if (count > 0) {
+    await writeFile(BOARD_LIST, JSON.stringify({ companies: boards }, null, 2));
+    console.log(`  added ${count} companies to data/companies.json (${boards.length} in the list)`);
+  }
 }
-const byId = new Map(previous.map((company) => [company.id, company]));
-for (const company of found) byId.set(company.id, company);
-const merged = [...byId.values()].sort((a, b) => b.jobs - a.jobs);
-await writeFile(OUT, JSON.stringify({ companies: merged }, null, 2));
-console.log(`\nFound ${found.length} boards this run, ${merged.length} in the file.`);
+
+await Promise.all(Array.from({ length: CONCURRENCY }, worker));
+await save();
+await writeFile(CHECKED_FILE, JSON.stringify({ slugs: [...checked] }));
+const total = JSON.parse(await readFile(OUT, 'utf8')).companies.length;
+console.log(`\nFound ${found.length} boards this run, ${total} in the file.`);

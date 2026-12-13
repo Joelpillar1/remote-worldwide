@@ -89,6 +89,17 @@
       "batch": "W16"
     },
     {
+      "id": "legion-health",
+      "name": "Legion Health",
+      "source": "ashby",
+      "slug": "legionhealth",
+      "domain": "legionhealth.com",
+      "logo": null,
+      "accent": null,
+      "jobs": 156,
+      "batch": "S21"
+    },
+    {
       "id": "finni-health",
       "name": "Finni Health",
       "source": "ashby",
@@ -131,6 +142,28 @@
       "accent": null,
       "jobs": 107,
       "batch": "S19"
+    },
+    {
+      "id": "jeeves",
+      "name": "Jeeves",
+      "source": "lever",
+      "slug": "tryjeeves",
+      "domain": "tryjeeves.com",
+      "logo": null,
+      "accent": null,
+      "jobs": 90,
+      "batch": "S20"
+    },
+    {
+      "id": "nourish",
+      "name": "Nourish",
+      "source": "greenhouse",
+      "slug": "usenourish",
+      "domain": "nourish.com",
+      "logo": null,
+      "accent": null,
+      "jobs": 86,
+      "batch": "W21"
     },
     {
       "id": "gusto",
@@ -199,6 +232,17 @@
       "batch": "W17"
     },
     {
+      "id": "podium",
+      "name": "Podium",
+      "source": "greenhouse",
+      "slug": "podium81",
+      "domain": "podium.com",
+      "logo": null,
+      "accent": null,
+      "jobs": 71,
+      "batch": "W16"
+    },
+    {
       "id": "alpaca",
       "name": "Alpaca",
       "source": "greenhouse",
@@ -232,6 +276,28 @@
       "batch": "W21"
     },
     {
+      "id": "helion-energy",
+      "name": "Helion Energy",
+      "source": "ashby",
+      "slug": "helion",
+      "domain": "helionenergy.com",
+      "logo": null,
+      "accent": null,
+      "jobs": 59,
+      "batch": "S14"
+    },
+    {
+      "id": "human-interest",
+      "name": "Human Interest",
+      "source": "greenhouse",
+      "slug": "humaninterest",
+      "domain": "humaninterest.com",
+      "logo": null,
+      "accent": null,
+      "jobs": 56,
+      "batch": "S15"
+    },
+    {
       "id": "benchling",
       "name": "Benchling",
       "source": "ashby",
@@ -263,6 +329,17 @@
       "accent": null,
       "jobs": 53,
       "batch": "S22"
+    },
+    {
+      "id": "inversion-space",
+      "name": "Inversion Space",
+      "source": "greenhouse",
+      "slug": "inversionspace",
+      "domain": "inversionspace.com",
+      "logo": null,
+      "accent": null,
+      "jobs": 52,
+      "batch": "S21"
     },
     {
       "id": "orchestra",
@@ -307,6 +384,17 @@
       "accent": null,
       "jobs": 48,
       "batch": "W24"
+    },
+    {
+      "id": "jerry-inc",
+      "name": "Jerry",
+      "source": "ashby",
+      "slug": "jerry.ai",
+      "domain": "jerry.ai",
+      "logo": null,
+      "accent": null,
+      "jobs": 48,
+      "batch": "S17"
     },
     {
       "id": "nex",
@@ -397,6 +485,28 @@
       "batch": "S21"
     },
     {
+      "id": "harper",
+      "name": "Harper",
+      "source": "ashby",
+      "slug": "harperinsure",
+      "domain": "harperinsure.com",
+      "logo": null,
+      "accent": null,
+      "jobs": 42,
+      "batch": "W25"
+    },
+    {
+      "id": "campfire-2",
+      "name": "Campfire",
+      "source": "ashby",
+      "slug": "campfire",
+      "domain": "campfire.ai",
+      "logo": null,
+      "accent": null,
+      "jobs": 42,
+      "batch": "S23"
+    },
+    {
       "id": "hud",
       "name": "HUD",
       "source": "ashby",
@@ -483,6 +593,17 @@
       "accent": null,
       "jobs": 40,
       "batch": "W19"
+    },
+    {
+      "id": "open",
+      "name": "Open",
+      "source": "workable",
+      "slug": "open-252",
+      "domain": "open.cx",
+      "logo": null,
+      "accent": null,
+      "jobs": 40,
+      "batch": "W24"
     },
     {
       "id": "roboflow",
@@ -661,6 +782,28 @@
       "batch": "S14"
     },
     {
+      "id": "happyrobot",
+      "name": "HappyRobot",
+      "source": "ashby",
+      "slug": "happyrobot.ai",
+      "domain": "happyrobot.ai",
+      "logo": null,
+      "accent": null,
+      "jobs": 34,
+      "batch": "S23"
+    },
+    {
+      "id": "daybreak-health",
+      "name": "Daybreak Health",
+      "source": "greenhouse",
+      "slug": "daybreakhealth",
+      "domain": "daybreakhealth.com",
+      "logo": null,
+      "accent": null,
+      "jobs": 34,
+      "batch": "S20"
+    },
+    {
       "id": "curri",
       "name": "Curri",
       "source": "ashby",
@@ -714,6 +857,28 @@
       "accent": null,
       "jobs": 32,
       "batch": "S19"
+    },
+    {
+      "id": "giga",
+      "name": "Giga",
+      "source": "ashby",
+      "slug": "gigaml",
+      "domain": "giga.ai",
+      "logo": null,
+      "accent": null,
+      "jobs": 32,
+      "batch": "S23"
+    },
+    {
+      "id": "may-mobility",
+      "name": "May Mobility",
+      "source": "greenhouse",
+      "slug": "maymobility",
+      "domain": "maymobility.com",
+      "logo": null,
+      "accent": null,
+      "jobs": 32,
+      "batch": "S17"
     },
     {
       "id": "icarus",
@@ -793,6 +958,17 @@
       "batch": "W17"
     },
     {
+      "id": "teleport",
+      "name": "Teleport",
+      "source": "ashby",
+      "slug": "goteleport",
+      "domain": "goteleport.com",
+      "logo": null,
+      "accent": null,
+      "jobs": 29,
+      "batch": "S15"
+    },
+    {
       "id": "kalshi",
       "name": "Kalshi",
       "source": "greenhouse",
@@ -837,6 +1013,39 @@
       "batch": "S11"
     },
     {
+      "id": "candid-health",
+      "name": "Candid Health",
+      "source": "ashby",
+      "slug": "candidhealth",
+      "domain": "candidhealth.com",
+      "logo": null,
+      "accent": null,
+      "jobs": 28,
+      "batch": "W20"
+    },
+    {
+      "id": "apollo-io",
+      "name": "Apollo.io",
+      "source": "ashby",
+      "slug": "apollo",
+      "domain": "apollo.io",
+      "logo": null,
+      "accent": null,
+      "jobs": 28,
+      "batch": "W16"
+    },
+    {
+      "id": "eight-sleep",
+      "name": "Eight Sleep",
+      "source": "ashby",
+      "slug": "eightsleep",
+      "domain": "eightsleep.com",
+      "logo": null,
+      "accent": null,
+      "jobs": 28,
+      "batch": "S15"
+    },
+    {
       "id": "tennr",
       "name": "Tennr",
       "source": "ashby",
@@ -857,6 +1066,17 @@
       "accent": null,
       "jobs": 27,
       "batch": "W22"
+    },
+    {
+      "id": "ambient-ai",
+      "name": "Ambient.ai",
+      "source": "ashby",
+      "slug": "ambient.ai",
+      "domain": "ambient.ai",
+      "logo": null,
+      "accent": null,
+      "jobs": 27,
+      "batch": "W17"
     },
     {
       "id": "david-ai",
@@ -923,6 +1143,17 @@
       "accent": null,
       "jobs": 25,
       "batch": "S24"
+    },
+    {
+      "id": "ironclad",
+      "name": "Ironclad",
+      "source": "ashby",
+      "slug": "ironcladhq",
+      "domain": "ironcladapp.com",
+      "logo": null,
+      "accent": null,
+      "jobs": 25,
+      "batch": "S15"
     },
     {
       "id": "hexa",
@@ -1145,6 +1376,17 @@
       "batch": "W12"
     },
     {
+      "id": "within",
+      "name": "Within",
+      "source": "ashby",
+      "slug": "within.ai",
+      "domain": "within.ai",
+      "logo": null,
+      "accent": null,
+      "jobs": 21,
+      "batch": "S18"
+    },
+    {
       "id": "mach9",
       "name": "Mach9",
       "source": "ashby",
@@ -1187,6 +1429,17 @@
       "accent": null,
       "jobs": 20,
       "batch": "W13"
+    },
+    {
+      "id": "razorpay",
+      "name": "Razorpay",
+      "source": "greenhouse",
+      "slug": "razorpaysoftwareprivatelimited",
+      "domain": "razorpay.com",
+      "logo": null,
+      "accent": null,
+      "jobs": 20,
+      "batch": "W15"
     },
     {
       "id": "flai",
@@ -1266,6 +1519,28 @@
       "batch": "W20"
     },
     {
+      "id": "solve-intelligence",
+      "name": "Solve Intelligence",
+      "source": "ashby",
+      "slug": "solveintelligence",
+      "domain": "solveintelligence.com",
+      "logo": null,
+      "accent": null,
+      "jobs": 19,
+      "batch": "S23"
+    },
+    {
+      "id": "pump-co",
+      "name": "Pump.co",
+      "source": "greenhouse",
+      "slug": "pumpcareers",
+      "domain": "pump.co",
+      "logo": null,
+      "accent": null,
+      "jobs": 19,
+      "batch": "S22"
+    },
+    {
       "id": "openwork",
       "name": "OpenWork",
       "source": "greenhouse",
@@ -1330,6 +1605,17 @@
       "accent": null,
       "jobs": 18,
       "batch": "W16"
+    },
+    {
+      "id": "short-story",
+      "name": "Short Story",
+      "source": "ashby",
+      "slug": "shortstory",
+      "domain": "shortstorybox.com",
+      "logo": null,
+      "accent": null,
+      "jobs": 18,
+      "batch": "S19"
     },
     {
       "id": "elite",
@@ -1508,6 +1794,39 @@
       "batch": "W17"
     },
     {
+      "id": "ophelia",
+      "name": "Ophelia",
+      "source": "greenhouse",
+      "slug": "ophelia",
+      "domain": "ophelia.com",
+      "logo": null,
+      "accent": null,
+      "jobs": 17,
+      "batch": "W20"
+    },
+    {
+      "id": "openphone",
+      "name": "Quo (fka OpenPhone)",
+      "source": "ashby",
+      "slug": "quo",
+      "domain": "quo.com",
+      "logo": null,
+      "accent": null,
+      "jobs": 17,
+      "batch": "S18"
+    },
+    {
+      "id": "biorender",
+      "name": "BioRender",
+      "source": "ashby",
+      "slug": "biorender-inc",
+      "domain": "biorender.com",
+      "logo": null,
+      "accent": null,
+      "jobs": 17,
+      "batch": "W18"
+    },
+    {
       "id": "hedge",
       "name": "Hedge",
       "source": "ashby",
@@ -1572,6 +1891,50 @@
       "accent": null,
       "jobs": 16,
       "batch": "W19"
+    },
+    {
+      "id": "weave-3",
+      "name": "Weave",
+      "source": "ashby",
+      "slug": "weave-os",
+      "domain": "weaveos.com",
+      "logo": null,
+      "accent": null,
+      "jobs": 16,
+      "batch": "W25"
+    },
+    {
+      "id": "garage-2",
+      "name": "Garage",
+      "source": "ashby",
+      "slug": "garage",
+      "domain": "shopgarage.com",
+      "logo": null,
+      "accent": null,
+      "jobs": 16,
+      "batch": "W24"
+    },
+    {
+      "id": "slash",
+      "name": "Slash",
+      "source": "ashby",
+      "slug": "slash-financial",
+      "domain": "slash.com",
+      "logo": null,
+      "accent": null,
+      "jobs": 16,
+      "batch": "S21"
+    },
+    {
+      "id": "pave-2",
+      "name": "Pave",
+      "source": "greenhouse",
+      "slug": "paveakatroveinformationtechnologies",
+      "domain": "pave.com",
+      "logo": null,
+      "accent": null,
+      "jobs": 16,
+      "batch": "S20"
     },
     {
       "id": "turion-space",
@@ -1739,6 +2102,28 @@
       "batch": "W18"
     },
     {
+      "id": "bland-ai",
+      "name": "Bland AI",
+      "source": "ashby",
+      "slug": "bland",
+      "domain": "bland.com",
+      "logo": null,
+      "accent": null,
+      "jobs": 14,
+      "batch": "S23"
+    },
+    {
+      "id": "cytera-cellworks",
+      "name": "Mytos",
+      "source": "lever",
+      "slug": "mytos",
+      "domain": "mytos.bio",
+      "logo": null,
+      "accent": null,
+      "jobs": 14,
+      "batch": "S18"
+    },
+    {
       "id": "vitalize",
       "name": "Vitalize",
       "source": "ashby",
@@ -1838,6 +2223,17 @@
       "batch": "F24"
     },
     {
+      "id": "eloquent-ai",
+      "name": "Eloquent AI",
+      "source": "ashby",
+      "slug": "eloquentai",
+      "domain": "eloquentai.co",
+      "logo": null,
+      "accent": null,
+      "jobs": 13,
+      "batch": "P25"
+    },
+    {
       "id": "blue",
       "name": "Blue",
       "source": "lever",
@@ -1931,6 +2327,28 @@
       "source": "greenhouse",
       "slug": "recidiviz",
       "domain": "recidiviz.org",
+      "logo": null,
+      "accent": null,
+      "jobs": 12,
+      "batch": "S19"
+    },
+    {
+      "id": "general-legal",
+      "name": "General Legal",
+      "source": "greenhouse",
+      "slug": "generallegalllp",
+      "domain": "general.legal",
+      "logo": null,
+      "accent": null,
+      "jobs": 12,
+      "batch": "W26"
+    },
+    {
+      "id": "pair-team",
+      "name": "Pair Team",
+      "source": "greenhouse",
+      "slug": "pairteam",
+      "domain": "pairteam.com",
       "logo": null,
       "accent": null,
       "jobs": 12,
@@ -2122,6 +2540,39 @@
       "accent": null,
       "jobs": 11,
       "batch": "W18"
+    },
+    {
+      "id": "pulse-3",
+      "name": "Pulse",
+      "source": "ashby",
+      "slug": "pulse",
+      "domain": "runpulse.com",
+      "logo": null,
+      "accent": null,
+      "jobs": 11,
+      "batch": "S24"
+    },
+    {
+      "id": "doublehq",
+      "name": "Double",
+      "source": "ashby",
+      "slug": "double",
+      "domain": "doublehq.com",
+      "logo": null,
+      "accent": null,
+      "jobs": 11,
+      "batch": "S21"
+    },
+    {
+      "id": "canary-technologies",
+      "name": "Canary Technologies",
+      "source": "lever",
+      "slug": "canarytechnologies",
+      "domain": "canarytechnologies.com",
+      "logo": null,
+      "accent": null,
+      "jobs": 11,
+      "batch": "S18"
     },
     {
       "id": "fulcrum",
@@ -2333,6 +2784,39 @@
       "batch": "S12"
     },
     {
+      "id": "bolna-ai",
+      "name": "Bolna AI",
+      "source": "ashby",
+      "slug": "bolna",
+      "domain": "bolna.ai",
+      "logo": null,
+      "accent": null,
+      "jobs": 10,
+      "batch": "F25"
+    },
+    {
+      "id": "f2",
+      "name": "F2",
+      "source": "ashby",
+      "slug": "f2-ai",
+      "domain": "f2.ai",
+      "logo": null,
+      "accent": null,
+      "jobs": 10,
+      "batch": "S25"
+    },
+    {
+      "id": "conduit-ai",
+      "name": "Conduit",
+      "source": "ashby",
+      "slug": "conduitai",
+      "domain": "conduit.ai",
+      "logo": null,
+      "accent": null,
+      "jobs": 10,
+      "batch": "W24"
+    },
+    {
       "id": "asimov",
       "name": "Asimov",
       "source": "ashby",
@@ -2518,6 +3002,50 @@
       "accent": null,
       "jobs": 9,
       "batch": "W18"
+    },
+    {
+      "id": "9-mothers-corporation",
+      "name": "9 Mothers",
+      "source": "ashby",
+      "slug": "9-mothers",
+      "domain": "9mothers.com",
+      "logo": null,
+      "accent": null,
+      "jobs": 9,
+      "batch": "P26"
+    },
+    {
+      "id": "vera-health",
+      "name": "Vera Health",
+      "source": "ashby",
+      "slug": "verahealth",
+      "domain": "vera-health.ai",
+      "logo": null,
+      "accent": null,
+      "jobs": 9,
+      "batch": "S24"
+    },
+    {
+      "id": "sauna",
+      "name": "Sauna",
+      "source": "ashby",
+      "slug": "sauna.ai",
+      "domain": "sauna.ai",
+      "logo": null,
+      "accent": null,
+      "jobs": 9,
+      "batch": "S24"
+    },
+    {
+      "id": "emi-labs",
+      "name": "Emi Labs",
+      "source": "lever",
+      "slug": "emilabs",
+      "domain": "emilabs.ai",
+      "logo": null,
+      "accent": null,
+      "jobs": 9,
+      "batch": "W19"
     },
     {
       "id": "cosmic-robotics",
@@ -2861,6 +3389,83 @@
       "batch": "S18"
     },
     {
+      "id": "elyos-ai",
+      "name": "Elyos AI",
+      "source": "ashby",
+      "slug": "elyos",
+      "domain": "elyos.ai",
+      "logo": null,
+      "accent": null,
+      "jobs": 8,
+      "batch": "S23"
+    },
+    {
+      "id": "cambio-2",
+      "name": "Cambio",
+      "source": "ashby",
+      "slug": "cambio",
+      "domain": "cambio.ai",
+      "logo": null,
+      "accent": null,
+      "jobs": 8,
+      "batch": "S22"
+    },
+    {
+      "id": "cinder-2",
+      "name": "Cinder",
+      "source": "ashby",
+      "slug": "cinder",
+      "domain": "cinder.ai",
+      "logo": null,
+      "accent": null,
+      "jobs": 8,
+      "batch": "W22"
+    },
+    {
+      "id": "recall-ai",
+      "name": "Recall.ai",
+      "source": "ashby",
+      "slug": "recall",
+      "domain": "recall.ai",
+      "logo": null,
+      "accent": null,
+      "jobs": 8,
+      "batch": "W20"
+    },
+    {
+      "id": "atlas-3",
+      "name": "Atlas",
+      "source": "ashby",
+      "slug": "atlas",
+      "domain": "atlascard.com",
+      "logo": null,
+      "accent": null,
+      "jobs": 8,
+      "batch": "W19"
+    },
+    {
+      "id": "diligencesquared-inc",
+      "name": "DiligenceSquared",
+      "source": "ashby",
+      "slug": "diligencesquared",
+      "domain": "diligencesquared.com",
+      "logo": null,
+      "accent": null,
+      "jobs": 8,
+      "batch": "F25"
+    },
+    {
+      "id": "verne-robotics",
+      "name": "Verne Robotics",
+      "source": "ashby",
+      "slug": "verne",
+      "domain": "vernerobotics.com",
+      "logo": null,
+      "accent": null,
+      "jobs": 8,
+      "batch": "S25"
+    },
+    {
       "id": "cardboard",
       "name": "Cardboard",
       "source": "ashby",
@@ -3112,6 +3717,72 @@
       "accent": null,
       "jobs": 7,
       "batch": "W19"
+    },
+    {
+      "id": "finto-de",
+      "name": "Finto",
+      "source": "ashby",
+      "slug": "finto",
+      "domain": "gofinto.com",
+      "logo": null,
+      "accent": null,
+      "jobs": 7,
+      "batch": "S25"
+    },
+    {
+      "id": "tamarind-bio",
+      "name": "Tamarind Bio",
+      "source": "ashby",
+      "slug": "tamarindbio",
+      "domain": "tamarind.bio",
+      "logo": null,
+      "accent": null,
+      "jobs": 7,
+      "batch": "W24"
+    },
+    {
+      "id": "great-question",
+      "name": "Great Question",
+      "source": "ashby",
+      "slug": "greatquestion",
+      "domain": "greatquestion.co",
+      "logo": null,
+      "accent": null,
+      "jobs": 7,
+      "batch": "W21"
+    },
+    {
+      "id": "vitable-health",
+      "name": "Vitable Health",
+      "source": "ashby",
+      "slug": "vitable",
+      "domain": "vitablehealth.com",
+      "logo": null,
+      "accent": null,
+      "jobs": 7,
+      "batch": "S20"
+    },
+    {
+      "id": "bunkerhill-health",
+      "name": "Bunkerhill Health",
+      "source": "ashby",
+      "slug": "bunkerhillhealth",
+      "domain": "bunkerhillhealth.com",
+      "logo": null,
+      "accent": null,
+      "jobs": 7,
+      "batch": "W19"
+    },
+    {
+      "id": "blueberry-pediatrics",
+      "name": "Blueberry Pediatrics",
+      "source": "ashby",
+      "slug": "blueberrypediatrics",
+      "domain": "blueberrypediatrics.com",
+      "logo": null,
+      "accent": null,
+      "jobs": 7,
+      "batch": "W18"
     },
     {
       "id": "luminary",
@@ -3554,6 +4225,116 @@
       "batch": "W17"
     },
     {
+      "id": "ploy",
+      "name": "Ploy",
+      "source": "ashby",
+      "slug": "ployai",
+      "domain": "ploy.ai",
+      "logo": null,
+      "accent": null,
+      "jobs": 6,
+      "batch": "P26"
+    },
+    {
+      "id": "ember",
+      "name": "Ember",
+      "source": "ashby",
+      "slug": "emberai",
+      "domain": "embercopilot.ai",
+      "logo": null,
+      "accent": null,
+      "jobs": 6,
+      "batch": "F24"
+    },
+    {
+      "id": "henry-2",
+      "name": "Henry",
+      "source": "ashby",
+      "slug": "henry.ai",
+      "domain": "henry.ai",
+      "logo": null,
+      "accent": null,
+      "jobs": 6,
+      "batch": "S24"
+    },
+    {
+      "id": "credal-ai",
+      "name": "Credal.ai",
+      "source": "ashby",
+      "slug": "credal",
+      "domain": "credal.ai",
+      "logo": null,
+      "accent": null,
+      "jobs": 6,
+      "batch": "W23"
+    },
+    {
+      "id": "flagright",
+      "name": "Flagright",
+      "source": "ashby",
+      "slug": "flagright.com",
+      "domain": "flagright.com",
+      "logo": null,
+      "accent": null,
+      "jobs": 6,
+      "batch": "W22"
+    },
+    {
+      "id": "finary-com",
+      "name": "Finary.com",
+      "source": "ashby",
+      "slug": "finary",
+      "domain": "finary.com",
+      "logo": null,
+      "accent": null,
+      "jobs": 6,
+      "batch": "W21"
+    },
+    {
+      "id": "glimpse-2",
+      "name": "Glimpse",
+      "source": "ashby",
+      "slug": "glimpse",
+      "domain": "tryglimpse.com",
+      "logo": null,
+      "accent": null,
+      "jobs": 6,
+      "batch": "S20"
+    },
+    {
+      "id": "inscribe",
+      "name": "Inscribe",
+      "source": "ashby",
+      "slug": "inscribeai",
+      "domain": "inscribe.ai",
+      "logo": null,
+      "accent": null,
+      "jobs": 6,
+      "batch": "S18"
+    },
+    {
+      "id": "modern-health",
+      "name": "Modern Health",
+      "source": "greenhouse",
+      "slug": "modernhealth",
+      "domain": "modernhealth.com",
+      "logo": null,
+      "accent": null,
+      "jobs": 6,
+      "batch": "W18"
+    },
+    {
+      "id": "avallon-ai",
+      "name": "Avallon AI",
+      "source": "ashby",
+      "slug": "avallon",
+      "domain": "avallon.ai",
+      "logo": null,
+      "accent": null,
+      "jobs": 6,
+      "batch": "P25"
+    },
+    {
       "id": "warp",
       "name": "Warp",
       "source": "greenhouse",
@@ -3827,6 +4608,127 @@
       "accent": null,
       "jobs": 5,
       "batch": "W16"
+    },
+    {
+      "id": "orbital-operations",
+      "name": "Orbital Operations",
+      "source": "greenhouse",
+      "slug": "orbitaloperations",
+      "domain": "orbitalops.tech",
+      "logo": null,
+      "accent": null,
+      "jobs": 5,
+      "batch": "W25"
+    },
+    {
+      "id": "laminar-com",
+      "name": "Laminar",
+      "source": "ashby",
+      "slug": "laminar-jobs",
+      "domain": "laminar.com",
+      "logo": null,
+      "accent": null,
+      "jobs": 5,
+      "batch": "F24"
+    },
+    {
+      "id": "diode-computers-inc",
+      "name": "Diode Computers, Inc.",
+      "source": "ashby",
+      "slug": "diode",
+      "domain": "diode.computer",
+      "logo": null,
+      "accent": null,
+      "jobs": 5,
+      "batch": "S24"
+    },
+    {
+      "id": "alex-com",
+      "name": "Alex",
+      "source": "ashby",
+      "slug": "alexai",
+      "domain": "alex.com",
+      "logo": null,
+      "accent": null,
+      "jobs": 5,
+      "batch": "W24"
+    },
+    {
+      "id": "strada",
+      "name": "Strada",
+      "source": "ashby",
+      "slug": "stradahq",
+      "domain": "getstrada.com",
+      "logo": null,
+      "accent": null,
+      "jobs": 5,
+      "batch": "S23"
+    },
+    {
+      "id": "decoda-health",
+      "name": "Decoda Health",
+      "source": "ashby",
+      "slug": "decodahealth",
+      "domain": "decodahealth.com",
+      "logo": null,
+      "accent": null,
+      "jobs": 5,
+      "batch": "S23"
+    },
+    {
+      "id": "electric-air-2",
+      "name": "Electric Air",
+      "source": "ashby",
+      "slug": "electricair",
+      "domain": "electricair.io",
+      "logo": null,
+      "accent": null,
+      "jobs": 5,
+      "batch": "S23"
+    },
+    {
+      "id": "trigger-dev",
+      "name": "Trigger.dev",
+      "source": "ashby",
+      "slug": "triggerdev",
+      "domain": "trigger.dev",
+      "logo": null,
+      "accent": null,
+      "jobs": 5,
+      "batch": "W23"
+    },
+    {
+      "id": "nomic-bio",
+      "name": "Nomic Bio",
+      "source": "ashby",
+      "slug": "nomic",
+      "domain": "nomic.bio",
+      "logo": null,
+      "accent": null,
+      "jobs": 5,
+      "batch": "W20"
+    },
+    {
+      "id": "volta-labs-inc",
+      "name": "Volta Labs, Inc.",
+      "source": "lever",
+      "slug": "voltalabs",
+      "domain": "voltalabs.com",
+      "logo": null,
+      "accent": null,
+      "jobs": 5,
+      "batch": "W19"
+    },
+    {
+      "id": "front",
+      "name": "Front",
+      "source": "ashby",
+      "slug": "frontcareers",
+      "domain": "front.com",
+      "logo": null,
+      "accent": null,
+      "jobs": 5,
+      "batch": "S14"
     },
     {
       "id": "kiwi",
@@ -4278,6 +5180,116 @@
       "accent": null,
       "jobs": 4,
       "batch": "S18"
+    },
+    {
+      "id": "bretton-ai",
+      "name": "Bretton AI",
+      "source": "ashby",
+      "slug": "brettonai",
+      "domain": "bretton.com",
+      "logo": null,
+      "accent": null,
+      "jobs": 4,
+      "batch": "S23"
+    },
+    {
+      "id": "courtyard-io",
+      "name": "Courtyard.io",
+      "source": "greenhouse",
+      "slug": "courtyardinc",
+      "domain": "courtyard.io",
+      "logo": null,
+      "accent": null,
+      "jobs": 4,
+      "batch": "W22"
+    },
+    {
+      "id": "nira-energy",
+      "name": "Nira Energy",
+      "source": "greenhouse",
+      "slug": "niraenergy",
+      "domain": "niraenergy.com",
+      "logo": null,
+      "accent": null,
+      "jobs": 4,
+      "batch": "W22"
+    },
+    {
+      "id": "epsilon3-inc",
+      "name": "Epsilon3",
+      "source": "lever",
+      "slug": "epsilon3",
+      "domain": "epsilon3.io",
+      "logo": null,
+      "accent": null,
+      "jobs": 4,
+      "batch": "S21"
+    },
+    {
+      "id": "stark-bank",
+      "name": "STARK BANK",
+      "source": "lever",
+      "slug": "starkbank",
+      "domain": "starkbank.com",
+      "logo": null,
+      "accent": null,
+      "jobs": 4,
+      "batch": "W20"
+    },
+    {
+      "id": "zbiotics",
+      "name": "ZBiotics",
+      "source": "greenhouse",
+      "slug": "zbioticscompany",
+      "domain": "zbiotics.com",
+      "logo": null,
+      "accent": null,
+      "jobs": 4,
+      "batch": "W18"
+    },
+    {
+      "id": "nova-credit",
+      "name": "Nova Credit",
+      "source": "greenhouse",
+      "slug": "novacredit",
+      "domain": "novacredit.com",
+      "logo": null,
+      "accent": null,
+      "jobs": 4,
+      "batch": "S16"
+    },
+    {
+      "id": "true-link",
+      "name": "True Link",
+      "source": "ashby",
+      "slug": "truelinkfinancial",
+      "domain": "truelinkfinancial.com",
+      "logo": null,
+      "accent": null,
+      "jobs": 4,
+      "batch": "S13"
+    },
+    {
+      "id": "constellation-space",
+      "name": "Constellation Space",
+      "source": "ashby",
+      "slug": "constellationspace",
+      "domain": "constellation.space",
+      "logo": null,
+      "accent": null,
+      "jobs": 4,
+      "batch": "W26"
+    },
+    {
+      "id": "cargo",
+      "name": "Cargo",
+      "source": "greenhouse",
+      "slug": "lifted",
+      "domain": "getcargo.io",
+      "logo": null,
+      "accent": null,
+      "jobs": 4,
+      "batch": "S23"
     },
     {
       "id": "guild",
@@ -4797,6 +5809,94 @@
       "batch": "S17"
     },
     {
+      "id": "d_model",
+      "name": "d_model",
+      "source": "ashby",
+      "slug": "dmodel",
+      "domain": "dmodel.ai",
+      "logo": null,
+      "accent": null,
+      "jobs": 3,
+      "batch": "S24"
+    },
+    {
+      "id": "carbonchain",
+      "name": "CarbonChain",
+      "source": "greenhouse",
+      "slug": "carbonchain",
+      "domain": "carbonchain.com",
+      "logo": null,
+      "accent": null,
+      "jobs": 3,
+      "batch": "S20"
+    },
+    {
+      "id": "jitx",
+      "name": "JITX",
+      "source": "lever",
+      "slug": "jitxinc",
+      "domain": "jitx.com",
+      "logo": null,
+      "accent": null,
+      "jobs": 3,
+      "batch": "S18"
+    },
+    {
+      "id": "modern-treasury",
+      "name": "Modern Treasury",
+      "source": "ashby",
+      "slug": "moderntreasury",
+      "domain": "moderntreasury.com",
+      "logo": null,
+      "accent": null,
+      "jobs": 3,
+      "batch": "S18"
+    },
+    {
+      "id": "long-term-stock-exchange",
+      "name": "Long Term Stock Exchange",
+      "source": "greenhouse",
+      "slug": "ltse",
+      "domain": "ltse.com",
+      "logo": null,
+      "accent": null,
+      "jobs": 3,
+      "batch": "S17"
+    },
+    {
+      "id": "squire-technologies",
+      "name": "Squire Technologies",
+      "source": "ashby",
+      "slug": "getsquire",
+      "domain": "getsquire.com",
+      "logo": null,
+      "accent": null,
+      "jobs": 3,
+      "batch": "S16"
+    },
+    {
+      "id": "understood-care",
+      "name": "Understood Care",
+      "source": "greenhouse",
+      "slug": "understoodcare",
+      "domain": "understoodcare.com",
+      "logo": null,
+      "accent": null,
+      "jobs": 3,
+      "batch": "S24"
+    },
+    {
+      "id": "proof-of-human",
+      "name": "Proof of Human",
+      "source": "ashby",
+      "slug": "proofofhuman",
+      "domain": "poh.org",
+      "logo": null,
+      "accent": null,
+      "jobs": 3,
+      "batch": "S23"
+    },
+    {
       "id": "sunset",
       "name": "Sunset",
       "source": "greenhouse",
@@ -5213,6 +6313,94 @@
       "accent": null,
       "jobs": 2,
       "batch": "S16"
+    },
+    {
+      "id": "finny-ai",
+      "name": "FINNY AI",
+      "source": "ashby",
+      "slug": "finny",
+      "domain": "finny.com",
+      "logo": null,
+      "accent": null,
+      "jobs": 2,
+      "batch": "S24"
+    },
+    {
+      "id": "every",
+      "name": "Every",
+      "source": "ashby",
+      "slug": "every-io",
+      "domain": "every.io",
+      "logo": null,
+      "accent": null,
+      "jobs": 2,
+      "batch": "S23"
+    },
+    {
+      "id": "metal-2",
+      "name": "Metal",
+      "source": "ashby",
+      "slug": "metal.so",
+      "domain": "metal.so",
+      "logo": null,
+      "accent": null,
+      "jobs": 2,
+      "batch": "W23"
+    },
+    {
+      "id": "heron",
+      "name": "Heron",
+      "source": "ashby",
+      "slug": "herondata",
+      "domain": "herondata.io",
+      "logo": null,
+      "accent": null,
+      "jobs": 2,
+      "batch": "S20"
+    },
+    {
+      "id": "hubble",
+      "name": "Lightdash",
+      "source": "ashby",
+      "slug": "lightdash",
+      "domain": "lightdash.com",
+      "logo": null,
+      "accent": null,
+      "jobs": 2,
+      "batch": "S20"
+    },
+    {
+      "id": "angle-health",
+      "name": "Angle Health",
+      "source": "ashby",
+      "slug": "anglehealth",
+      "domain": "anglehealth.com",
+      "logo": null,
+      "accent": null,
+      "jobs": 2,
+      "batch": "W20"
+    },
+    {
+      "id": "treasury-prime",
+      "name": "Treasury Prime",
+      "source": "greenhouse",
+      "slug": "treasuryprime",
+      "domain": "treasuryprime.com",
+      "logo": null,
+      "accent": null,
+      "jobs": 2,
+      "batch": "W18"
+    },
+    {
+      "id": "avent",
+      "name": "Avent",
+      "source": "ashby",
+      "slug": "avent-industrial-inc",
+      "domain": "aventindustrial.com",
+      "logo": null,
+      "accent": null,
+      "jobs": 2,
+      "batch": "S25"
     },
     {
       "id": "glide",
@@ -5873,6 +7061,61 @@
       "accent": null,
       "jobs": 1,
       "batch": "S16"
+    },
+    {
+      "id": "sinai",
+      "name": "SINAI",
+      "source": "greenhouse",
+      "slug": "sinaitechnologiesinc",
+      "domain": "sinai.com",
+      "logo": null,
+      "accent": null,
+      "jobs": 1,
+      "batch": "W20"
+    },
+    {
+      "id": "axel-travel",
+      "name": "Axel Travel",
+      "source": "ashby",
+      "slug": "axel",
+      "domain": "helloaxel.com",
+      "logo": null,
+      "accent": null,
+      "jobs": 1,
+      "batch": "W19"
+    },
+    {
+      "id": "weekend-fmr-volley",
+      "name": "Weekend (fmr. Volley)",
+      "source": "ashby",
+      "slug": "weekend",
+      "domain": "weekend.com",
+      "logo": null,
+      "accent": null,
+      "jobs": 1,
+      "batch": "W18"
+    },
+    {
+      "id": "verge-genomics",
+      "name": "Verge Genomics",
+      "source": "ashby",
+      "slug": "verge-labs",
+      "domain": "vergegenomics.com",
+      "logo": null,
+      "accent": null,
+      "jobs": 1,
+      "batch": "S15"
+    },
+    {
+      "id": "the-forecasting-company",
+      "name": "The Forecasting Company",
+      "source": "ashby",
+      "slug": "tfc",
+      "domain": "theforecastingcompany.com",
+      "logo": null,
+      "accent": null,
+      "jobs": 1,
+      "batch": "S24"
     }
   ]
 }
