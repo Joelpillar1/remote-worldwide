@@ -1115,6 +1115,31 @@ type JobRow = {
   source: string;
 };
 
+/**
+ * Roles posted once per city often repeat the city in the title, e.g.
+ * "Advisor (Porto)" and "Advisor (Athens)". The board keeps one card for that
+ * role, so the key ignores a trailing bracket at the end of the title.
+ */
+const TITLE_KEY_SQL = `lower(CASE WHEN instr(trim(j.title), ' (') > 1 AND trim(j.title) LIKE '%)'
+  THEN trim(substr(trim(j.title), 1, instr(trim(j.title), ' (') - 1))
+  ELSE trim(j.title) END)`;
+
+/** Older SmartRecruiters rows point at the API; send people to the job page. */
+function publicUrl(url: string): string {
+  const api = /^https?:\/\/api\.smartrecruiters\.com\/v1\/companies\/([^/]+)\/postings\/([^/?#]+)\/?$/.exec(url);
+  if (!api) return url;
+  return `https://jobs.smartrecruiters.com/${api[1]}/${api[2]}`;
+}
+
+function titleKey(title: string): string {
+  let text = title.trim();
+  if (text.endsWith(')')) {
+    const at = text.indexOf(' (');
+    if (at > 0) text = text.slice(0, at).trim();
+  }
+  return text.toLowerCase();
+}
+
 async function listJobs(url: URL, env: Env): Promise<Response> {
   const q = readText(url, 'q');
   const company = readText(url, 'company');
@@ -1157,19 +1182,42 @@ async function listJobs(url: URL, env: Env): Promise<Response> {
   const whereSql = where.join(' AND ');
   const from = 'FROM jobs j JOIN companies c ON c.id = j.company_id';
 
+  // One card per role: the same role is posted once per location, so keep the
+  // newest copy of each title and hide the rest.
   const [rows, total] = await Promise.all([
     env.DB.prepare(
-      `SELECT j.id, j.title, j.location, j.url, j.department, j.employment_type,
-              j.salary, j.posted_at, j.first_seen_at,
-              c.id AS company_id, c.name AS company_name, c.logo, c.accent, c.source
-       ${from}
-       WHERE ${whereSql}
-       ORDER BY coalesce(j.posted_at, j.first_seen_at) DESC, j.id
+      `WITH keyed AS (
+         SELECT j.id, j.title, j.location, j.url, j.department, j.employment_type,
+                j.salary, j.posted_at, j.first_seen_at,
+                c.id AS company_id, c.name AS company_name, c.logo, c.accent, c.source,
+                ${TITLE_KEY_SQL} AS title_key
+         ${from}
+         WHERE ${whereSql}
+       ),
+       ranked AS (
+         SELECT *, row_number() OVER (
+           PARTITION BY title_key, company_id
+           ORDER BY coalesce(posted_at, first_seen_at) DESC, id
+         ) AS rn
+         FROM keyed
+       )
+       SELECT id, title, location, url, department, employment_type, salary,
+              posted_at, first_seen_at, company_id, company_name, logo, accent, source
+       FROM ranked
+       WHERE rn = 1
+       ORDER BY coalesce(posted_at, first_seen_at) DESC, id
        LIMIT ? OFFSET ?`,
     )
       .bind(...binds, limit, offset)
       .all<JobRow>(),
-    env.DB.prepare(`SELECT count(*) AS n ${from} WHERE ${whereSql}`)
+    env.DB.prepare(
+      `WITH keyed AS (
+         SELECT ${TITLE_KEY_SQL} AS title_key, j.company_id
+         ${from}
+         WHERE ${whereSql}
+       )
+       SELECT count(*) AS n FROM (SELECT 1 FROM keyed GROUP BY title_key, company_id)`,
+    )
       .bind(...binds)
       .first<{ n: number }>(),
   ]);
@@ -1178,7 +1226,7 @@ async function listJobs(url: URL, env: Env): Promise<Response> {
     id: row.id,
     title: row.title,
     location: row.location,
-    url: row.url,
+    url: publicUrl(row.url),
     department: row.department,
     employmentType: row.employment_type,
     salary: row.salary,
@@ -1208,10 +1256,16 @@ async function listCompanies(url: URL, env: Env): Promise<Response> {
   const offset = readNumber(url, 'offset', 0, 1_000_000);
 
   const rows = await env.DB.prepare(
-    `SELECT id, name, logo, accent, source, job_count
-     FROM companies
-     WHERE active = 1 AND job_count > 0
-     ORDER BY job_count DESC, name
+    `SELECT c.id, c.name, c.logo, c.accent, c.source,
+            (SELECT count(*) FROM (
+               SELECT 1 FROM jobs j
+               WHERE j.company_id = c.id AND j.is_active = 1
+               GROUP BY ${TITLE_KEY_SQL}
+             )) AS job_count
+     FROM companies c
+     WHERE c.active = 1
+       AND EXISTS (SELECT 1 FROM jobs j WHERE j.company_id = c.id AND j.is_active = 1)
+     ORDER BY job_count DESC, c.name
      LIMIT ? OFFSET ?`,
   )
     .bind(limit, offset)
@@ -1241,10 +1295,14 @@ async function listCompanies(url: URL, env: Env): Promise<Response> {
 
 async function listTeams(env: Env): Promise<Response> {
   const rows = await env.DB.prepare(
-    `SELECT trim(j.department) AS name, count(*) AS jobs
-     FROM jobs j JOIN companies c ON c.id = j.company_id
-     WHERE j.is_active = 1 AND trim(coalesce(j.department, '')) <> ''
-     GROUP BY lower(trim(j.department))
+    `SELECT min(department) AS name, count(*) AS jobs
+     FROM (
+       SELECT min(trim(j.department)) AS department
+       FROM jobs j
+       WHERE j.is_active = 1 AND trim(coalesce(j.department, '')) <> ''
+       GROUP BY j.company_id, ${TITLE_KEY_SQL}
+     )
+     GROUP BY lower(department)
      ORDER BY jobs DESC, name`,
   ).all<{ name: string; jobs: number }>();
 
@@ -1255,13 +1313,26 @@ async function listTeams(env: Env): Promise<Response> {
 
 async function getStats(env: Env): Promise<Response> {
   const [jobs, companies, sources, lastRun] = await Promise.all([
-    env.DB.prepare('SELECT count(*) AS n FROM jobs WHERE is_active = 1').first<{ n: number }>(),
-    env.DB.prepare('SELECT count(*) AS n FROM companies WHERE active = 1 AND job_count > 0').first<{ n: number }>(),
     env.DB.prepare(
-      `SELECT c.source, count(*) AS jobs, count(DISTINCT c.id) AS companies
-       FROM companies c
-       JOIN jobs j ON j.company_id = c.id AND j.is_active = 1
-       GROUP BY c.source
+      `SELECT count(*) AS n FROM (
+         SELECT 1 FROM jobs j WHERE j.is_active = 1
+         GROUP BY ${TITLE_KEY_SQL}, j.company_id
+       )`,
+    ).first<{ n: number }>(),
+    env.DB.prepare(
+      `SELECT count(*) AS n FROM companies c
+       WHERE c.active = 1
+         AND EXISTS (SELECT 1 FROM jobs j WHERE j.company_id = c.id AND j.is_active = 1)`,
+    ).first<{ n: number }>(),
+    env.DB.prepare(
+      `SELECT source, count(*) AS jobs, count(DISTINCT company_id) AS companies
+       FROM (
+         SELECT c.source, j.company_id
+         FROM companies c
+         JOIN jobs j ON j.company_id = c.id AND j.is_active = 1
+         GROUP BY c.source, j.company_id, ${TITLE_KEY_SQL}
+       )
+       GROUP BY source
        ORDER BY jobs DESC`,
     ).all<{ source: string; jobs: number; companies: number }>(),
     env.DB.prepare(
@@ -1281,6 +1352,17 @@ async function getStats(env: Env): Promise<Response> {
   });
 }
 
+/** The snapshot holds one copy of a role per location; serve one card per role. */
+const snapshotUniqueJobs = (() => {
+  const seen = new Set<string>();
+  return snapshotJobs.filter((job) => {
+    const key = `${job.company_id}|${titleKey(job.title)}`;
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
+})();
+
 /** Serves the bundled snapshot when the D1 database is missing or busy. */
 function snapshotResponse(url: URL): Response {
   const path = url.pathname;
@@ -1290,9 +1372,9 @@ function snapshotResponse(url: URL): Response {
   }
 
   if (path === '/api/stats') {
-    const companyIds = new Set(snapshotJobs.map((job) => job.company_id));
+    const companyIds = new Set(snapshotUniqueJobs.map((job) => job.company_id));
     const sources = new Map<string, { jobs: number; companies: Set<string> }>();
-    for (const job of snapshotJobs) {
+    for (const job of snapshotUniqueJobs) {
       const company = snapshotCompanies.find((item) => item.id === job.company_id);
       const source = company?.source ?? 'unknown';
       if (!sources.has(source)) sources.set(source, { jobs: 0, companies: new Set() });
@@ -1301,7 +1383,7 @@ function snapshotResponse(url: URL): Response {
       entry.companies.add(job.company_id);
     }
     return json({
-      jobs: snapshotJobs.length,
+      jobs: snapshotUniqueJobs.length,
       companies: companyIds.size,
       updatedAt,
       sources: [...sources.entries()].map(([source, value]) => ({
@@ -1314,7 +1396,7 @@ function snapshotResponse(url: URL): Response {
 
   if (path === '/api/teams') {
     const counts = new Map<string, number>();
-    for (const job of snapshotJobs) {
+    for (const job of snapshotUniqueJobs) {
       const name = (job.department ?? '').trim();
       if (!name) continue;
       counts.set(name, (counts.get(name) ?? 0) + 1);
@@ -1329,7 +1411,7 @@ function snapshotResponse(url: URL): Response {
     const limit = readNumber(url, 'limit', 15, MAX_LIMIT) || 15;
     const offset = readNumber(url, 'offset', 0, 1_000_000);
     const counts = new Map<string, number>();
-    for (const job of snapshotJobs) counts.set(job.company_id, (counts.get(job.company_id) ?? 0) + 1);
+    for (const job of snapshotUniqueJobs) counts.set(job.company_id, (counts.get(job.company_id) ?? 0) + 1);
     const list = snapshotCompanies
       .filter((company) => (counts.get(company.id) ?? 0) > 0)
       .map((company) => ({
@@ -1363,7 +1445,7 @@ function snapshotResponse(url: URL): Response {
 
     const companyById = new Map(snapshotCompanies.map((item) => [item.id, item]));
 
-    let filtered = snapshotJobs.filter((job) => {
+    let filtered = snapshotUniqueJobs.filter((job) => {
       const foundCompany = companyById.get(job.company_id);
       if (!foundCompany) return false;
       if (q) {
@@ -1391,7 +1473,7 @@ function snapshotResponse(url: URL): Response {
         id: job.id,
         title: job.title,
         location: job.location,
-        url: job.url,
+        url: publicUrl(job.url),
         department: job.department,
         employmentType: job.employment_type,
         salary: job.salary,

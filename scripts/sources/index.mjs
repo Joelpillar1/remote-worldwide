@@ -160,9 +160,8 @@ export const sources = {
             locations: [place.city, place.region, countryName(place.country)]
               .filter(Boolean)
               .map(String),
-            url:
-              job.ref ??
-              `https://jobs.smartrecruiters.com/${encodeURIComponent(slug)}/${job.id}`,
+            // `ref` is the API address, which shows JSON; use the public job page.
+            url: `https://jobs.smartrecruiters.com/${encodeURIComponent(slug)}/${job.id}`,
             department: job.department?.label ?? null,
             employmentType: job.typeOfEmployment?.label ?? null,
             postedAt: job.releasedDate ?? null,
