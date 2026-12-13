@@ -15,6 +15,7 @@
     "add:roles": "node scripts/add-roles.mjs --local",
     "crawl:local": "node scripts/crawl.mjs --local",
     "snapshot": "node scripts/snapshot.mjs",
+    "pages": "node scripts/pages.mjs",
     "fresh": "node scripts/fresh.mjs",
     "discover": "node scripts/discover.mjs --remote",
     "browserless": "node scripts/browserless.mjs",

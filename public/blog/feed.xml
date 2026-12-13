@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>RemoteHut — remote work notes</title>
+    <link>https://remotehut.remote-worldwide.workers.dev/blog/</link>
+    <description>Notes on remote hiring, pay and company career pages.</description>
+    <language>en</language>
+    <lastBuildDate>Sun, 13 Dec 2026 09:00:00 GMT</lastBuildDate>
+    <item>
+      <title>What 4,623 remote roles say about remote hiring in 2026</title>
+      <link>https://remotehut.remote-worldwide.workers.dev/blog/remote-hiring-data-2026/</link>
+      <guid>https://remotehut.remote-worldwide.workers.dev/blog/remote-hiring-data-2026/</guid>
+      <pubDate>Sun, 13 Dec 2026 09:00:00 GMT</pubDate>
+      <description>We read 363 company careers pages and kept 4,623 remote roles that show pay, place and date. Here is what the data says.</description>
+    </item>
+    <item>
+      <title>How to read a pay range on a remote job post</title>
+      <link>https://remotehut.remote-worldwide.workers.dev/blog/how-to-read-a-pay-range/</link>
+      <guid>https://remotehut.remote-worldwide.workers.dev/blog/how-to-read-a-pay-range/</guid>
+      <pubDate>Tue, 08 Dec 2026 09:00:00 GMT</pubDate>
+      <description>The number on a remote job post is a band, and the band has rules. Here is how to read it before you send an application.</description>
+    </item>
+    <item>
+      <title>Where remote jobs are published: five hiring systems</title>
+      <link>https://remotehut.remote-worldwide.workers.dev/blog/where-remote-jobs-are-published/</link>
+      <guid>https://remotehut.remote-worldwide.workers.dev/blog/where-remote-jobs-are-published/</guid>
+      <pubDate>Sat, 28 Nov 2026 09:00:00 GMT</pubDate>
+      <description>Most companies do not build a job page. They rent one. These five systems run the career pages behind a large share of remote roles.</description>
+    </item>
+  </channel>
+</rss>

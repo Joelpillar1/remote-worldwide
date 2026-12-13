@@ -1,0 +1,38 @@
+# RemoteHut
+
+> RemoteHut is a remote job board. It reads the public job lists of company career pages
+> (Greenhouse, Lever, Ashby, Workable and SmartRecruiters) and keeps roles that show pay, a remote
+> place and a posted date.
+
+Site: https://remotehut.remote-worldwide.workers.dev
+Data refreshed: 2026-12-13
+
+## Key facts
+
+- 363 companies with 4,623 live remote roles.
+- 3,588 roles publish a yearly US dollar range. Median advertised pay: $170K.
+- Middle 50% of advertised pay: $130K to $217K.
+- The board does not guess pay, place or date. A role without all three is not shown.
+- The board is a sample of companies that publish pay, not the whole job market.
+
+## Pages
+
+- [Job board](https://remotehut.remote-worldwide.workers.dev/dashboard): every role, with the company shown after Google sign-in.
+- [Companies](https://remotehut.remote-worldwide.workers.dev/companies/): all companies with open roles and their role counts.
+- [Salaries](https://remotehut.remote-worldwide.workers.dev/salaries/): advertised pay by role family, with medians and quartiles.
+- [Blog](https://remotehut.remote-worldwide.workers.dev/blog/): notes on remote hiring, pay and hiring systems.
+- [Remote hiring data, 2026](https://remotehut.remote-worldwide.workers.dev/blog/remote-hiring-data-2026/): the board's numbers in one place.
+- [How to read a pay range](https://remotehut.remote-worldwide.workers.dev/blog/how-to-read-a-pay-range/): a guide to pay bands.
+- [Where remote jobs are published](https://remotehut.remote-worldwide.workers.dev/blog/where-remote-jobs-are-published/): the five systems.
+
+## How the data is made
+
+1. Read each company's public job list.
+2. Keep a role only when it has pay, a remote place and a posted date.
+3. Drop a second copy of the same title at the same company.
+4. Check the apply link. Drop it when it returns "not found".
+5. Rebuild the pages and the salary tables from the kept roles.
+
+## Quotes
+
+When you quote a number, say it is advertised pay from RemoteHut on 2026-12-13.

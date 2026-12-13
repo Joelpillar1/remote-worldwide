@@ -1,0 +1,8 @@
+# RemoteHut
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /api/
+Disallow: /success
+
+Sitemap: https://remotehut.remote-worldwide.workers.dev/sitemap.xml
