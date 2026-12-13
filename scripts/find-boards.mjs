@@ -21,25 +21,29 @@ const arg = (name, fallback) => {
 
 const MIN_TEAM = arg('min-team', 10);
 const MAX_PAGES = arg('pages', 300);
+// The list is rate limited, so a run can start again from a later page.
+const START_PAGE = arg('start-page', 1);
 const CACHE = new URL('../data/yc-companies.json', import.meta.url);
 const OUT = new URL('../data/yc-found.json', import.meta.url);
 const SOURCES = ['greenhouse', 'ashby', 'lever', 'workable'];
 const CONCURRENCY = 10;
 
 async function ycCompanies() {
-  try {
-    const cached = JSON.parse(await readFile(CACHE, 'utf8'));
-    if (Array.isArray(cached.companies) && cached.companies.length > 0) {
-      console.log(`Using ${cached.companies.length} YC companies from the cache.`);
-      return cached.companies;
+  if (START_PAGE === 1) {
+    try {
+      const cached = JSON.parse(await readFile(CACHE, 'utf8'));
+      if (Array.isArray(cached.companies) && cached.companies.length > 0) {
+        console.log(`Using ${cached.companies.length} YC companies from the cache.`);
+        return cached.companies;
+      }
+    } catch {
+      // No cache yet.
     }
-  } catch {
-    // No cache yet.
   }
 
   const companies = [];
-  let page = 1;
-  let lastPage = 1;
+  let page = START_PAGE;
+  let lastPage = START_PAGE > 1 ? Number.MAX_SAFE_INTEGER : 1;
   while (page <= MAX_PAGES && page <= lastPage) {
     let data = null;
     // The list is rate limited, so a page is tried a few times with a pause.
@@ -64,7 +68,7 @@ async function ycCompanies() {
     if (page % 20 === 0) console.log(`  read ${companies.length} YC companies`);
     await new Promise((resolve) => setTimeout(resolve, 250));
   }
-  await writeFile(CACHE, JSON.stringify({ companies }));
+  if (START_PAGE === 1) await writeFile(CACHE, JSON.stringify({ companies }));
   console.log(`Read ${companies.length} YC companies.`);
   return companies;
 }
@@ -127,6 +131,15 @@ async function worker() {
 }
 await Promise.all(Array.from({ length: CONCURRENCY }, worker));
 
-found.sort((a, b) => b.jobs - a.jobs);
-await writeFile(OUT, JSON.stringify({ companies: found }, null, 2));
-console.log(`\nFound ${found.length} boards. Saved to data/yc-found.json.`);
+// Keep what an earlier run found, so the file is always the full list.
+let previous = [];
+try {
+  previous = JSON.parse(await readFile(OUT, 'utf8')).companies ?? [];
+} catch {
+  // First run.
+}
+const byId = new Map(previous.map((company) => [company.id, company]));
+for (const company of found) byId.set(company.id, company);
+const merged = [...byId.values()].sort((a, b) => b.jobs - a.jobs);
+await writeFile(OUT, JSON.stringify({ companies: merged }, null, 2));
+console.log(`\nFound ${found.length} boards this run, ${merged.length} in the file.`);
