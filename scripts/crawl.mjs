@@ -15,7 +15,11 @@ import { hasFullCard, isLiveLink, mapLimit, roleKey } from './lib/rules.mjs';
 
 const args = process.argv.slice(2);
 const target = args.includes('--local') ? '--local' : '--remote';
-const onlyCompany = args.find((arg) => arg.startsWith('--company='))?.split('=')[1];
+// One name, or a comma list: --company=render,hopper,nex
+const onlyCompanies = (args.find((arg) => arg.startsWith('--company='))?.split('=')[1] ?? '')
+  .split(',')
+  .map((name) => name.trim())
+  .filter(Boolean);
 // Add only: new roles go in, and no old role is closed or changed.
 const addOnly = args.includes('--add-only');
 
@@ -40,7 +44,9 @@ const runId = (
 
 const companies = await db.query(
   `SELECT id, name, source, slug FROM companies WHERE active = 1${
-    onlyCompany ? ` AND id = ${sql(onlyCompany)}` : ''
+    onlyCompanies.length > 0
+      ? ` AND id IN (${onlyCompanies.map((name) => sql(name)).join(', ')})`
+      : ''
   } ORDER BY id`,
 );
 

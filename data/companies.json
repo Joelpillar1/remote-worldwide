@@ -9404,6 +9404,3885 @@
       "domain": "storyblok.com",
       "logo": null,
       "accent": null
+    },
+    {
+      "id": "distro",
+      "name": "Distro",
+      "source": "lever",
+      "slug": "distro",
+      "domain": "distro.app",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "sila",
+      "name": "Sila",
+      "source": "lever",
+      "slug": "sila",
+      "domain": "silahq.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "gusto",
+      "name": "Gusto",
+      "source": "greenhouse",
+      "slug": "gusto",
+      "domain": "gusto.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "clear",
+      "name": "Clear",
+      "source": "greenhouse",
+      "slug": "clear",
+      "domain": "getclearapp.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "axle",
+      "name": "Axle",
+      "source": "greenhouse",
+      "slug": "axle",
+      "domain": "axle.insure",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "orchestra",
+      "name": "Orchestra",
+      "source": "greenhouse",
+      "slug": "orchestra",
+      "domain": "orchestra.ai",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "instawork",
+      "name": "Instawork",
+      "source": "greenhouse",
+      "slug": "instawork",
+      "domain": "instawork.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "nex",
+      "name": "Nex",
+      "source": "greenhouse",
+      "slug": "nex",
+      "domain": "nex.ai",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "hopper",
+      "name": "Hopper",
+      "source": "ashby",
+      "slug": "hopper",
+      "domain": "withhopper.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "adaptyv",
+      "name": "Adaptyv",
+      "source": "ashby",
+      "slug": "adaptyv",
+      "domain": "adaptyvbio.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "hud",
+      "name": "HUD",
+      "source": "ashby",
+      "slug": "hud",
+      "domain": "hud.ai",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "outset",
+      "name": "Outset",
+      "source": "ashby",
+      "slug": "outset",
+      "domain": "outset.ai",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "gigs",
+      "name": "Gigs",
+      "source": "ashby",
+      "slug": "gigs",
+      "domain": "gigs.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "rivet",
+      "name": "Rivet",
+      "source": "ashby",
+      "slug": "rivet",
+      "domain": "rivet.dev",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "lio",
+      "name": "Lio (formerly askLio)",
+      "source": "ashby",
+      "slug": "lio",
+      "domain": "lio.ai",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "checkr",
+      "name": "Checkr",
+      "source": "greenhouse",
+      "slug": "checkr",
+      "domain": "checkr.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "moss",
+      "name": "Moss",
+      "source": "ashby",
+      "slug": "moss",
+      "domain": "moss.dev",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "icarus",
+      "name": "Icarus",
+      "source": "greenhouse",
+      "slug": "icarus",
+      "domain": "icarus.one",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "alloy",
+      "name": "Alloy",
+      "source": "greenhouse",
+      "slug": "alloy",
+      "domain": "alloy.app",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "finn",
+      "name": "Finn",
+      "source": "lever",
+      "slug": "finn",
+      "domain": "getfinn.us",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "skydropx",
+      "name": "SkydropX",
+      "source": "ashby",
+      "slug": "skydropx",
+      "domain": "skydropx.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "flex",
+      "name": "Flex",
+      "source": "ashby",
+      "slug": "flex",
+      "domain": "withflex.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "hackerrank",
+      "name": "HackerRank",
+      "source": "greenhouse",
+      "slug": "hackerrank",
+      "domain": "hackerrank.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "speak",
+      "name": "Speak",
+      "source": "ashby",
+      "slug": "speak",
+      "domain": "speak.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "pylon",
+      "name": "Pylon",
+      "source": "ashby",
+      "slug": "pylon",
+      "domain": "pylonump.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "apollo",
+      "name": "Apollo",
+      "source": "ashby",
+      "slug": "apollo",
+      "domain": "apollographql.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "tennr",
+      "name": "Tennr",
+      "source": "ashby",
+      "slug": "tennr",
+      "domain": "tennr.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "permitflow",
+      "name": "PermitFlow",
+      "source": "ashby",
+      "slug": "permitflow",
+      "domain": "permitflow.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "david-ai",
+      "name": "David AI",
+      "source": "ashby",
+      "slug": "david-ai",
+      "domain": "withdavid.ai",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "conveo",
+      "name": "Conveo",
+      "source": "ashby",
+      "slug": "conveo",
+      "domain": "conveo.ai",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "mesh",
+      "name": "Mesh",
+      "source": "ashby",
+      "slug": "mesh",
+      "domain": "mesh.ai",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "grey",
+      "name": "Grey",
+      "source": "greenhouse",
+      "slug": "grey",
+      "domain": "grey.co",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "webflow",
+      "name": "Webflow",
+      "source": "ashby",
+      "slug": "webflow",
+      "domain": "webflow.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "hexa",
+      "name": "Hexa",
+      "source": "ashby",
+      "slug": "hexa",
+      "domain": "hexaagents.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "latent",
+      "name": "Latent",
+      "source": "ashby",
+      "slug": "latent",
+      "domain": "latenthealth.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "nash",
+      "name": "Nash",
+      "source": "ashby",
+      "slug": "nash",
+      "domain": "usenash.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "shepherd",
+      "name": "Shepherd",
+      "source": "ashby",
+      "slug": "shepherd",
+      "domain": "shepherdinsurance.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "reacher",
+      "name": "Reacher",
+      "source": "ashby",
+      "slug": "reacher",
+      "domain": "reacherapp.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "beam",
+      "name": "Beam",
+      "source": "greenhouse",
+      "slug": "beam",
+      "domain": "beam.cloud",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "coast",
+      "name": "Coast",
+      "source": "greenhouse",
+      "slug": "coast",
+      "domain": "trycoast.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "odys-aviation",
+      "name": "Odys Aviation",
+      "source": "ashby",
+      "slug": "odys-aviation",
+      "domain": "odysaviation.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "vibe",
+      "name": "Vibe",
+      "source": "ashby",
+      "slug": "vibe",
+      "domain": "vibe.codes",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "warp",
+      "name": "Warp",
+      "source": "ashby",
+      "slug": "warp",
+      "domain": "warp.co",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "kombo",
+      "name": "Kombo",
+      "source": "ashby",
+      "slug": "kombo",
+      "domain": "kombo.dev",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "sieve",
+      "name": "Sieve",
+      "source": "ashby",
+      "slug": "sieve",
+      "domain": "sievedata.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "toku",
+      "name": "Toku",
+      "source": "ashby",
+      "slug": "toku",
+      "domain": "trytoku.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "gecko-robotics",
+      "name": "Gecko Robotics",
+      "source": "ashby",
+      "slug": "gecko-robotics",
+      "domain": "geckorobotics.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "rescale",
+      "name": "Rescale",
+      "source": "ashby",
+      "slug": "rescale",
+      "domain": "rescale.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "mach9",
+      "name": "Mach9",
+      "source": "ashby",
+      "slug": "mach9",
+      "domain": "mach9.ai",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "float",
+      "name": "Float",
+      "source": "ashby",
+      "slug": "float",
+      "domain": "float.xyz",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "thndr",
+      "name": "Thndr",
+      "source": "ashby",
+      "slug": "thndr",
+      "domain": "thndr.app",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "padlet",
+      "name": "Padlet",
+      "source": "ashby",
+      "slug": "padlet",
+      "domain": "padlet.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "flai",
+      "name": "Flai",
+      "source": "ashby",
+      "slug": "flai",
+      "domain": "useflai.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "minerva",
+      "name": "Minerva",
+      "source": "ashby",
+      "slug": "minerva",
+      "domain": "joinminerva.ai",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "kastle",
+      "name": "Kastle",
+      "source": "ashby",
+      "slug": "kastle",
+      "domain": "kastle.ai",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "greptile",
+      "name": "Greptile",
+      "source": "ashby",
+      "slug": "greptile",
+      "domain": "greptile.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "litellm",
+      "name": "LiteLLM",
+      "source": "ashby",
+      "slug": "litellm",
+      "domain": "litellm.ai",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "tavus",
+      "name": "Tavus",
+      "source": "ashby",
+      "slug": "tavus",
+      "domain": "tavus.io",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "openwork",
+      "name": "OpenWork",
+      "source": "greenhouse",
+      "slug": "openwork",
+      "domain": "openworklabs.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "blacksmith",
+      "name": "Blacksmith",
+      "source": "ashby",
+      "slug": "blacksmith",
+      "domain": "blacksmith.sh",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "gridware",
+      "name": "Gridware",
+      "source": "lever",
+      "slug": "gridware",
+      "domain": "gridware.io",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "captivateiq",
+      "name": "CaptivateIQ",
+      "source": "ashby",
+      "slug": "captivateiq",
+      "domain": "captivateiq.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "skyways",
+      "name": "Skyways",
+      "source": "lever",
+      "slug": "skyways",
+      "domain": "skyways.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "netomi",
+      "name": "Netomi",
+      "source": "lever",
+      "slug": "netomi",
+      "domain": "netomi.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "elite",
+      "name": "Elite",
+      "source": "greenhouse",
+      "slug": "elite",
+      "domain": "elitehq.ai",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "uplane",
+      "name": "Uplane",
+      "source": "ashby",
+      "slug": "uplane",
+      "domain": "uplane.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "valkai",
+      "name": "Valkai",
+      "source": "ashby",
+      "slug": "valkai",
+      "domain": "valkai.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "telli",
+      "name": "telli",
+      "source": "ashby",
+      "slug": "telli",
+      "domain": "telli.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "firstwork",
+      "name": "FirstWork",
+      "source": "ashby",
+      "slug": "firstwork",
+      "domain": "firstwork.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "claimsorted",
+      "name": "ClaimSorted",
+      "source": "ashby",
+      "slug": "claimsorted",
+      "domain": "claimsorted.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "nectar",
+      "name": "Nectar",
+      "source": "ashby",
+      "slug": "nectar",
+      "domain": "nectarclimate.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "quindar",
+      "name": "Quindar",
+      "source": "ashby",
+      "slug": "quindar",
+      "domain": "quindar.space",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "homebase",
+      "name": "Homebase",
+      "source": "ashby",
+      "slug": "homebase",
+      "domain": "gethomebase.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "pyka",
+      "name": "Pyka",
+      "source": "lever",
+      "slug": "pyka",
+      "domain": "flypyka.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "snappr",
+      "name": "Snappr",
+      "source": "lever",
+      "slug": "snappr",
+      "domain": "snappr.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "xendit",
+      "name": "Xendit",
+      "source": "greenhouse",
+      "slug": "xendit",
+      "domain": "xendit.co",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "hedge",
+      "name": "Hedge",
+      "source": "ashby",
+      "slug": "hedge",
+      "domain": "hedgespecialty.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "pointone",
+      "name": "PointOne",
+      "source": "ashby",
+      "slug": "pointone",
+      "domain": "pointone.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "aiprise",
+      "name": "AiPrise",
+      "source": "ashby",
+      "slug": "aiprise",
+      "domain": "aiprise.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "attain",
+      "name": "Attain",
+      "source": "greenhouse",
+      "slug": "attain",
+      "domain": "joinattain.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "abacum",
+      "name": "Abacum",
+      "source": "ashby",
+      "slug": "abacum",
+      "domain": "abacum.ai",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "middesk",
+      "name": "Middesk",
+      "source": "ashby",
+      "slug": "middesk",
+      "domain": "middesk.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "turion-space",
+      "name": "Turion Space",
+      "source": "ashby",
+      "slug": "turion-space",
+      "domain": "turionspace.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "signoz",
+      "name": "SigNoz",
+      "source": "ashby",
+      "slug": "signoz",
+      "domain": "signoz.io",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "luminai",
+      "name": "Luminai",
+      "source": "ashby",
+      "slug": "luminai",
+      "domain": "luminai.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "h1",
+      "name": "H1",
+      "source": "lever",
+      "slug": "h1",
+      "domain": "h1.co",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "pocket",
+      "name": "Pocket",
+      "source": "ashby",
+      "slug": "pocket",
+      "domain": "heypocket.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "modus",
+      "name": "Modus",
+      "source": "ashby",
+      "slug": "modus",
+      "domain": "himodus.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "numeral",
+      "name": "Numeral",
+      "source": "ashby",
+      "slug": "numeral",
+      "domain": "numeral.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "metriport",
+      "name": "Metriport",
+      "source": "ashby",
+      "slug": "metriport",
+      "domain": "metriport.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "charge-robotics",
+      "name": "Charge Robotics",
+      "source": "ashby",
+      "slug": "charge-robotics",
+      "domain": "chargerobotics.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "handoff",
+      "name": "Handoff",
+      "source": "lever",
+      "slug": "handoff",
+      "domain": "handoff.ai",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "tovala",
+      "name": "Tovala",
+      "source": "lever",
+      "slug": "tovala",
+      "domain": "tovala.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "alchemy",
+      "name": "Alchemy",
+      "source": "ashby",
+      "slug": "alchemy",
+      "domain": "alchemynano.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "vitalize",
+      "name": "Vitalize",
+      "source": "ashby",
+      "slug": "vitalize",
+      "domain": "vitalize.care",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "extend",
+      "name": "Extend",
+      "source": "greenhouse",
+      "slug": "extend",
+      "domain": "extend.ai",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "salient",
+      "name": "Salient",
+      "source": "ashby",
+      "slug": "salient",
+      "domain": "trysalient.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "firecrawl",
+      "name": "Firecrawl",
+      "source": "ashby",
+      "slug": "firecrawl",
+      "domain": "firecrawl.dev",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "unify",
+      "name": "Unify",
+      "source": "ashby",
+      "slug": "unify",
+      "domain": "unify.ai",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "givecampus",
+      "name": "GiveCampus",
+      "source": "greenhouse",
+      "slug": "givecampus",
+      "domain": "go.givecampus.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "circuithub",
+      "name": "CircuitHub",
+      "source": "ashby",
+      "slug": "circuithub",
+      "domain": "circuithub.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "blue",
+      "name": "Blue",
+      "source": "lever",
+      "slug": "blue",
+      "domain": "heyblue.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "kernel",
+      "name": "KERNEL",
+      "source": "ashby",
+      "slug": "kernel",
+      "domain": "kernel.sh",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "airbyte",
+      "name": "Airbyte",
+      "source": "ashby",
+      "slug": "airbyte",
+      "domain": "airbyte.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "switchboard",
+      "name": "Switchboard",
+      "source": "ashby",
+      "slug": "switchboard",
+      "domain": "onswitchboard.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "simetrik",
+      "name": "Simetrik",
+      "source": "ashby",
+      "slug": "simetrik",
+      "domain": "simetrik.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "tolmo",
+      "name": "Tolmo",
+      "source": "ashby",
+      "slug": "tolmo",
+      "domain": "tolmo.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "wafer",
+      "name": "Wafer",
+      "source": "ashby",
+      "slug": "wafer",
+      "domain": "wafer.ai",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "auctor",
+      "name": "Auctor",
+      "source": "ashby",
+      "slug": "auctor",
+      "domain": "getauctor.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "sunset",
+      "name": "Sunset",
+      "source": "ashby",
+      "slug": "sunset",
+      "domain": "hellosunset.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "phonely",
+      "name": "Phonely",
+      "source": "ashby",
+      "slug": "phonely",
+      "domain": "phonely.ai",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "retell-ai",
+      "name": "Retell AI",
+      "source": "ashby",
+      "slug": "retell-ai",
+      "domain": "retellai.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "vooma",
+      "name": "Vooma",
+      "source": "ashby",
+      "slug": "vooma",
+      "domain": "vooma.ai",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "spade",
+      "name": "Spade",
+      "source": "ashby",
+      "slug": "spade",
+      "domain": "spade.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "triomics",
+      "name": "Triomics",
+      "source": "ashby",
+      "slug": "triomics",
+      "domain": "triomics.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "humaans",
+      "name": "Humaans",
+      "source": "ashby",
+      "slug": "humaans",
+      "domain": "humaans.io",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "formal",
+      "name": "Formal",
+      "source": "ashby",
+      "slug": "formal",
+      "domain": "formal.ai",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "vori",
+      "name": "Vori",
+      "source": "ashby",
+      "slug": "vori",
+      "domain": "vori.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "duffel",
+      "name": "Duffel",
+      "source": "ashby",
+      "slug": "duffel",
+      "domain": "duffel.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "promise",
+      "name": "Promise",
+      "source": "ashby",
+      "slug": "promise",
+      "domain": "promise-pay.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "spellbrush",
+      "name": "Spellbrush",
+      "source": "ashby",
+      "slug": "spellbrush",
+      "domain": "spellbrush.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "classdojo",
+      "name": "ClassDojo",
+      "source": "ashby",
+      "slug": "classdojo",
+      "domain": "classdojo.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "fulcrum",
+      "name": "Fulcrum",
+      "source": "ashby",
+      "slug": "fulcrum",
+      "domain": "fulcrumresearch.ai",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "method",
+      "name": "Method",
+      "source": "ashby",
+      "slug": "method",
+      "domain": "withmethod.ai",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "claim-health",
+      "name": "Claim Health",
+      "source": "ashby",
+      "slug": "claim-health",
+      "domain": "claimhealth.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "mercura",
+      "name": "Mercura",
+      "source": "ashby",
+      "slug": "mercura",
+      "domain": "mercura.ai",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "simple-ai",
+      "name": "Simple AI",
+      "source": "ashby",
+      "slug": "simple-ai",
+      "domain": "usesimple.ai",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "brighterway",
+      "name": "Brighterway",
+      "source": "ashby",
+      "slug": "brighterway",
+      "domain": "brighterway.ai",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "gumloop",
+      "name": "Gumloop",
+      "source": "ashby",
+      "slug": "gumloop",
+      "domain": "gumloop.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "sola",
+      "name": "Sola",
+      "source": "ashby",
+      "slug": "sola",
+      "domain": "sola-solutions.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "oneleet",
+      "name": "Oneleet",
+      "source": "ashby",
+      "slug": "oneleet",
+      "domain": "oneleet.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "novig",
+      "name": "Novig",
+      "source": "ashby",
+      "slug": "novig",
+      "domain": "novig.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "fleek",
+      "name": "Fleek",
+      "source": "ashby",
+      "slug": "fleek",
+      "domain": "joinfleek.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "bree",
+      "name": "Bree",
+      "source": "ashby",
+      "slug": "bree",
+      "domain": "trybree.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "ziina",
+      "name": "Ziina",
+      "source": "ashby",
+      "slug": "ziina",
+      "domain": "ziina.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "blissway",
+      "name": "Blissway",
+      "source": "ashby",
+      "slug": "blissway",
+      "domain": "blissway.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "ello",
+      "name": "Ello",
+      "source": "ashby",
+      "slug": "ello",
+      "domain": "ello.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "wonderly",
+      "name": "Wonderly",
+      "source": "ashby",
+      "slug": "wonderly",
+      "domain": "wonderly.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "fampay",
+      "name": "FamPay",
+      "source": "lever",
+      "slug": "fampay",
+      "domain": "fampay.in",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "glide",
+      "name": "Glide",
+      "source": "ashby",
+      "slug": "glide",
+      "domain": "glideapps.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "asimov",
+      "name": "Asimov",
+      "source": "ashby",
+      "slug": "asimov",
+      "domain": "tryasimov.ai",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "agentmail",
+      "name": "AgentMail",
+      "source": "ashby",
+      "slug": "agentmail",
+      "domain": "agentmail.to",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "raindrop",
+      "name": "Raindrop",
+      "source": "ashby",
+      "slug": "raindrop",
+      "domain": "raindrop.ai",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "safetykit",
+      "name": "SafetyKit",
+      "source": "ashby",
+      "slug": "safetykit",
+      "domain": "safetykit.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "prosper",
+      "name": "Prosper",
+      "source": "ashby",
+      "slug": "prosper",
+      "domain": "getprosper.ai?utm_source=yc&utm_medium=directory&utm_campaign=yc_directory",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "variance",
+      "name": "Variance",
+      "source": "ashby",
+      "slug": "variance",
+      "domain": "variance.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "avoca",
+      "name": "Avoca",
+      "source": "ashby",
+      "slug": "avoca",
+      "domain": "avoca.ai",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "maverickx",
+      "name": "MaverickX",
+      "source": "lever",
+      "slug": "maverickx",
+      "domain": "MaverickX.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "flint",
+      "name": "Flint",
+      "source": "ashby",
+      "slug": "flint",
+      "domain": "withflint.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "atob",
+      "name": "AtoB",
+      "source": "ashby",
+      "slug": "atob",
+      "domain": "atob.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "boom",
+      "name": "Boom",
+      "source": "ashby",
+      "slug": "boom",
+      "domain": "boomsupersonic.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "bitmovin",
+      "name": "Bitmovin",
+      "source": "greenhouse",
+      "slug": "bitmovin",
+      "domain": "bitmovin.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "mashgin",
+      "name": "Mashgin",
+      "source": "lever",
+      "slug": "mashgin",
+      "domain": "mashgin.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "magic",
+      "name": "Magic",
+      "source": "ashby",
+      "slug": "magic",
+      "domain": "getmagic.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "cosmic-robotics",
+      "name": "Cosmic Robotics",
+      "source": "ashby",
+      "slug": "cosmic-robotics",
+      "domain": "cosmicrobotics.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "sazabi",
+      "name": "Sazabi",
+      "source": "ashby",
+      "slug": "sazabi",
+      "domain": "sazabi.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "lance",
+      "name": "Lance",
+      "source": "ashby",
+      "slug": "lance",
+      "domain": "lance.live",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "burnt",
+      "name": "burnt",
+      "source": "greenhouse",
+      "slug": "burnt",
+      "domain": "getburnt.ai",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "comena",
+      "name": "Comena",
+      "source": "ashby",
+      "slug": "comena",
+      "domain": "comena.ai",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "lapel",
+      "name": "Lapel",
+      "source": "ashby",
+      "slug": "lapel",
+      "domain": "lapel.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "solidroad",
+      "name": "Solidroad",
+      "source": "ashby",
+      "slug": "solidroad",
+      "domain": "solidroad.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "forerunner",
+      "name": "Forerunner",
+      "source": "ashby",
+      "slug": "forerunner",
+      "domain": "tryforerunner.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "unusual",
+      "name": "Unusual",
+      "source": "lever",
+      "slug": "unusual",
+      "domain": "unusual.ai",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "zeit-ai",
+      "name": "Zeit AI",
+      "source": "ashby",
+      "slug": "zeit-ai",
+      "domain": "zeit-ai.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "anthrogen",
+      "name": "Anthrogen",
+      "source": "ashby",
+      "slug": "anthrogen",
+      "domain": "anthrogen.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "sagecare",
+      "name": "Sage Care",
+      "source": "ashby",
+      "slug": "sagecare",
+      "domain": "sagecare.ai",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "circleback",
+      "name": "Circleback",
+      "source": "ashby",
+      "slug": "circleback",
+      "domain": "circleback.ai",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "clarion",
+      "name": "Clarion",
+      "source": "ashby",
+      "slug": "clarion",
+      "domain": "clarionhealth.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "furtherai",
+      "name": "FurtherAI",
+      "source": "ashby",
+      "slug": "furtherai",
+      "domain": "furtherai.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "stream",
+      "name": "Stream",
+      "source": "ashby",
+      "slug": "stream",
+      "domain": "stream.claims",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "posh",
+      "name": "Posh",
+      "source": "ashby",
+      "slug": "posh",
+      "domain": "poshenergy.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "aspora",
+      "name": "Aspora",
+      "source": "ashby",
+      "slug": "aspora",
+      "domain": "aspora.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "atlas",
+      "name": "Atlas",
+      "source": "ashby",
+      "slug": "atlas",
+      "domain": "atlas.kitchen",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "prospa",
+      "name": "Prospa",
+      "source": "greenhouse",
+      "slug": "prospa",
+      "domain": "getprospa.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "topline-pro",
+      "name": "Topline Pro",
+      "source": "ashby",
+      "slug": "topline-pro",
+      "domain": "toplinepro.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "arketa",
+      "name": "Arketa",
+      "source": "ashby",
+      "slug": "arketa",
+      "domain": "arketa.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "photoroom",
+      "name": "Photoroom",
+      "source": "ashby",
+      "slug": "photoroom",
+      "domain": "photoroom.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "dex",
+      "name": "Dex",
+      "source": "ashby",
+      "slug": "dex",
+      "domain": "getdex.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "corvus-robotics",
+      "name": "Corvus Robotics",
+      "source": "ashby",
+      "slug": "corvus-robotics",
+      "domain": "corvus-robotics.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "meadow",
+      "name": "Meadow",
+      "source": "ashby",
+      "slug": "meadow",
+      "domain": "getmeadow.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "hive",
+      "name": "Hive",
+      "source": "greenhouse",
+      "slug": "hive",
+      "domain": "hive.co",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "cambly",
+      "name": "Cambly",
+      "source": "ashby",
+      "slug": "cambly",
+      "domain": "cambly.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "submittable",
+      "name": "Submittable",
+      "source": "greenhouse",
+      "slug": "submittable",
+      "domain": "submittable.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "cardboard",
+      "name": "Cardboard",
+      "source": "ashby",
+      "slug": "cardboard",
+      "domain": "cardboard.ai",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "sf-tensor",
+      "name": "SF Tensor",
+      "source": "ashby",
+      "slug": "sf-tensor",
+      "domain": "sf-tensor.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "artificial-societies",
+      "name": "Artificial Societies",
+      "source": "ashby",
+      "slug": "artificial-societies",
+      "domain": "societies.ai",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "sphinx",
+      "name": "Sphinx",
+      "source": "ashby",
+      "slug": "sphinx",
+      "domain": "sphinxhq.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "usul",
+      "name": "Usul",
+      "source": "ashby",
+      "slug": "usul",
+      "domain": "usul.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "dataleap",
+      "name": "Dataleap",
+      "source": "ashby",
+      "slug": "dataleap",
+      "domain": "dataleap.ai",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "substrate",
+      "name": "Substrate",
+      "source": "ashby",
+      "slug": "substrate",
+      "domain": "substrate.cc",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "aqua-voice",
+      "name": "Aqua Voice",
+      "source": "ashby",
+      "slug": "aqua-voice",
+      "domain": "aquavoice.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "sweep",
+      "name": "Sweep",
+      "source": "ashby",
+      "slug": "sweep",
+      "domain": "sweep.dev",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "kite",
+      "name": "Kite",
+      "source": "ashby",
+      "slug": "kite",
+      "domain": "kite.video",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "concourse",
+      "name": "Concourse",
+      "source": "ashby",
+      "slug": "concourse",
+      "domain": "concourse.ai",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "aurelian",
+      "name": "Aurelian",
+      "source": "ashby",
+      "slug": "aurelian",
+      "domain": "aurelian.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "blee",
+      "name": "Blee",
+      "source": "ashby",
+      "slug": "blee",
+      "domain": "blee.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "agave",
+      "name": "Agave",
+      "source": "ashby",
+      "slug": "agave",
+      "domain": "useagave.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "parallel-bio",
+      "name": "Parallel Bio",
+      "source": "ashby",
+      "slug": "parallel-bio",
+      "domain": "parallel.bio",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "anima",
+      "name": "Anima",
+      "source": "ashby",
+      "slug": "anima",
+      "domain": "animahealth.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "stable",
+      "name": "Stable",
+      "source": "ashby",
+      "slug": "stable",
+      "domain": "useStable.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "mutiny",
+      "name": "Mutiny",
+      "source": "ashby",
+      "slug": "mutiny",
+      "domain": "mutinyhq.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "titan",
+      "name": "Titan",
+      "source": "ashby",
+      "slug": "titan",
+      "domain": "titan.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "prelim",
+      "name": "Prelim",
+      "source": "ashby",
+      "slug": "prelim",
+      "domain": "prelim.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "bankjoy",
+      "name": "Bankjoy",
+      "source": "ashby",
+      "slug": "bankjoy",
+      "domain": "bankjoy.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "luminary",
+      "name": "Luminary",
+      "source": "ashby",
+      "slug": "luminary",
+      "domain": "meetluminary.ai",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "praxis",
+      "name": "Praxis",
+      "source": "greenhouse",
+      "slug": "praxis",
+      "domain": "runpraxis.ai",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "mantis",
+      "name": "Mantis",
+      "source": "greenhouse",
+      "slug": "mantis",
+      "domain": "mantisbiotech.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "luminal",
+      "name": "Luminal",
+      "source": "ashby",
+      "slug": "luminal",
+      "domain": "luminal.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "interfere",
+      "name": "Interfere",
+      "source": "ashby",
+      "slug": "interfere",
+      "domain": "interfere.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "lucis",
+      "name": "Lucis",
+      "source": "ashby",
+      "slug": "lucis",
+      "domain": "lucis.life",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "sim",
+      "name": "Sim",
+      "source": "ashby",
+      "slug": "sim",
+      "domain": "sim.ai",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "salespatriot",
+      "name": "SalesPatriot",
+      "source": "ashby",
+      "slug": "salespatriot",
+      "domain": "salespatriot.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "abundant",
+      "name": "Abundant",
+      "source": "ashby",
+      "slug": "abundant",
+      "domain": "abundant.ai",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "dodo",
+      "name": "Dodo",
+      "source": "ashby",
+      "slug": "dodo",
+      "domain": "dodo.ai",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "crowdvolt",
+      "name": "CrowdVolt",
+      "source": "ashby",
+      "slug": "crowdvolt",
+      "domain": "crowdvolt.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "terminal",
+      "name": "Terminal",
+      "source": "ashby",
+      "slug": "terminal",
+      "domain": "withterminal.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "casca",
+      "name": "Casca",
+      "source": "ashby",
+      "slug": "casca",
+      "domain": "cascading.ai",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "escape",
+      "name": "Escape",
+      "source": "ashby",
+      "slug": "escape",
+      "domain": "escape.tech",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "thera",
+      "name": "Thera",
+      "source": "ashby",
+      "slug": "thera",
+      "domain": "getthera.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "pasito",
+      "name": "Pasito",
+      "source": "ashby",
+      "slug": "pasito",
+      "domain": "pasito.ai",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "julius",
+      "name": "Julius",
+      "source": "ashby",
+      "slug": "julius",
+      "domain": "julius.ai",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "complete",
+      "name": "Complete",
+      "source": "ashby",
+      "slug": "complete",
+      "domain": "complete.so",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "mintlify",
+      "name": "Mintlify",
+      "source": "ashby",
+      "slug": "mintlify",
+      "domain": "mintlify.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "invert",
+      "name": "Invert",
+      "source": "ashby",
+      "slug": "invert",
+      "domain": "invertbio.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "meticulous",
+      "name": "Meticulous",
+      "source": "ashby",
+      "slug": "meticulous",
+      "domain": "meticulous.ai",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "h3x-technologies",
+      "name": "H3X Technologies",
+      "source": "ashby",
+      "slug": "h3x-technologies",
+      "domain": "h3x.tech",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "jiga",
+      "name": "Jiga",
+      "source": "ashby",
+      "slug": "jiga",
+      "domain": "jiga.io",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "popl",
+      "name": "Popl",
+      "source": "ashby",
+      "slug": "popl",
+      "domain": "popl.co",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "axle-health",
+      "name": "Axle Health",
+      "source": "ashby",
+      "slug": "axle-health",
+      "domain": "axlehealth.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "atomic",
+      "name": "Atomic",
+      "source": "ashby",
+      "slug": "atomic",
+      "domain": "atomicvest.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "doola",
+      "name": "doola",
+      "source": "lever",
+      "slug": "doola",
+      "domain": "doola.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "synapticure",
+      "name": "Synapticure",
+      "source": "lever",
+      "slug": "synapticure",
+      "domain": "synapticure.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "ditto",
+      "name": "Ditto",
+      "source": "ashby",
+      "slug": "ditto",
+      "domain": "dittowords.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "freshpaint",
+      "name": "Freshpaint",
+      "source": "ashby",
+      "slug": "freshpaint",
+      "domain": "freshpaint.io",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "fintual",
+      "name": "Fintual",
+      "source": "lever",
+      "slug": "fintual",
+      "domain": "fintual.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "reach",
+      "name": "Reach",
+      "source": "ashby",
+      "slug": "reach",
+      "domain": "reachpower.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "tempo",
+      "name": "Tempo",
+      "source": "greenhouse",
+      "slug": "tempo",
+      "domain": "tempo.fit",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "radar",
+      "name": "RADAR",
+      "source": "greenhouse",
+      "slug": "radar",
+      "domain": "goradar.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "dispatch",
+      "name": "Dispatch",
+      "source": "ashby",
+      "slug": "dispatch",
+      "domain": "dispatch.space",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "parameter",
+      "name": "Parameter",
+      "source": "ashby",
+      "slug": "parameter",
+      "domain": "parameter.ai?utm_source=ycombinator&utm_medium=referral&utm_campaign=parameter-profile",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "intelligence",
+      "name": "Intelligence",
+      "source": "ashby",
+      "slug": "intelligence",
+      "domain": "intelligence.ai",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "bild-ai",
+      "name": "Bild AI",
+      "source": "ashby",
+      "slug": "bild-ai",
+      "domain": "bild.ai",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "doublezero",
+      "name": "Doublezero",
+      "source": "ashby",
+      "slug": "doublezero",
+      "domain": "doublezero.tech",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "opencall",
+      "name": "Opencall",
+      "source": "ashby",
+      "slug": "opencall",
+      "domain": "opencall.ai",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "offdeal",
+      "name": "OffDeal",
+      "source": "ashby",
+      "slug": "offdeal",
+      "domain": "offdeal.io",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "greenboard",
+      "name": "Greenboard",
+      "source": "ashby",
+      "slug": "greenboard",
+      "domain": "greenboard.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "healthtech-1",
+      "name": "Healthtech 1",
+      "source": "ashby",
+      "slug": "healthtech-1",
+      "domain": "healthtech1.uk",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "nowadays",
+      "name": "Nowadays",
+      "source": "ashby",
+      "slug": "nowadays",
+      "domain": "nowadays.ai",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "pure",
+      "name": "Pure",
+      "source": "ashby",
+      "slug": "pure",
+      "domain": "collectpure.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "fortuna-health",
+      "name": "Fortuna Health",
+      "source": "ashby",
+      "slug": "fortuna-health",
+      "domain": "fortunahealth.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "fleetworks",
+      "name": "FleetWorks",
+      "source": "ashby",
+      "slug": "fleetworks",
+      "domain": "fleetworks.ai",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "bluedot",
+      "name": "Bluedot",
+      "source": "ashby",
+      "slug": "bluedot",
+      "domain": "thebluedot.co",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "fours",
+      "name": "Fours",
+      "source": "ashby",
+      "slug": "fours",
+      "domain": "fours.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "craniometrix",
+      "name": "Craniometrix",
+      "source": "ashby",
+      "slug": "craniometrix",
+      "domain": "craniometrix.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "phoenix",
+      "name": "Phoenix",
+      "source": "ashby",
+      "slug": "phoenix",
+      "domain": "phoenix.ca",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "authzed",
+      "name": "authzed",
+      "source": "ashby",
+      "slug": "authzed",
+      "domain": "authzed.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "verto",
+      "name": "Verto",
+      "source": "ashby",
+      "slug": "verto",
+      "domain": "vertofx.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "people-ai",
+      "name": "People.ai",
+      "source": "lever",
+      "slug": "people-ai",
+      "domain": "people.ai",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "snapmagic",
+      "name": "SnapMagic",
+      "source": "ashby",
+      "slug": "snapmagic",
+      "domain": "snapmagic.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "influxdata",
+      "name": "InfluxData",
+      "source": "ashby",
+      "slug": "influxdata",
+      "domain": "influxdata.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "kiwi",
+      "name": "Kiwi",
+      "source": "ashby",
+      "slug": "kiwi",
+      "domain": "withkiwi.ai",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "preload",
+      "name": "Preload",
+      "source": "greenhouse",
+      "slug": "preload",
+      "domain": "preload.ai",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "complir",
+      "name": "Complir",
+      "source": "ashby",
+      "slug": "complir",
+      "domain": "complir.io",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "limrun",
+      "name": "Limrun",
+      "source": "greenhouse",
+      "slug": "limrun",
+      "domain": "lim.run",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "polymath",
+      "name": "Polymath",
+      "source": "ashby",
+      "slug": "polymath",
+      "domain": "polymathlabs.ai",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "answerthis",
+      "name": "AnswerThis",
+      "source": "ashby",
+      "slug": "answerthis",
+      "domain": "answerthis.io",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "halluminate",
+      "name": "Halluminate",
+      "source": "ashby",
+      "slug": "halluminate",
+      "domain": "halluminate.ai",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "dedalus-labs",
+      "name": "Dedalus Labs",
+      "source": "ashby",
+      "slug": "dedalus-labs",
+      "domain": "dedaluslabs.ai",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "chestnut",
+      "name": "Chestnut",
+      "source": "ashby",
+      "slug": "chestnut",
+      "domain": "chestnutmortgage.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "apolink",
+      "name": "Apolink",
+      "source": "ashby",
+      "slug": "apolink",
+      "domain": "apolink.space",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "spherecast",
+      "name": "Spherecast",
+      "source": "ashby",
+      "slug": "spherecast",
+      "domain": "spherecast.ai",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "ultra",
+      "name": "Ultra",
+      "source": "ashby",
+      "slug": "ultra",
+      "domain": "ultra.tech",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "commodityai",
+      "name": "CommodityAI",
+      "source": "ashby",
+      "slug": "commodityai",
+      "domain": "commodityai.io",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "artisan",
+      "name": "Artisan",
+      "source": "ashby",
+      "slug": "artisan",
+      "domain": "artisan.co",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "paradigm",
+      "name": "Paradigm",
+      "source": "ashby",
+      "slug": "paradigm",
+      "domain": "paradigmai.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "momentic",
+      "name": "Momentic",
+      "source": "ashby",
+      "slug": "momentic",
+      "domain": "momentic.ai",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "langdock",
+      "name": "Langdock",
+      "source": "ashby",
+      "slug": "langdock",
+      "domain": "langdock.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "refine",
+      "name": "refine",
+      "source": "ashby",
+      "slug": "refine",
+      "domain": "refine.dev",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "artie",
+      "name": "Artie",
+      "source": "ashby",
+      "slug": "artie",
+      "domain": "artie.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "kivo-health",
+      "name": "Kivo Health",
+      "source": "ashby",
+      "slug": "kivo-health",
+      "domain": "kivohealth.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "cosine",
+      "name": "Cosine",
+      "source": "ashby",
+      "slug": "cosine",
+      "domain": "cosine.sh",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "goveagle",
+      "name": "GovEagle",
+      "source": "ashby",
+      "slug": "goveagle",
+      "domain": "goveagle.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "provision",
+      "name": "Provision",
+      "source": "ashby",
+      "slug": "provision",
+      "domain": "provision.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "complif",
+      "name": "Complif",
+      "source": "ashby",
+      "slug": "complif",
+      "domain": "complif.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "formance",
+      "name": "Formance",
+      "source": "ashby",
+      "slug": "formance",
+      "domain": "formance.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "vapi",
+      "name": "Vapi",
+      "source": "ashby",
+      "slug": "vapi",
+      "domain": "vapi.ai",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "finch",
+      "name": "Finch",
+      "source": "ashby",
+      "slug": "finch",
+      "domain": "tryfinch.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "farel",
+      "name": "Farel",
+      "source": "ashby",
+      "slug": "farel",
+      "domain": "farel.io",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "hotplate",
+      "name": "Hotplate",
+      "source": "ashby",
+      "slug": "hotplate",
+      "domain": "hotplate.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "yotta",
+      "name": "Yotta",
+      "source": "ashby",
+      "slug": "yotta",
+      "domain": "withyotta.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "golinks",
+      "name": "GoLinks",
+      "source": "ashby",
+      "slug": "golinks",
+      "domain": "golinks.io",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "upcodes",
+      "name": "UpCodes",
+      "source": "ashby",
+      "slug": "upcodes",
+      "domain": "up.codes",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "assembly",
+      "name": "Assembly",
+      "source": "ashby",
+      "slug": "assembly",
+      "domain": "asm.co",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "sirum",
+      "name": "SIRUM",
+      "source": "greenhouse",
+      "slug": "sirum",
+      "domain": "sirum.org",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "usergems",
+      "name": "UserGems",
+      "source": "greenhouse",
+      "slug": "usergems",
+      "domain": "usergems.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "picnicai",
+      "name": "PicnicAI",
+      "source": "greenhouse",
+      "slug": "picnicai",
+      "domain": "picnic.ai",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "caremessage",
+      "name": "CareMessage",
+      "source": "ashby",
+      "slug": "caremessage",
+      "domain": "caremessage.org",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "lob",
+      "name": "Lob",
+      "source": "greenhouse",
+      "slug": "lob",
+      "domain": "lob.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "guild",
+      "name": "GUILD",
+      "source": "greenhouse",
+      "slug": "guild",
+      "domain": "guildai.co",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "current",
+      "name": "Current",
+      "source": "greenhouse",
+      "slug": "current",
+      "domain": "joincurrent.io",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "the-token-company",
+      "name": "The Token Company",
+      "source": "ashby",
+      "slug": "the-token-company",
+      "domain": "thetokencompany.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "stilta",
+      "name": "Stilta",
+      "source": "ashby",
+      "slug": "stilta",
+      "domain": "stilta.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "veritus",
+      "name": "Veritus",
+      "source": "ashby",
+      "slug": "veritus",
+      "domain": "veritus.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "idler",
+      "name": "idler",
+      "source": "ashby",
+      "slug": "idler",
+      "domain": "idler.ai",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "doe",
+      "name": "Doe",
+      "source": "ashby",
+      "slug": "doe",
+      "domain": "doe.so",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "tinfoil",
+      "name": "Tinfoil",
+      "source": "greenhouse",
+      "slug": "tinfoil",
+      "domain": "tinfoil.sh",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "ambral",
+      "name": "Ambral",
+      "source": "ashby",
+      "slug": "ambral",
+      "domain": "ambral.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "mastra",
+      "name": "Mastra",
+      "source": "ashby",
+      "slug": "mastra",
+      "domain": "mastra.ai",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "infinite",
+      "name": "Infinite",
+      "source": "ashby",
+      "slug": "infinite",
+      "domain": "infinite.net",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "mundo-ai",
+      "name": "Mundo AI",
+      "source": "ashby",
+      "slug": "mundo-ai",
+      "domain": "mundoai.world",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "innate",
+      "name": "Innate",
+      "source": "ashby",
+      "slug": "innate",
+      "domain": "innate.bot",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "ctgt",
+      "name": "CTGT",
+      "source": "ashby",
+      "slug": "ctgt",
+      "domain": "ctgt.ai",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "moreta",
+      "name": "Moreta",
+      "source": "ashby",
+      "slug": "moreta",
+      "domain": "moretapay.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "spur",
+      "name": "Spur",
+      "source": "ashby",
+      "slug": "spur",
+      "domain": "spurtest.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "polar",
+      "name": "Polar",
+      "source": "ashby",
+      "slug": "polar",
+      "domain": "polarfi.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "arini",
+      "name": "Arini",
+      "source": "ashby",
+      "slug": "arini",
+      "domain": "arini.ai",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "hyperbound",
+      "name": "Hyperbound",
+      "source": "ashby",
+      "slug": "hyperbound",
+      "domain": "hyperbound.ai",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "invopop",
+      "name": "Invopop",
+      "source": "ashby",
+      "slug": "invopop",
+      "domain": "invopop.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "clueso",
+      "name": "Clueso",
+      "source": "ashby",
+      "slug": "clueso",
+      "domain": "clueso.io",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "inkeep",
+      "name": "Inkeep",
+      "source": "ashby",
+      "slug": "inkeep",
+      "domain": "inkeep.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "pirros",
+      "name": "Pirros",
+      "source": "ashby",
+      "slug": "pirros",
+      "domain": "pirros.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "nango",
+      "name": "Nango",
+      "source": "ashby",
+      "slug": "nango",
+      "domain": "nango.dev",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "overwatch",
+      "name": "Overwatch",
+      "source": "greenhouse",
+      "slug": "overwatch",
+      "domain": "overwatchdata.ai",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "boostly",
+      "name": "Boostly",
+      "source": "ashby",
+      "slug": "boostly",
+      "domain": "boostly.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "eventual",
+      "name": "Eventual",
+      "source": "ashby",
+      "slug": "eventual",
+      "domain": "daft.ai",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "rallyuxr",
+      "name": "Rally",
+      "source": "ashby",
+      "slug": "rallyuxr",
+      "domain": "rallyuxr.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "happl",
+      "name": "Happl",
+      "source": "ashby",
+      "slug": "happl",
+      "domain": "happl.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "fleetzero",
+      "name": "Fleetzero",
+      "source": "lever",
+      "slug": "fleetzero",
+      "domain": "fleetzero.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "birdie",
+      "name": "Birdie",
+      "source": "ashby",
+      "slug": "birdie",
+      "domain": "getbirdie.io",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "hypercore",
+      "name": "Hypercore",
+      "source": "ashby",
+      "slug": "hypercore",
+      "domain": "hypercore.ai",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "svix",
+      "name": "Svix",
+      "source": "ashby",
+      "slug": "svix",
+      "domain": "svix.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "flutterflow",
+      "name": "FlutterFlow",
+      "source": "ashby",
+      "slug": "flutterflow",
+      "domain": "flutterflow.io",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "kingdom",
+      "name": "Kingdom",
+      "source": "ashby",
+      "slug": "kingdom",
+      "domain": "kingdomsuperculture.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "datafold",
+      "name": "Datafold",
+      "source": "ashby",
+      "slug": "datafold",
+      "domain": "datafold.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "zippi",
+      "name": "Zippi",
+      "source": "lever",
+      "slug": "zippi",
+      "domain": "zippi.com.br",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "copia",
+      "name": "Copia",
+      "source": "lever",
+      "slug": "copia",
+      "domain": "gocopia.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "snapdocs",
+      "name": "Snapdocs",
+      "source": "ashby",
+      "slug": "snapdocs",
+      "domain": "snapdocs.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "ambition",
+      "name": "Ambition",
+      "source": "ashby",
+      "slug": "ambition",
+      "domain": "ambition.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "quartzy",
+      "name": "Quartzy",
+      "source": "lever",
+      "slug": "quartzy",
+      "domain": "quartzy.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "madrone",
+      "name": "Madrone",
+      "source": "ashby",
+      "slug": "madrone",
+      "domain": "madrone.cool",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "brumby",
+      "name": "Brumby",
+      "source": "ashby",
+      "slug": "brumby",
+      "domain": "brumby.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "maven",
+      "name": "Maven",
+      "source": "ashby",
+      "slug": "maven",
+      "domain": "trymaven.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "pax-historia",
+      "name": "Pax Historia",
+      "source": "ashby",
+      "slug": "pax-historia",
+      "domain": "paxhistoria.co",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "hillclimb",
+      "name": "hillclimb",
+      "source": "ashby",
+      "slug": "hillclimb",
+      "domain": "hillclimb.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "hypercubic",
+      "name": "Hypercubic",
+      "source": "ashby",
+      "slug": "hypercubic",
+      "domain": "hypercubic.ai",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "mangodesk",
+      "name": "MangoDesk",
+      "source": "ashby",
+      "slug": "mangodesk",
+      "domain": "mangodesk.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "capy",
+      "name": "Capy",
+      "source": "ashby",
+      "slug": "capy",
+      "domain": "capy.ai",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "archil",
+      "name": "Archil",
+      "source": "ashby",
+      "slug": "archil",
+      "domain": "archil.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "pharos",
+      "name": "Pharos",
+      "source": "ashby",
+      "slug": "pharos",
+      "domain": "pharos.health",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "reform",
+      "name": "Reform",
+      "source": "ashby",
+      "slug": "reform",
+      "domain": "reformhq.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "newton",
+      "name": "Newton",
+      "source": "lever",
+      "slug": "newton",
+      "domain": "joinnewton.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "vector",
+      "name": "Vector",
+      "source": "ashby",
+      "slug": "vector",
+      "domain": "vector.co",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "wallbit",
+      "name": "Wallbit",
+      "source": "ashby",
+      "slug": "wallbit",
+      "domain": "wallbit.io",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "relace",
+      "name": "Relace",
+      "source": "ashby",
+      "slug": "relace",
+      "domain": "relace.ai",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "depot",
+      "name": "Depot",
+      "source": "ashby",
+      "slug": "depot",
+      "domain": "depot.dev",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "knowtex",
+      "name": "Knowtex",
+      "source": "ashby",
+      "slug": "knowtex",
+      "domain": "knowtex.ai",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "raven",
+      "name": "Raven",
+      "source": "greenhouse",
+      "slug": "raven",
+      "domain": "startraven.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "govdash",
+      "name": "GovDash",
+      "source": "ashby",
+      "slug": "govdash",
+      "domain": "govdash.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "bolster",
+      "name": "Bolster",
+      "source": "lever",
+      "slug": "bolster",
+      "domain": "bolsterbuilt.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "oneschema",
+      "name": "OneSchema",
+      "source": "ashby",
+      "slug": "oneschema",
+      "domain": "oneschema.co",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "replo",
+      "name": "Replo",
+      "source": "ashby",
+      "slug": "replo",
+      "domain": "replo.app",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "camp",
+      "name": "Camp",
+      "source": "greenhouse",
+      "slug": "camp",
+      "domain": "nouns.camp",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "smartcuts",
+      "name": "Smartcuts",
+      "source": "lever",
+      "slug": "smartcuts",
+      "domain": "trysmartcuts.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "atrato",
+      "name": "Atrato",
+      "source": "ashby",
+      "slug": "atrato",
+      "domain": "atratopago.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "verifiable",
+      "name": "Verifiable",
+      "source": "lever",
+      "slug": "verifiable",
+      "domain": "verifiable.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "stacker",
+      "name": "Stacker",
+      "source": "ashby",
+      "slug": "stacker",
+      "domain": "stackerhq.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "humanly",
+      "name": "Humanly",
+      "source": "ashby",
+      "slug": "humanly",
+      "domain": "humanly.io",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "benepass",
+      "name": "Benepass",
+      "source": "ashby",
+      "slug": "benepass",
+      "domain": "benepass.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "porter",
+      "name": "Porter",
+      "source": "lever",
+      "slug": "porter",
+      "domain": "porter.run",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "accord",
+      "name": "Accord",
+      "source": "ashby",
+      "slug": "accord",
+      "domain": "inaccord.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "prometheus",
+      "name": "Prometheus",
+      "source": "ashby",
+      "slug": "prometheus",
+      "domain": "prometheusfuels.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "opensea",
+      "name": "OpenSea",
+      "source": "ashby",
+      "slug": "opensea",
+      "domain": "opensea.io",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "plexus",
+      "name": "Plexus",
+      "source": "lever",
+      "slug": "plexus",
+      "domain": null,
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "super",
+      "name": "Super",
+      "source": "lever",
+      "slug": "super",
+      "domain": "superapp.id",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "mednet",
+      "name": "Mednet",
+      "source": "ashby",
+      "slug": "mednet",
+      "domain": "themednet.org",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "rezi",
+      "name": "REZI",
+      "source": "ashby",
+      "slug": "rezi",
+      "domain": "rentrezi.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "thunkable",
+      "name": "Thunkable",
+      "source": "lever",
+      "slug": "thunkable",
+      "domain": "thunkable.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "proto",
+      "name": "Proto",
+      "source": "greenhouse",
+      "slug": "proto",
+      "domain": "prototypes.fun",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "tenor",
+      "name": "Tenor",
+      "source": "ashby",
+      "slug": "tenor",
+      "domain": "heytenor.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "whitespace",
+      "name": "Whitespace",
+      "source": "greenhouse",
+      "slug": "whitespace",
+      "domain": "whitespacehq.ai",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "bernard",
+      "name": "Bernard",
+      "source": "ashby",
+      "slug": "bernard",
+      "domain": "bernardhq.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "amboras",
+      "name": "Amboras",
+      "source": "ashby",
+      "slug": "amboras",
+      "domain": "amboras.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "chronicle-labs",
+      "name": "Chronicle Labs",
+      "source": "ashby",
+      "slug": "chronicle-labs",
+      "domain": "chronicle-labs.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "revion",
+      "name": "Revion",
+      "source": "ashby",
+      "slug": "revion",
+      "domain": "revion.inc",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "assemble",
+      "name": "Assemble",
+      "source": "ashby",
+      "slug": "assemble",
+      "domain": "assemble.ai",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "axial",
+      "name": "Axial",
+      "source": "greenhouse",
+      "slug": "axial",
+      "domain": "axialcompute.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "fernstone",
+      "name": "Fernstone",
+      "source": "ashby",
+      "slug": "fernstone",
+      "domain": "fernstone.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "foresight",
+      "name": "Foresight",
+      "source": "ashby",
+      "slug": "foresight",
+      "domain": "foresight.tt",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "bootloop",
+      "name": "BootLoop",
+      "source": "ashby",
+      "slug": "bootloop",
+      "domain": "bootloop.ai",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "prism",
+      "name": "Prism",
+      "source": "ashby",
+      "slug": "prism",
+      "domain": "prisminference.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "casco",
+      "name": "Casco",
+      "source": "ashby",
+      "slug": "casco",
+      "domain": "casco.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "butter",
+      "name": "Butter",
+      "source": "ashby",
+      "slug": "butter",
+      "domain": "butter.dev",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "flowtel",
+      "name": "Flowtel",
+      "source": "ashby",
+      "slug": "flowtel",
+      "domain": "flowtel.ai",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "autumn",
+      "name": "Autumn",
+      "source": "ashby",
+      "slug": "autumn",
+      "domain": "useautumn.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "fazeshift",
+      "name": "Fazeshift",
+      "source": "ashby",
+      "slug": "fazeshift",
+      "domain": "fazeshift.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "plume",
+      "name": "Plume",
+      "source": "lever",
+      "slug": "plume",
+      "domain": "plumefinder.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "sorcerer",
+      "name": "Sorcerer",
+      "source": "ashby",
+      "slug": "sorcerer",
+      "domain": "sorcerer.earth",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "mem0",
+      "name": "Mem0",
+      "source": "ashby",
+      "slug": "mem0",
+      "domain": "mem0.ai",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "centralize",
+      "name": "Centralize",
+      "source": "ashby",
+      "slug": "centralize",
+      "domain": "usecentralize.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "tuesday-labs",
+      "name": "Tuesday Labs",
+      "source": "ashby",
+      "slug": "tuesday-labs",
+      "domain": "tuesdaylabs.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "tekton-dynamics",
+      "name": "Tekton Dynamics",
+      "source": "ashby",
+      "slug": "tekton-dynamics",
+      "domain": "tekton-dynamics.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "event-horizon-labs",
+      "name": "Event Horizon Labs",
+      "source": "ashby",
+      "slug": "event-horizon-labs",
+      "domain": "ehl.markets",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "shadeform",
+      "name": "Shadeform",
+      "source": "ashby",
+      "slug": "shadeform",
+      "domain": "shadeform.ai",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "metal",
+      "name": "Metal",
+      "source": "ashby",
+      "slug": "metal",
+      "domain": "metal.ai",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "conduit",
+      "name": "Conduit",
+      "source": "ashby",
+      "slug": "conduit",
+      "domain": "helloconduit.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "tank-payments",
+      "name": "Tank Payments",
+      "source": "ashby",
+      "slug": "tank-payments",
+      "domain": "tankpayments.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "craze",
+      "name": "Craze",
+      "source": "ashby",
+      "slug": "craze",
+      "domain": "craze.ai",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "orca",
+      "name": "Orca",
+      "source": "ashby",
+      "slug": "orca",
+      "domain": "orca.fyi",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "malga",
+      "name": "Malga",
+      "source": "ashby",
+      "slug": "malga",
+      "domain": "malga.io",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "slope",
+      "name": "Slope",
+      "source": "ashby",
+      "slug": "slope",
+      "domain": "slopepay.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "marqvision",
+      "name": "MarqVision",
+      "source": "lever",
+      "slug": "marqvision",
+      "domain": "marqvision.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "liveflow",
+      "name": "LiveFlow",
+      "source": "ashby",
+      "slug": "liveflow",
+      "domain": "liveflow.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "ready",
+      "name": "Ready",
+      "source": "ashby",
+      "slug": "ready",
+      "domain": "ready.net",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "belvo",
+      "name": "Belvo",
+      "source": "ashby",
+      "slug": "belvo",
+      "domain": "belvo.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "upflow",
+      "name": "Upflow",
+      "source": "ashby",
+      "slug": "upflow",
+      "domain": "upflow.io",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "postera",
+      "name": "PostEra",
+      "source": "lever",
+      "slug": "postera",
+      "domain": "postera.ai",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "kinter",
+      "name": "Kinter",
+      "source": "lever",
+      "slug": "kinter",
+      "domain": "kinter.ai",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "paragon",
+      "name": "Paragon",
+      "source": "ashby",
+      "slug": "paragon",
+      "domain": "useparagon.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "hightouch",
+      "name": "Hightouch",
+      "source": "ashby",
+      "slug": "hightouch",
+      "domain": "hightouch.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "lucid-bots",
+      "name": "Lucid Bots",
+      "source": "ashby",
+      "slug": "lucid-bots",
+      "domain": "lucidbots.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "culdesac",
+      "name": "Culdesac",
+      "source": "lever",
+      "slug": "culdesac",
+      "domain": "culdesac.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "snackpass",
+      "name": "Snackpass",
+      "source": "ashby",
+      "slug": "snackpass",
+      "domain": "snackpass.co",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "vergesense",
+      "name": "VergeSense",
+      "source": "lever",
+      "slug": "vergesense",
+      "domain": "vergesense.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "onechronos",
+      "name": "OneChronos",
+      "source": "ashby",
+      "slug": "onechronos",
+      "domain": "onechronos.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "outschool",
+      "name": "Outschool",
+      "source": "ashby",
+      "slug": "outschool",
+      "domain": "outschool.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "mux",
+      "name": "Mux",
+      "source": "ashby",
+      "slug": "mux",
+      "domain": "mux.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "new-story",
+      "name": "New Story",
+      "source": "ashby",
+      "slug": "new-story",
+      "domain": "newstoryhomes.org",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "permutive",
+      "name": "Permutive",
+      "source": "ashby",
+      "slug": "permutive",
+      "domain": "permutive.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "backerkit",
+      "name": "BackerKit",
+      "source": "lever",
+      "slug": "backerkit",
+      "domain": "backerkit.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "smartasset",
+      "name": "SmartAsset",
+      "source": "greenhouse",
+      "slug": "smartasset",
+      "domain": "smartasset.com",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "healthsherpa",
+      "name": "HealthSherpa",
+      "source": "ashby",
+      "slug": "healthsherpa",
+      "domain": "healthsherpa.com",
+      "logo": null,
+      "accent": null
     }
   ]
 }
