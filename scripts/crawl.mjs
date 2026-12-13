@@ -11,6 +11,7 @@
 import { connect, sql } from './lib/d1.mjs';
 import { getSource } from './sources/index.mjs';
 import { isRemoteRole, isWorldwide, locationLabel, titleNamesPlace } from './lib/locations.mjs';
+import { hasFullCard, isLiveLink, mapLimit, roleKey } from './lib/rules.mjs';
 
 const args = process.argv.slice(2);
 const target = args.includes('--local') ? '--local' : '--remote';
@@ -54,19 +55,40 @@ const totals = { seen: 0, kept: 0, added: 0, closed: 0, ok: 0 };
 let cursor = 0;
 
 async function save(company, jobs, kept) {
-  return withDatabase(async () => {
-    const existing = new Set(
-      (await db.query(`SELECT id FROM jobs WHERE company_id = ${sql(company.id)}`)).map(
-        (row) => row.id,
-      ),
-    );
+  const rows = await withDatabase(() =>
+    db.query(`SELECT id, title, is_active FROM jobs WHERE company_id = ${sql(company.id)}`),
+  );
+  const existing = new Set(rows.map((row) => row.id));
+  // Rule 1: one role per company and title. The set holds the roles this run
+  // has picked, so two copies of a role never go in together.
+  const keys = new Set(
+    rows.filter((row) => Number(row.is_active) === 1).map((row) => roleKey(company.id, row.title)),
+  );
 
-    let added = 0;
+  const planned = [];
+  for (const job of kept) {
+    if (addOnly && existing.has(job.id)) continue;
+    const key = roleKey(company.id, job.title);
+    if (!existing.has(job.id) && keys.has(key)) continue;
+    keys.add(key);
+    planned.push(job);
+  }
+
+  // Rule 2: a new role goes in only when its apply page answers. Checks run
+  // outside the database lock, 8 at a time.
+  const fresh = planned.filter((job) => !existing.has(job.id));
+  const live = new Set(
+    (
+      await mapLimit(fresh, 5, async (job) => ((await isLiveLink(job.url)) ? job.id : null))
+    ).filter(Boolean),
+  );
+  const write = planned.filter((job) => existing.has(job.id) || live.has(job.id));
+  const added = write.filter((job) => !existing.has(job.id)).length;
+
+  return withDatabase(async () => {
     const statements = [];
 
-    for (const job of kept) {
-      if (addOnly && existing.has(job.id)) continue;
-      if (!existing.has(job.id)) added += 1;
+    for (const job of write) {
       statements.push(`INSERT INTO jobs
   (id, company_id, title, location, url, department, employment_type, salary, posted_at, first_seen_at, last_seen_at, is_active)
 VALUES (${[
@@ -142,7 +164,9 @@ async function checkOne(company) {
     // Keep worldwide roles, and remote roles that name one place. A role with
     // no place but a place in its title, such as "Marketing - India", is not
     // world­wide, so it needs a remote label to get in.
+    // Rule 3: a role needs a posted date, a remote place and a pay range.
     const kept = jobs.filter((job) => {
+      if (!hasFullCard(job)) return false;
       if (isWorldwide(job.locations)) return !titleNamesPlace(job.title);
       return isRemoteRole(job.locations);
     });

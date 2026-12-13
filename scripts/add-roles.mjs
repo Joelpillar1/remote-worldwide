@@ -9,6 +9,7 @@
 import { connect, sql } from './lib/d1.mjs';
 import { getSource } from './sources/index.mjs';
 import { isRemoteRole, isWorldwide, locationLabel, titleNamesPlace } from './lib/locations.mjs';
+import { hasFullCard, isLiveLink, mapLimit, roleKey } from './lib/rules.mjs';
 
 const target = process.argv.includes('--remote') ? '--remote' : '--local';
 const CONCURRENCY = 25;
@@ -34,7 +35,9 @@ async function read(company) {
     totals.seen += jobs.length;
     totals.ok += 1;
 
+    // Rule 3: a role needs a posted date, a remote place and a pay range.
     const kept = jobs.filter((job) => {
+      if (!hasFullCard(job)) return false;
       if (isWorldwide(job.locations)) return !titleNamesPlace(job.title);
       return isRemoteRole(job.locations);
     });
@@ -58,22 +61,47 @@ async function worker() {
 }
 await Promise.all(Array.from({ length: CONCURRENCY }, worker));
 
-const existing = new Set((await db.query('SELECT id FROM jobs')).map((row) => row.id));
-const statements = [];
+const known = await db.query('SELECT id, company_id, title, is_active FROM jobs');
+const existing = new Set(known.map((row) => row.id));
+// Rule 1: one role per company and title, across the whole board.
+const keys = new Set(
+  known.filter((row) => Number(row.is_active) === 1).map((row) => roleKey(row.company_id, row.title)),
+);
 
+const candidates = [];
 for (const { company, kept } of results) {
   for (const job of kept) {
     if (existing.has(job.id)) {
       // An old role keeps its data; only an empty salary is filled in.
       if (job.salary) {
-        statements.push(`UPDATE jobs SET salary = ${sql(job.salary)}
-WHERE id = ${sql(job.id)} AND (salary IS NULL OR trim(salary) = '');`);
+        candidates.push({
+          update: `UPDATE jobs SET salary = ${sql(job.salary)}
+WHERE id = ${sql(job.id)} AND (salary IS NULL OR trim(salary) = '');`,
+        });
       }
       continue;
     }
+    const key = roleKey(company.id, job.title);
+    if (keys.has(key)) continue;
+    keys.add(key);
     existing.add(job.id);
-    totals.added += 1;
-    statements.push(`INSERT OR IGNORE INTO jobs
+    candidates.push({ company, job });
+  }
+}
+
+// Rule 2: a new role goes in only when its apply page answers.
+const newOnes = candidates.filter((item) => item.job);
+const live = await mapLimit(newOnes, 5, async (item) => ((await isLiveLink(item.job.url)) ? item : null));
+const liveSet = new Set(live.filter(Boolean));
+
+const statements = candidates
+  .filter((item) => !item.job || liveSet.has(item))
+  .map((item) => item.update);
+
+for (const item of liveSet) {
+  const { company, job } = item;
+  totals.added += 1;
+  statements.push(`INSERT OR IGNORE INTO jobs
   (id, company_id, title, location, url, department, employment_type, salary, posted_at, first_seen_at, last_seen_at, is_active)
 VALUES (${[
       job.id,
@@ -91,7 +119,6 @@ VALUES (${[
     ]
       .map(sql)
       .join(', ')});`);
-  }
 }
 
 for (const { company } of results) {

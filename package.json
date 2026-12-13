@@ -19,7 +19,9 @@
     "discover": "node scripts/discover.mjs --remote",
     "browserless": "node scripts/browserless.mjs",
     "salaries": "node scripts/salaries.mjs --remote",
-    "salaries:local": "node scripts/salaries.mjs --local"
+    "salaries:local": "node scripts/salaries.mjs --local",
+    "links": "node scripts/verify-links.mjs --remote",
+    "links:local": "node scripts/verify-links.mjs --local"
   },
   "devDependencies": {
     "@cloudflare/workers-types": "^4.20250906.0",

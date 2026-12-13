@@ -1153,7 +1153,13 @@ async function listJobs(url: URL, env: Env): Promise<Response> {
   const limit = readNumber(url, 'limit', DEFAULT_LIMIT, MAX_LIMIT) || DEFAULT_LIMIT;
   const offset = readNumber(url, 'offset', 0, 1_000_000);
 
-  const where: string[] = ['j.is_active = 1'];
+  // Rule 3: a card needs a posted date, a remote place and a pay range.
+  const where: string[] = [
+    'j.is_active = 1',
+    "trim(coalesce(j.salary, '')) <> ''",
+    "trim(coalesce(j.location, '')) <> ''",
+    "trim(coalesce(j.posted_at, j.first_seen_at, '')) <> ''",
+  ];
   const binds: unknown[] = [];
 
   if (q) {
@@ -1260,11 +1266,16 @@ async function listCompanies(url: URL, env: Env): Promise<Response> {
             (SELECT count(*) FROM (
                SELECT 1 FROM jobs j
                WHERE j.company_id = c.id AND j.is_active = 1
+                 AND trim(coalesce(j.salary, '')) <> ''
+                 AND trim(coalesce(j.location, '')) <> ''
                GROUP BY ${TITLE_KEY_SQL}
              )) AS job_count
      FROM companies c
      WHERE c.active = 1
-       AND EXISTS (SELECT 1 FROM jobs j WHERE j.company_id = c.id AND j.is_active = 1)
+       AND EXISTS (SELECT 1 FROM jobs j
+         WHERE j.company_id = c.id AND j.is_active = 1
+           AND trim(coalesce(j.salary, '')) <> ''
+           AND trim(coalesce(j.location, '')) <> '')
      ORDER BY job_count DESC, c.name
      LIMIT ? OFFSET ?`,
   )
@@ -1300,6 +1311,8 @@ async function listTeams(env: Env): Promise<Response> {
        SELECT min(trim(j.department)) AS department
        FROM jobs j
        WHERE j.is_active = 1 AND trim(coalesce(j.department, '')) <> ''
+         AND trim(coalesce(j.salary, '')) <> ''
+         AND trim(coalesce(j.location, '')) <> ''
        GROUP BY j.company_id, ${TITLE_KEY_SQL}
      )
      GROUP BY lower(department)
@@ -1315,14 +1328,20 @@ async function getStats(env: Env): Promise<Response> {
   const [jobs, companies, sources, lastRun] = await Promise.all([
     env.DB.prepare(
       `SELECT count(*) AS n FROM (
-         SELECT 1 FROM jobs j WHERE j.is_active = 1
+         SELECT 1 FROM jobs j
+         WHERE j.is_active = 1
+           AND trim(coalesce(j.salary, '')) <> ''
+           AND trim(coalesce(j.location, '')) <> ''
          GROUP BY ${TITLE_KEY_SQL}, j.company_id
        )`,
     ).first<{ n: number }>(),
     env.DB.prepare(
       `SELECT count(*) AS n FROM companies c
        WHERE c.active = 1
-         AND EXISTS (SELECT 1 FROM jobs j WHERE j.company_id = c.id AND j.is_active = 1)`,
+         AND EXISTS (SELECT 1 FROM jobs j
+           WHERE j.company_id = c.id AND j.is_active = 1
+             AND trim(coalesce(j.salary, '')) <> ''
+             AND trim(coalesce(j.location, '')) <> '')`,
     ).first<{ n: number }>(),
     env.DB.prepare(
       `SELECT source, count(*) AS jobs, count(DISTINCT company_id) AS companies
@@ -1330,6 +1349,8 @@ async function getStats(env: Env): Promise<Response> {
          SELECT c.source, j.company_id
          FROM companies c
          JOIN jobs j ON j.company_id = c.id AND j.is_active = 1
+           AND trim(coalesce(j.salary, '')) <> ''
+           AND trim(coalesce(j.location, '')) <> ''
          GROUP BY c.source, j.company_id, ${TITLE_KEY_SQL}
        )
        GROUP BY source
@@ -1356,6 +1377,10 @@ async function getStats(env: Env): Promise<Response> {
 const snapshotUniqueJobs = (() => {
   const seen = new Set<string>();
   return snapshotJobs.filter((job) => {
+    // Rule 3: no pay, no date or no place means no card.
+    if (!String(job.salary ?? '').trim()) return false;
+    if (!String(job.location ?? '').trim()) return false;
+    if (!String(job.posted_at ?? job.first_seen_at ?? '').trim()) return false;
     const key = `${job.company_id}|${titleKey(job.title)}`;
     if (seen.has(key)) return false;
     seen.add(key);
