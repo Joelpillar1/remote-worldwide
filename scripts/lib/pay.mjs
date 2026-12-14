@@ -106,9 +106,9 @@ export function formatPay({ min, max, currency = 'USD', period = 'YEAR' }) {
   const value = min || max;
   if (!value) return null;
   const amount = (n) => (n >= 1000 && period === 'YEAR' ? `${Math.round(n / 1000)}K` : String(Math.round(n)));
-  if (!max || max === value) return `${sign}${amount(value)}`;
+  const suffix = period === 'HOUR' ? ' / hr' : period === 'MONTH' ? ' / mo' : period === 'DAY' ? ' / day' : '';
+  if (!max || max === value) return `${sign}${amount(value)}${suffix}`;
   if (period === 'YEAR') return `${sign}${amount(min)} – ${sign}${amount(max)}`;
-  const suffix = period === 'HOUR' ? ' / hr' : period === 'MONTH' ? ' / mo' : ' / day';
   return `${sign}${amount(min)} – ${sign}${amount(max)}${suffix}`;
 }
 

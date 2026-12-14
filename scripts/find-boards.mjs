@@ -41,7 +41,7 @@ try {
 const checked = new Set(checkedBefore);
 // Ashby and Greenhouse answer 404 for a board that is not there; Workable
 // answers 429, so it goes last and a full answer is not expected from it.
-const SOURCES = ['ashby', 'greenhouse', 'lever', 'workable'];
+const SOURCES = ['ashby', 'greenhouse', 'lever', 'workable', 'rippling'];
 const CONCURRENCY = 8;
 const pause = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 

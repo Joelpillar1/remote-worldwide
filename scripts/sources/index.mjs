@@ -24,6 +24,25 @@ async function getJson(url) {
   return response.json();
 }
 
+/** Rippling sends pay and a posted date only on the job page. */
+async function ripplingJob(slug, id) {
+  return getJson(
+    `https://ats.rippling.com/api/v1/board/${encodeURIComponent(slug)}/jobs/${encodeURIComponent(id)}`,
+  );
+}
+
+/** Rippling's pay list: [{ location, currency, frequency, rangeStart, rangeEnd }]. */
+function ripplingPay(details, locations) {
+  const list = Array.isArray(details) ? details : [];
+  if (list.length === 0) return null;
+  const pay =
+    list.find((entry) => locations.some((place) => place === entry.location)) ?? list[0];
+  const min = Number(pay.rangeStart ?? 0);
+  const max = Number(pay.rangeEnd ?? 0);
+  if (!min && !max) return null;
+  return { min, max, currency: pay.currency ?? 'USD', interval: pay.frequency ?? 'YEAR' };
+}
+
 /** SmartRecruiters sends a two-letter code, not a country name. */
 function countryName(code) {
   if (!code || typeof code !== 'string') return null;
@@ -139,6 +158,90 @@ export const sources = {
                 : null,
             ) || payFromText(job.description),
         }));
+    },
+  },
+
+  rippling: {
+    label: 'Rippling',
+    async fetchJobs(slug) {
+      // The public list, one entry per role. A role open in two cities repeats.
+      const jobs = new Map();
+      const pageSize = 100;
+      for (let page = 0; page < 30; page += 1) {
+        const data = await getJson(
+          `https://ats.rippling.com/api/v2/board/${encodeURIComponent(slug)}/jobs?page=${page}&pageSize=${pageSize}`,
+        );
+        const items = data.items ?? [];
+        for (const item of items) {
+          const places = (item.locations ?? [])
+            .map((place) => place.name)
+            .filter((name) => typeof name === 'string' && name.trim() !== '');
+          const remote = (item.locations ?? []).some(
+            (place) => String(place.workplaceType ?? '').toUpperCase() === 'REMOTE',
+          );
+          const known = jobs.get(item.id);
+          if (known) {
+            known.locations.push(...places);
+            known.remote = known.remote || remote;
+            continue;
+          }
+          jobs.set(item.id, {
+            id: `rp:${item.id}`,
+            title: String(item.name ?? '').trim(),
+            locations: places,
+            url: item.url,
+            department: item.department?.name ?? null,
+            employmentType: null,
+            postedAt: null,
+            salary: null,
+            remote,
+          });
+        }
+        if (items.length === 0 || page + 1 >= (data.totalPages ?? 1)) break;
+      }
+
+      // Only a remote role can join the board, so only its page is read for
+      // the posted date and the pay. 80 roles a company keeps the run quick.
+      const wanted = [...jobs.values()].filter((job) => job.remote).slice(0, 80);
+      let cursor = 0;
+      await Promise.all(
+        Array.from({ length: Math.min(4, wanted.length) }, async () => {
+          while (cursor < wanted.length) {
+            const job = wanted[cursor];
+            cursor += 1;
+            const id = job.id.replace(/^rp:/, '');
+            const detail = await ripplingJob(slug, id).catch(() => null);
+            if (!detail) continue;
+            job.postedAt = detail.createdOn ?? null;
+            job.employmentType = detail.employmentType?.label ?? null;
+            job.department = detail.department?.name ?? job.department;
+            const places = (detail.workLocations ?? []).filter(
+              (place) => typeof place === 'string' && place.trim() !== '',
+            );
+            if (places.length > 0) job.locations = places;
+            job.salary =
+              payFromRange(ripplingPay(detail.payRangeDetails, job.locations)) ||
+              payFromText(`${detail.description?.company ?? ''} ${detail.description?.role ?? ''}`);
+          }
+        }),
+      );
+
+      // A role with no place cannot show a remote place, so it is left out.
+      return [...jobs.values()]
+        .filter((job) => job.locations.length > 0)
+        .map(({ remote, ...job }) => job);
+    },
+
+    /** Reads the pay from one Rippling job page. */
+    async fetchSalary(slug, job) {
+      const id = String(job.id ?? '').replace(/^rp:/, '');
+      if (!id) return null;
+      const detail = await ripplingJob(slug, id).catch(() => null);
+      if (!detail) return null;
+      return (
+        payFromRange(ripplingPay(detail.payRangeDetails, job.locations ?? [])) ||
+        payFromText(`${detail.description?.company ?? ''} ${detail.description?.role ?? ''}`)
+      );
     },
   },
 

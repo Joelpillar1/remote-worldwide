@@ -649,15 +649,6 @@
       "accent": null
     },
     {
-      "id": "ashby",
-      "name": "ashby",
-      "source": "ashby",
-      "slug": "ashby",
-      "domain": null,
-      "logo": null,
-      "accent": null
-    },
-    {
       "id": "deepgram",
       "name": "Deepgram",
       "source": "ashby",
@@ -14370,6 +14361,753 @@
       "source": "ashby",
       "slug": "proofofhuman",
       "domain": "poh.org",
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "ceo-lawyer",
+      "name": "CEO Lawyer",
+      "source": "rippling",
+      "slug": "ceo-lawyer",
+      "domain": null,
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "obr",
+      "name": "OBR Cooling Towers, LLC",
+      "source": "rippling",
+      "slug": "obr",
+      "domain": null,
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "nocd",
+      "name": "NOCD",
+      "source": "rippling",
+      "slug": "nocd",
+      "domain": null,
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "reserv",
+      "name": "Reserv",
+      "source": "rippling",
+      "slug": "reserv",
+      "domain": null,
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "smarttech",
+      "name": "SmartTech Contracting LLC",
+      "source": "rippling",
+      "slug": "smarttech",
+      "domain": null,
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "topdoglaw",
+      "name": "TopDog Law",
+      "source": "rippling",
+      "slug": "topdoglaw",
+      "domain": null,
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "malwarebytes",
+      "name": "Malwarebytes",
+      "source": "rippling",
+      "slug": "malwarebytes",
+      "domain": null,
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "pythian",
+      "name": "Pythian",
+      "source": "rippling",
+      "slug": "pythian",
+      "domain": null,
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "bluefin-payment-systems",
+      "name": "Bluefin Payment Systems",
+      "source": "rippling",
+      "slug": "bluefin-payment-systems",
+      "domain": null,
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "texanabank",
+      "name": "Texana Bank, N.A.",
+      "source": "rippling",
+      "slug": "texanabank",
+      "domain": null,
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "genlogs-corporation",
+      "name": "GenLogs Corporation",
+      "source": "rippling",
+      "slug": "genlogs-corporation",
+      "domain": null,
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "accommodations-plus-international",
+      "name": "Accommodations Plus International",
+      "source": "rippling",
+      "slug": "accommodations-plus-international",
+      "domain": null,
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "nexcess",
+      "name": "Nexcess",
+      "source": "rippling",
+      "slug": "nexcess",
+      "domain": null,
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "etix",
+      "name": "Etix, Inc.",
+      "source": "rippling",
+      "slug": "etix",
+      "domain": null,
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "qesolar",
+      "name": "QE Solar",
+      "source": "rippling",
+      "slug": "qesolar",
+      "domain": null,
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "spartanx-llc",
+      "name": "SpartanX LLC",
+      "source": "rippling",
+      "slug": "spartanx-llc",
+      "domain": null,
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "bolt-graphics",
+      "name": "Bolt Graphics",
+      "source": "rippling",
+      "slug": "bolt-graphics",
+      "domain": null,
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "qpwblaw",
+      "name": "Quintairos, Prieto, Wood & Boyer, P.A.",
+      "source": "rippling",
+      "slug": "qpwblaw",
+      "domain": null,
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "nestogroup",
+      "name": "Nesto Group(e)",
+      "source": "rippling",
+      "slug": "nestogroup",
+      "domain": null,
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "joinroot",
+      "name": "Root Insurance",
+      "source": "rippling",
+      "slug": "joinroot",
+      "domain": null,
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "netwrix-corporation",
+      "name": "Netwrix Corporation",
+      "source": "rippling",
+      "slug": "netwrix-corporation",
+      "domain": null,
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "havenlybrands",
+      "name": "Havenly, Inc.",
+      "source": "rippling",
+      "slug": "havenlybrands",
+      "domain": null,
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "moderncampus",
+      "name": "Modern Campus",
+      "source": "rippling",
+      "slug": "moderncampus",
+      "domain": null,
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "allview-real-estate",
+      "name": "Allview Real Estate",
+      "source": "rippling",
+      "slug": "allview-real-estate",
+      "domain": null,
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "clearsultingcareers",
+      "name": "Clearsulting",
+      "source": "rippling",
+      "slug": "clearsultingcareers",
+      "domain": null,
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "dealeron",
+      "name": "DealerOn, Inc.",
+      "source": "rippling",
+      "slug": "dealeron",
+      "domain": null,
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "harborcompliance",
+      "name": "Harbor Compliance",
+      "source": "rippling",
+      "slug": "harborcompliance",
+      "domain": null,
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "quantum-industrial-services",
+      "name": "Quantum Industrial Services",
+      "source": "rippling",
+      "slug": "quantum-industrial-services",
+      "domain": null,
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "avicado-join-our-team",
+      "name": "Avicado Construction Technology Services, LLC",
+      "source": "rippling",
+      "slug": "avicado-join-our-team",
+      "domain": null,
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "summit",
+      "name": "Summit Commercial Solutions",
+      "source": "rippling",
+      "slug": "summit",
+      "domain": null,
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "pragma",
+      "name": "Pragma & FirstLook",
+      "source": "rippling",
+      "slug": "pragma",
+      "domain": null,
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "multiplayer-studio",
+      "name": "Multiplayer",
+      "source": "rippling",
+      "slug": "multiplayer-studio",
+      "domain": null,
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "exacare-inc",
+      "name": "exacare ai",
+      "source": "rippling",
+      "slug": "exacare-inc",
+      "domain": null,
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "ip-house",
+      "name": "IP House",
+      "source": "rippling",
+      "slug": "ip-house",
+      "domain": null,
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "revolution-mortgage",
+      "name": "Revolution Mortgage",
+      "source": "rippling",
+      "slug": "revolution-mortgage",
+      "domain": null,
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "stambaughness",
+      "name": "SNZweig",
+      "source": "rippling",
+      "slug": "stambaughness",
+      "domain": null,
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "evotix-limited",
+      "name": "Evotix Limited",
+      "source": "rippling",
+      "slug": "evotix-limited",
+      "domain": null,
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "oguz-law",
+      "name": "Oguz Law",
+      "source": "rippling",
+      "slug": "oguz-law",
+      "domain": null,
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "trees",
+      "name": "Trees for the Future",
+      "source": "rippling",
+      "slug": "trees",
+      "domain": null,
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "visio-lending-careers",
+      "name": "Visio Lending",
+      "source": "rippling",
+      "slug": "visio-lending-careers",
+      "domain": null,
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "advanced-navigation",
+      "name": "Advanced Navigation",
+      "source": "rippling",
+      "slug": "advanced-navigation",
+      "domain": null,
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "psomagen",
+      "name": "Psomagen, Inc.",
+      "source": "rippling",
+      "slug": "psomagen",
+      "domain": null,
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "revalia",
+      "name": "Revalia Bio, Inc.",
+      "source": "rippling",
+      "slug": "revalia",
+      "domain": null,
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "sharp-performance",
+      "name": "Sharp Performance",
+      "source": "rippling",
+      "slug": "sharp-performance",
+      "domain": null,
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "sprintlaw-uk-careers",
+      "name": "Sprintlaw (UK) Ltd",
+      "source": "rippling",
+      "slug": "sprintlaw-uk-careers",
+      "domain": null,
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "adelaide",
+      "name": "Adelaide Metrics",
+      "source": "rippling",
+      "slug": "adelaide",
+      "domain": null,
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "centr",
+      "name": "Centr",
+      "source": "rippling",
+      "slug": "centr",
+      "domain": null,
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "combocurve",
+      "name": "ComboCurve Inc.",
+      "source": "rippling",
+      "slug": "combocurve",
+      "domain": null,
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "decision-technologies-inc",
+      "name": "Decision Technologies, Inc.",
+      "source": "rippling",
+      "slug": "decision-technologies-inc",
+      "domain": null,
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "eleanor-health-careers",
+      "name": "Eleanor Health",
+      "source": "rippling",
+      "slug": "eleanor-health-careers",
+      "domain": null,
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "gains-intermediate",
+      "name": "Gains Intermediate",
+      "source": "rippling",
+      "slug": "gains-intermediate",
+      "domain": null,
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "manta-health",
+      "name": "Manta Health",
+      "source": "rippling",
+      "slug": "manta-health",
+      "domain": null,
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "netrio",
+      "name": "Netrio",
+      "source": "rippling",
+      "slug": "netrio",
+      "domain": null,
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "newbridge-marketing",
+      "name": "Newbridge Marketing",
+      "source": "rippling",
+      "slug": "newbridge-marketing",
+      "domain": null,
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "zapata-quantum",
+      "name": "Zapata Quantum",
+      "source": "rippling",
+      "slug": "zapata-quantum",
+      "domain": null,
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "algo-communication-products",
+      "name": "Algo Communication Products",
+      "source": "rippling",
+      "slug": "algo-communication-products",
+      "domain": null,
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "conductor",
+      "name": "Conductor LLC",
+      "source": "rippling",
+      "slug": "conductor",
+      "domain": null,
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "copado",
+      "name": "Copado",
+      "source": "rippling",
+      "slug": "copado",
+      "domain": null,
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "crenndininggroup",
+      "name": "Crenn Dining Group",
+      "source": "rippling",
+      "slug": "crenndininggroup",
+      "domain": null,
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "gigawatt-ai",
+      "name": "Gigawatt AI",
+      "source": "rippling",
+      "slug": "gigawatt-ai",
+      "domain": null,
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "healthsnapcareers",
+      "name": "HealthSnap",
+      "source": "rippling",
+      "slug": "healthsnapcareers",
+      "domain": null,
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "linus-health",
+      "name": "Linus Health",
+      "source": "rippling",
+      "slug": "linus-health",
+      "domain": null,
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "mastery-logistics-systems",
+      "name": "Mastery Logistics Systems",
+      "source": "rippling",
+      "slug": "mastery-logistics-systems",
+      "domain": null,
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "mergeco",
+      "name": "Taivo",
+      "source": "rippling",
+      "slug": "mergeco",
+      "domain": null,
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "mytra",
+      "name": "Mytra",
+      "source": "rippling",
+      "slug": "mytra",
+      "domain": null,
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "praia-health",
+      "name": "Praia Health",
+      "source": "rippling",
+      "slug": "praia-health",
+      "domain": null,
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "sanguine-biosciences-inc",
+      "name": "Sanguine Biosciences, Inc.",
+      "source": "rippling",
+      "slug": "sanguine-biosciences-inc",
+      "domain": null,
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "shippo",
+      "name": "Shippo",
+      "source": "rippling",
+      "slug": "shippo",
+      "domain": null,
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "truecomp",
+      "name": "TrueComp",
+      "source": "rippling",
+      "slug": "truecomp",
+      "domain": null,
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "young-americans-for-liberty",
+      "name": "Young Americans For Liberty",
+      "source": "rippling",
+      "slug": "young-americans-for-liberty",
+      "domain": null,
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "aigent-energy",
+      "name": "AGent Energy",
+      "source": "rippling",
+      "slug": "aigent-energy",
+      "domain": null,
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "aitp",
+      "name": "AI Technology Partners, Inc.",
+      "source": "rippling",
+      "slug": "aitp",
+      "domain": null,
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "amopportunities",
+      "name": "AMOpportunities",
+      "source": "rippling",
+      "slug": "amopportunities",
+      "domain": null,
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "athennian",
+      "name": "Athennian",
+      "source": "rippling",
+      "slug": "athennian",
+      "domain": null,
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "athos-commerce-careers",
+      "name": "Athos Commerce",
+      "source": "rippling",
+      "slug": "athos-commerce-careers",
+      "domain": null,
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "carbon-health",
+      "name": "Carbon Health",
+      "source": "rippling",
+      "slug": "carbon-health",
+      "domain": null,
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "digital-experience-holdings-llc",
+      "name": "Homestead, a Verndale Company",
+      "source": "rippling",
+      "slug": "digital-experience-holdings-llc",
+      "domain": null,
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "duplocloud",
+      "name": "DuploCloud",
+      "source": "rippling",
+      "slug": "duplocloud",
+      "domain": null,
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "liftoff-campaigns-llc",
+      "name": "Liftoff Campaigns, LLC",
+      "source": "rippling",
+      "slug": "liftoff-campaigns-llc",
+      "domain": null,
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "satisfi-labs-inc",
+      "name": "Satisfi Labs Inc.",
+      "source": "rippling",
+      "slug": "satisfi-labs-inc",
+      "domain": null,
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "triplemoon",
+      "name": "Triplemoon",
+      "source": "rippling",
+      "slug": "triplemoon",
+      "domain": null,
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "weaquatics",
+      "name": "WeAquatics",
+      "source": "rippling",
+      "slug": "weaquatics",
+      "domain": null,
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "wovenx-health-inc",
+      "name": "WovenX Health, Inc.",
+      "source": "rippling",
+      "slug": "wovenx-health-inc",
+      "domain": null,
       "logo": null,
       "accent": null
     }

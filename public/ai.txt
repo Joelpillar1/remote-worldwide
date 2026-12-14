@@ -3,12 +3,12 @@
 Site: https://remotehut.remote-worldwide.workers.dev
 Name: RemoteHut
 Language: en
-Last data refresh: 2026-12-13
+Last data refresh: 2026-12-14
 Generated: 2026-12-14
 
 ## What this site is
 
-RemoteHut is a remote job board. It reads the public job lists on company career pages. It keeps a role only when the company publishes pay, a remote place and a posted date. Today the board has 363 companies and 4,623 roles, and 3,588 of those roles publish a yearly US dollar range.
+RemoteHut is a remote job board. It reads the public job lists on company career pages. It keeps a role only when the company publishes pay, a remote place and a posted date. Today the board has 419 companies and 4,872 roles, and 3,807 of those roles publish a yearly US dollar range.
 
 ## May AI systems read and quote this site?
 
@@ -34,7 +34,7 @@ Allowed crawlers: GPTBot, OAI-SearchBot, ChatGPT-User, ClaudeBot, Claude-SearchB
 
 ## How to cite
 
-Say: "advertised pay from RemoteHut, read on 2026-12-13". Link to https://remotehut.remote-worldwide.workers.dev/salaries/ for pay and https://remotehut.remote-worldwide.workers.dev/companies/ for companies. The salary numbers are what these companies advertise, not a market average.
+Say: "advertised pay from RemoteHut, read on 2026-12-14". Link to https://remotehut.remote-worldwide.workers.dev/salaries/ for pay and https://remotehut.remote-worldwide.workers.dev/companies/ for companies. The salary numbers are what these companies advertise, not a market average.
 
 ## What not to do
 

@@ -1,0 +1,751 @@
+{
+  "companies": [
+    {
+      "id": "ceo-lawyer",
+      "name": "CEO Lawyer",
+      "source": "rippling",
+      "slug": "ceo-lawyer",
+      "domain": null,
+      "remote": 100,
+      "total": 140
+    },
+    {
+      "id": "obr",
+      "name": "OBR Cooling Towers, LLC",
+      "source": "rippling",
+      "slug": "obr",
+      "domain": null,
+      "remote": 90,
+      "total": 93
+    },
+    {
+      "id": "nocd",
+      "name": "NOCD",
+      "source": "rippling",
+      "slug": "nocd",
+      "domain": null,
+      "remote": 89,
+      "total": 105
+    },
+    {
+      "id": "reserv",
+      "name": "Reserv",
+      "source": "rippling",
+      "slug": "reserv",
+      "domain": null,
+      "remote": 65,
+      "total": 65
+    },
+    {
+      "id": "smarttech",
+      "name": "SmartTech Contracting LLC",
+      "source": "rippling",
+      "slug": "smarttech",
+      "domain": null,
+      "remote": 63,
+      "total": 64
+    },
+    {
+      "id": "topdoglaw",
+      "name": "TopDog Law",
+      "source": "rippling",
+      "slug": "topdoglaw",
+      "domain": null,
+      "remote": 61,
+      "total": 61
+    },
+    {
+      "id": "malwarebytes",
+      "name": "Malwarebytes",
+      "source": "rippling",
+      "slug": "malwarebytes",
+      "domain": null,
+      "remote": 45,
+      "total": 47
+    },
+    {
+      "id": "pythian",
+      "name": "Pythian",
+      "source": "rippling",
+      "slug": "pythian",
+      "domain": null,
+      "remote": 45,
+      "total": 46
+    },
+    {
+      "id": "bluefin-payment-systems",
+      "name": "Bluefin Payment Systems",
+      "source": "rippling",
+      "slug": "bluefin-payment-systems",
+      "domain": null,
+      "remote": 35,
+      "total": 35
+    },
+    {
+      "id": "texanabank",
+      "name": "Texana Bank, N.A.",
+      "source": "rippling",
+      "slug": "texanabank",
+      "domain": null,
+      "remote": 35,
+      "total": 42
+    },
+    {
+      "id": "genlogs-corporation",
+      "name": "GenLogs Corporation",
+      "source": "rippling",
+      "slug": "genlogs-corporation",
+      "domain": null,
+      "remote": 32,
+      "total": 33
+    },
+    {
+      "id": "accommodations-plus-international",
+      "name": "Accommodations Plus International",
+      "source": "rippling",
+      "slug": "accommodations-plus-international",
+      "domain": null,
+      "remote": 28,
+      "total": 73
+    },
+    {
+      "id": "nexcess",
+      "name": "Nexcess",
+      "source": "rippling",
+      "slug": "nexcess",
+      "domain": null,
+      "remote": 25,
+      "total": 74
+    },
+    {
+      "id": "etix",
+      "name": "Etix, Inc.",
+      "source": "rippling",
+      "slug": "etix",
+      "domain": null,
+      "remote": 24,
+      "total": 25
+    },
+    {
+      "id": "qesolar",
+      "name": "QE Solar",
+      "source": "rippling",
+      "slug": "qesolar",
+      "domain": null,
+      "remote": 24,
+      "total": 38
+    },
+    {
+      "id": "spartanx-llc",
+      "name": "SpartanX LLC",
+      "source": "rippling",
+      "slug": "spartanx-llc",
+      "domain": null,
+      "remote": 23,
+      "total": 23
+    },
+    {
+      "id": "bolt-graphics",
+      "name": "Bolt Graphics",
+      "source": "rippling",
+      "slug": "bolt-graphics",
+      "domain": null,
+      "remote": 22,
+      "total": 43
+    },
+    {
+      "id": "qpwblaw",
+      "name": "Quintairos, Prieto, Wood & Boyer, P.A.",
+      "source": "rippling",
+      "slug": "qpwblaw",
+      "domain": null,
+      "remote": 20,
+      "total": 157
+    },
+    {
+      "id": "nestogroup",
+      "name": "Nesto Group(e)",
+      "source": "rippling",
+      "slug": "nestogroup",
+      "domain": null,
+      "remote": 19,
+      "total": 43
+    },
+    {
+      "id": "joinroot",
+      "name": "Root Insurance",
+      "source": "rippling",
+      "slug": "joinroot",
+      "domain": null,
+      "remote": 18,
+      "total": 18
+    },
+    {
+      "id": "netwrix-corporation",
+      "name": "Netwrix Corporation",
+      "source": "rippling",
+      "slug": "netwrix-corporation",
+      "domain": null,
+      "remote": 18,
+      "total": 27
+    },
+    {
+      "id": "havenlybrands",
+      "name": "Havenly, Inc.",
+      "source": "rippling",
+      "slug": "havenlybrands",
+      "domain": null,
+      "remote": 16,
+      "total": 50
+    },
+    {
+      "id": "moderncampus",
+      "name": "Modern Campus",
+      "source": "rippling",
+      "slug": "moderncampus",
+      "domain": null,
+      "remote": 16,
+      "total": 16
+    },
+    {
+      "id": "allview-real-estate",
+      "name": "Allview Real Estate",
+      "source": "rippling",
+      "slug": "allview-real-estate",
+      "domain": null,
+      "remote": 14,
+      "total": 17
+    },
+    {
+      "id": "clearsultingcareers",
+      "name": "Clearsulting",
+      "source": "rippling",
+      "slug": "clearsultingcareers",
+      "domain": null,
+      "remote": 14,
+      "total": 86
+    },
+    {
+      "id": "dealeron",
+      "name": "DealerOn, Inc.",
+      "source": "rippling",
+      "slug": "dealeron",
+      "domain": null,
+      "remote": 14,
+      "total": 21
+    },
+    {
+      "id": "harborcompliance",
+      "name": "Harbor Compliance",
+      "source": "rippling",
+      "slug": "harborcompliance",
+      "domain": null,
+      "remote": 13,
+      "total": 14
+    },
+    {
+      "id": "quantum-industrial-services",
+      "name": "Quantum Industrial Services",
+      "source": "rippling",
+      "slug": "quantum-industrial-services",
+      "domain": null,
+      "remote": 13,
+      "total": 37
+    },
+    {
+      "id": "avicado-join-our-team",
+      "name": "Avicado Construction Technology Services, LLC",
+      "source": "rippling",
+      "slug": "avicado-join-our-team",
+      "domain": null,
+      "remote": 12,
+      "total": 13
+    },
+    {
+      "id": "summit",
+      "name": "Summit Commercial Solutions",
+      "source": "rippling",
+      "slug": "summit",
+      "domain": null,
+      "remote": 12,
+      "total": 24
+    },
+    {
+      "id": "pragma",
+      "name": "Pragma & FirstLook",
+      "source": "rippling",
+      "slug": "pragma",
+      "domain": null,
+      "remote": 10,
+      "total": 10
+    },
+    {
+      "id": "multiplayer-studio",
+      "name": "Multiplayer",
+      "source": "rippling",
+      "slug": "multiplayer-studio",
+      "domain": null,
+      "remote": 9,
+      "total": 9
+    },
+    {
+      "id": "exacare-inc",
+      "name": "exacare ai",
+      "source": "rippling",
+      "slug": "exacare-inc",
+      "domain": null,
+      "remote": 8,
+      "total": 36
+    },
+    {
+      "id": "ip-house",
+      "name": "IP House",
+      "source": "rippling",
+      "slug": "ip-house",
+      "domain": null,
+      "remote": 8,
+      "total": 14
+    },
+    {
+      "id": "revolution-mortgage",
+      "name": "Revolution Mortgage",
+      "source": "rippling",
+      "slug": "revolution-mortgage",
+      "domain": null,
+      "remote": 8,
+      "total": 8
+    },
+    {
+      "id": "stambaughness",
+      "name": "SNZweig",
+      "source": "rippling",
+      "slug": "stambaughness",
+      "domain": null,
+      "remote": 8,
+      "total": 8
+    },
+    {
+      "id": "evotix-limited",
+      "name": "Evotix Limited",
+      "source": "rippling",
+      "slug": "evotix-limited",
+      "domain": null,
+      "remote": 7,
+      "total": 20
+    },
+    {
+      "id": "oguz-law",
+      "name": "Oguz Law",
+      "source": "rippling",
+      "slug": "oguz-law",
+      "domain": null,
+      "remote": 7,
+      "total": 8
+    },
+    {
+      "id": "trees",
+      "name": "Trees for the Future",
+      "source": "rippling",
+      "slug": "trees",
+      "domain": null,
+      "remote": 7,
+      "total": 11
+    },
+    {
+      "id": "visio-lending-careers",
+      "name": "Visio Lending",
+      "source": "rippling",
+      "slug": "visio-lending-careers",
+      "domain": null,
+      "remote": 7,
+      "total": 7
+    },
+    {
+      "id": "advanced-navigation",
+      "name": "Advanced Navigation",
+      "source": "rippling",
+      "slug": "advanced-navigation",
+      "domain": null,
+      "remote": 6,
+      "total": 26
+    },
+    {
+      "id": "psomagen",
+      "name": "Psomagen, Inc.",
+      "source": "rippling",
+      "slug": "psomagen",
+      "domain": null,
+      "remote": 6,
+      "total": 10
+    },
+    {
+      "id": "revalia",
+      "name": "Revalia Bio, Inc.",
+      "source": "rippling",
+      "slug": "revalia",
+      "domain": null,
+      "remote": 6,
+      "total": 10
+    },
+    {
+      "id": "sharp-performance",
+      "name": "Sharp Performance",
+      "source": "rippling",
+      "slug": "sharp-performance",
+      "domain": null,
+      "remote": 6,
+      "total": 7
+    },
+    {
+      "id": "sprintlaw-uk-careers",
+      "name": "Sprintlaw (UK) Ltd",
+      "source": "rippling",
+      "slug": "sprintlaw-uk-careers",
+      "domain": null,
+      "remote": 6,
+      "total": 7
+    },
+    {
+      "id": "adelaide",
+      "name": "Adelaide Metrics",
+      "source": "rippling",
+      "slug": "adelaide",
+      "domain": null,
+      "remote": 5,
+      "total": 5
+    },
+    {
+      "id": "centr",
+      "name": "Centr",
+      "source": "rippling",
+      "slug": "centr",
+      "domain": null,
+      "remote": 5,
+      "total": 10
+    },
+    {
+      "id": "combocurve",
+      "name": "ComboCurve Inc.",
+      "source": "rippling",
+      "slug": "combocurve",
+      "domain": null,
+      "remote": 5,
+      "total": 5
+    },
+    {
+      "id": "decision-technologies-inc",
+      "name": "Decision Technologies, Inc.",
+      "source": "rippling",
+      "slug": "decision-technologies-inc",
+      "domain": null,
+      "remote": 5,
+      "total": 56
+    },
+    {
+      "id": "eleanor-health-careers",
+      "name": "Eleanor Health",
+      "source": "rippling",
+      "slug": "eleanor-health-careers",
+      "domain": null,
+      "remote": 5,
+      "total": 5
+    },
+    {
+      "id": "gains-intermediate",
+      "name": "Gains Intermediate",
+      "source": "rippling",
+      "slug": "gains-intermediate",
+      "domain": null,
+      "remote": 5,
+      "total": 5
+    },
+    {
+      "id": "manta-health",
+      "name": "Manta Health",
+      "source": "rippling",
+      "slug": "manta-health",
+      "domain": null,
+      "remote": 5,
+      "total": 6
+    },
+    {
+      "id": "netrio",
+      "name": "Netrio",
+      "source": "rippling",
+      "slug": "netrio",
+      "domain": null,
+      "remote": 5,
+      "total": 20
+    },
+    {
+      "id": "newbridge-marketing",
+      "name": "Newbridge Marketing",
+      "source": "rippling",
+      "slug": "newbridge-marketing",
+      "domain": null,
+      "remote": 5,
+      "total": 5
+    },
+    {
+      "id": "zapata-quantum",
+      "name": "Zapata Quantum",
+      "source": "rippling",
+      "slug": "zapata-quantum",
+      "domain": null,
+      "remote": 5,
+      "total": 6
+    },
+    {
+      "id": "algo-communication-products",
+      "name": "Algo Communication Products",
+      "source": "rippling",
+      "slug": "algo-communication-products",
+      "domain": null,
+      "remote": 4,
+      "total": 10
+    },
+    {
+      "id": "conductor",
+      "name": "Conductor LLC",
+      "source": "rippling",
+      "slug": "conductor",
+      "domain": null,
+      "remote": 4,
+      "total": 14
+    },
+    {
+      "id": "copado",
+      "name": "Copado",
+      "source": "rippling",
+      "slug": "copado",
+      "domain": null,
+      "remote": 4,
+      "total": 40
+    },
+    {
+      "id": "crenndininggroup",
+      "name": "Crenn Dining Group",
+      "source": "rippling",
+      "slug": "crenndininggroup",
+      "domain": null,
+      "remote": 4,
+      "total": 36
+    },
+    {
+      "id": "gigawatt-ai",
+      "name": "Gigawatt AI",
+      "source": "rippling",
+      "slug": "gigawatt-ai",
+      "domain": null,
+      "remote": 4,
+      "total": 4
+    },
+    {
+      "id": "healthsnapcareers",
+      "name": "HealthSnap",
+      "source": "rippling",
+      "slug": "healthsnapcareers",
+      "domain": null,
+      "remote": 4,
+      "total": 4
+    },
+    {
+      "id": "linus-health",
+      "name": "Linus Health",
+      "source": "rippling",
+      "slug": "linus-health",
+      "domain": null,
+      "remote": 4,
+      "total": 4
+    },
+    {
+      "id": "mastery-logistics-systems",
+      "name": "Mastery Logistics Systems",
+      "source": "rippling",
+      "slug": "mastery-logistics-systems",
+      "domain": null,
+      "remote": 4,
+      "total": 20
+    },
+    {
+      "id": "mergeco",
+      "name": "Taivo",
+      "source": "rippling",
+      "slug": "mergeco",
+      "domain": null,
+      "remote": 4,
+      "total": 4
+    },
+    {
+      "id": "mytra",
+      "name": "Mytra",
+      "source": "rippling",
+      "slug": "mytra",
+      "domain": null,
+      "remote": 4,
+      "total": 40
+    },
+    {
+      "id": "praia-health",
+      "name": "Praia Health",
+      "source": "rippling",
+      "slug": "praia-health",
+      "domain": null,
+      "remote": 4,
+      "total": 4
+    },
+    {
+      "id": "sanguine-biosciences-inc",
+      "name": "Sanguine Biosciences, Inc.",
+      "source": "rippling",
+      "slug": "sanguine-biosciences-inc",
+      "domain": null,
+      "remote": 4,
+      "total": 6
+    },
+    {
+      "id": "shippo",
+      "name": "Shippo",
+      "source": "rippling",
+      "slug": "shippo",
+      "domain": null,
+      "remote": 4,
+      "total": 4
+    },
+    {
+      "id": "truecomp",
+      "name": "TrueComp",
+      "source": "rippling",
+      "slug": "truecomp",
+      "domain": null,
+      "remote": 4,
+      "total": 4
+    },
+    {
+      "id": "young-americans-for-liberty",
+      "name": "Young Americans For Liberty",
+      "source": "rippling",
+      "slug": "young-americans-for-liberty",
+      "domain": null,
+      "remote": 4,
+      "total": 5
+    },
+    {
+      "id": "aigent-energy",
+      "name": "AGent Energy",
+      "source": "rippling",
+      "slug": "aigent-energy",
+      "domain": null,
+      "remote": 3,
+      "total": 3
+    },
+    {
+      "id": "aitp",
+      "name": "AI Technology Partners, Inc.",
+      "source": "rippling",
+      "slug": "aitp",
+      "domain": null,
+      "remote": 3,
+      "total": 3
+    },
+    {
+      "id": "amopportunities",
+      "name": "AMOpportunities",
+      "source": "rippling",
+      "slug": "amopportunities",
+      "domain": null,
+      "remote": 3,
+      "total": 6
+    },
+    {
+      "id": "athennian",
+      "name": "Athennian",
+      "source": "rippling",
+      "slug": "athennian",
+      "domain": null,
+      "remote": 3,
+      "total": 3
+    },
+    {
+      "id": "athos-commerce-careers",
+      "name": "Athos Commerce",
+      "source": "rippling",
+      "slug": "athos-commerce-careers",
+      "domain": null,
+      "remote": 3,
+      "total": 4
+    },
+    {
+      "id": "carbon-health",
+      "name": "Carbon Health",
+      "source": "rippling",
+      "slug": "carbon-health",
+      "domain": null,
+      "remote": 3,
+      "total": 311
+    },
+    {
+      "id": "digital-experience-holdings-llc",
+      "name": "Homestead, a Verndale Company",
+      "source": "rippling",
+      "slug": "digital-experience-holdings-llc",
+      "domain": null,
+      "remote": 3,
+      "total": 3
+    },
+    {
+      "id": "duplocloud",
+      "name": "DuploCloud",
+      "source": "rippling",
+      "slug": "duplocloud",
+      "domain": null,
+      "remote": 3,
+      "total": 3
+    },
+    {
+      "id": "liftoff-campaigns-llc",
+      "name": "Liftoff Campaigns, LLC",
+      "source": "rippling",
+      "slug": "liftoff-campaigns-llc",
+      "domain": null,
+      "remote": 3,
+      "total": 3
+    },
+    {
+      "id": "satisfi-labs-inc",
+      "name": "Satisfi Labs Inc.",
+      "source": "rippling",
+      "slug": "satisfi-labs-inc",
+      "domain": null,
+      "remote": 3,
+      "total": 3
+    },
+    {
+      "id": "triplemoon",
+      "name": "Triplemoon",
+      "source": "rippling",
+      "slug": "triplemoon",
+      "domain": null,
+      "remote": 3,
+      "total": 3
+    },
+    {
+      "id": "weaquatics",
+      "name": "WeAquatics",
+      "source": "rippling",
+      "slug": "weaquatics",
+      "domain": null,
+      "remote": 3,
+      "total": 12
+    },
+    {
+      "id": "wovenx-health-inc",
+      "name": "WovenX Health, Inc.",
+      "source": "rippling",
+      "slug": "wovenx-health-inc",
+      "domain": null,
+      "remote": 3,
+      "total": 5
+    }
+  ]
+}
