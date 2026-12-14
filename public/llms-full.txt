@@ -1,0 +1,768 @@
+# RemoteHut — full text
+
+> A remote job board built from company career pages. This file holds the whole public site as plain text, for answer engines that want one fetch.
+
+Site: https://remotehut.remote-worldwide.workers.dev
+Data refreshed: 2026-12-13
+Generated: 2026-12-13
+Short guide: https://remotehut.remote-worldwide.workers.dev/llms.txt
+Data snapshot: https://remotehut.remote-worldwide.workers.dev/ai-snapshot.json
+
+## Key facts
+
+- 363 companies with 4,623 live remote roles.
+- 3,588 roles publish a yearly US dollar range. Median advertised pay: $170K.
+- Middle 50% of advertised pay: $130K to $217K.
+- 4 hiring systems run the career pages behind the roles.
+- A role is shown only when it has pay, a remote place and a posted date.
+
+## How the data is made
+
+RemoteHut reads the public job list of each company's hiring system. For every role it keeps the title, the place, the pay text, the posted date and the apply link. A role is kept only when all three of pay, place and date are present. A second copy of the same title at the same company is dropped, and the apply link is checked before the role is shown.
+
+The salary numbers use only yearly US dollar ranges, and turn a range into its midpoint. Hourly, monthly and other currency pay stays out of the tables. Percentiles come from those midpoints. Nothing is modelled or adjusted for cost of living. The board is a sample of companies that publish pay, not the whole job market.
+
+## Full text of each page
+
+### RemoteHut — remote job board
+URL: https://remotehut.remote-worldwide.workers.dev/
+
+RemoteHut is a remote job board for roles with no country attached. It reads the public job lists of company career pages on Greenhouse, Lever, Ashby, Workable and SmartRecruiters, and shows a role only when the company publishes pay, a remote place and a posted date.
+
+Every card shows the pay range, the place the company names and the posted date. The company name and the apply link need a Google sign-in and the $2.99 a week plan on Whop. There are 363 companies and 4,623 roles on the board today.
+
+### Remote companies hiring now
+URL: https://remotehut.remote-worldwide.workers.dev/companies/
+
+Companies · 2026-12-13
+Remote companies hiring now
+363 companies with 4,623 open remote roles, read from their own careers pages. Each row shows how many roles a company has open and the work it hires for most right now.
+Open the job board See what the roles pay
+Companies
+363
+Open remote roles
+4,623
+Hiring systems
+4
+Data refreshed
+2026-12-13
+Companies with the most open remote roles
+Ordered by the number of live roles on the board. A role counts once, even when a company posts it in more than one city.
+- Prolific Academic Ltd 493 roles
+Data and AI · Greenhouse
+- Meridial 190 roles
+Data and AI · Greenhouse
+- Coinbase 168 roles
+Engineering · Greenhouse
+- Samsara 144 roles
+Engineering · Greenhouse
+- Revolution Medicines 126 roles
+Other roles · Greenhouse
+- horizon3ai 114 roles
+Engineering · Ashby
+- GitLab 105 roles
+Engineering · Greenhouse
+- Reddit 94 roles
+Engineering · Greenhouse
+- Affirm 87 roles
+Engineering · Greenhouse
+- Zscaler 74 roles
+Engineering · Greenhouse
+- Instacart 71 roles
+Other roles · Greenhouse
+- Grafana Labs 64 roles
+Engineering · Greenhouse
+- Praxis Precision Medicines, Inc. 60 roles
+Other roles · Greenhouse
+- skydio 54 roles
+Other roles · Ashby
+- Anthropic 53 roles
+Engineering · Greenhouse
+- Qualtrics 49 roles
+Sales · Greenhouse
+- ashby 46 roles
+Engineering · Ashby
+- Motive 46 roles
+Other roles · Greenhouse
+- SentinelOne 46 roles
+Engineering · Greenhouse
+- Databricks 44 roles
+Engineering · Greenhouse
+- Dropbox 43 roles
+Engineering · Greenhouse
+- Everpure 43 roles
+Engineering · Greenhouse
+- AlphaSense 42 roles
+Sales · Greenhouse
+- hims-and-hers 41 roles
+Engineering · Ashby
+Companies by hiring system
+Each company runs its own job list. RemoteHut reads the public list of the system the company picked.
+Companies and roles on the board, by hiring system, on 2026-12-13.
+Hiring systemCompaniesRolesShare of roles
+Greenhouse 173 3,252 70%
+Ashby 166 1,277 28%
+Lever 17 65 1%
+SmartRecruiters 7 29 1%
+Where the roles say you can work
+A role is remote, but "remote" is not one place. The board keeps the place the company names, so you know if the role is open anywhere or only in one country.
+Remote roles by the place named in the post, on 2026-12-13.
+PlaceRolesShare
+United States 2,677 58%
+Remote, place not named 1,673 36%
+Canada 105 2%
+United Kingdom 41 1%
+Anywhere in the world 35 1%
+Latin America 32 1%
+Germany 17 0%
+Another place 17 0%
+Europe 15 0%
+India 7 0%
+All remote companies
+Every company with at least one live remote role. Open a company to see its roles on the board.
+Filter companies by name 363 companies
+A B C D E F G H I J K L M N O P Q R S T U V W X Z # No company matches that name.
+A
+- Affirm 87 roles Engineering Greenhouse
+- Anthropic 53 roles Engineering Greenhouse
+- ashby 46 roles Engineering Ashby
+- AlphaSense 42 roles Sales Greenhouse
+- Axiom Talent Platform 33 roles Other roles Greenhouse
+- anyone-ai 29 roles Other roles Ashby
+- Atticus 21 roles Other roles Ashby
+- Anduril Industries 17 roles Engineering Greenhouse
+- aios 16 roles Other roles Ashby
+- Addepar 15 roles Engineering Greenhouse
+- Airbnb 15 roles Data and AI Greenhouse
+- Atwell, LLC 12 roles Engineering Greenhouse
+- airwallex 11 roles Other roles Ashby
+- Axon 11 roles Engineering Greenhouse
+- Amplitude 10 roles Engineering Ashby
+- ABC Legal Services 9 roles Engineering Greenhouse
+- Axle 7 roles Data and AI Greenhouse
+- Alloy 6 roles Engineering Greenhouse
+- Apex Companies 6 roles Engineering Greenhouse
+- apex-technology-inc 4 roles Sales Ashby
+- Algolia 3 roles Sales Greenhouse
+- alpacahealth 3 roles Customer support Ashby
+- Apollo 3 roles Data and AI Ashby
+- Asana 3 roles Other roles Greenhouse
+- AbbVie 2 roles Other roles SmartRecruiters
+- ACLU 2 roles Other roles Greenhouse
+- ALTEN Technology USA 2 roles Design Greenhouse
+- astro-mechanica 2 roles Engineering Ashby
+- Atomic 2 roles Engineering Ashby
+- Abacum 1 role Product Ashby
+- AfterQuery 1 role Engineering Ashby
+- Agave 1 role Sales Ashby
+- alan 1 role Engineering Ashby
+- Alchemy 1 role Engineering Ashby
+- ALO 1 role Other roles Greenhouse
+- Anaplan 1 role Other roles Greenhouse
+- Anima 1 role Product Ashby
+- applied 1 role Engineering Ashby
+- Assembly 1 role Sales Ashby
+- AssemblyAI 1 role Other roles Greenhouse
+- Atlas 1 role Other roles Ashby
+B
+- BetterHelp 15 roles Other roles Greenhouse
+- Bitwarden 11 roles Engineering Greenhouse
+- BillionToOne 7 roles Other roles Greenhouse
+- blueberrypediatrics 5 roles Other roles Ashby
+- Benesch 4 roles Operations Greenhouse
+- Benepass 2 roles Other roles Ashby
+- Bolster 2 roles Engineering Lever
+- Box 2 roles Engineering Greenhouse
+- Buffer 2 roles Engineering Ashby
+- BackerKit 1 role Engineering Lever
+- basis-ai 1 role Other roles Ashby
+- BEUMER Group 1 role Other roles SmartRecruiters
+- Bland AI 1 role Other roles Ashby
+- bobyard 1 role Data and AI Ashby
+- Braze 1 role Other roles Greenhouse
+- Bree 1 role Data and AI Ashby
+- Bretton AI 1 role Engineering Ashby
+C
+- Coinbase 168 roles Engineering Greenhouse
+- CannonDesign 27 roles Other roles Greenhouse
+- clipboard 24 roles Other roles Ashby
+- Camunda 19 roles Engineering Ashby
+- Charlie Health 17 roles Other roles Greenhouse
+- Clera 15 roles Engineering Ashby
+- Cloudflare 13 roles Engineering Greenhouse
+- Carrot 11 roles Other roles Greenhouse
+- curri 11 roles Engineering Ashby
+- ClassDojo 9 roles Finance and legal Ashby
+- CookUnity 8 roles Data and AI Greenhouse
+- Crusoe 8 roles Other roles Ashby
+- Celonis 7 roles Engineering Greenhouse
+- CircuitHub 7 roles Engineering Ashby
+- Clever 7 roles Engineering Greenhouse
+- CoreWeave 5 roles Engineering Greenhouse
+- Canopy 4 roles Other roles Greenhouse
+- CareMessage 4 roles Other roles Ashby
+- Commure 4 roles Sales Ashby
+- Cortex 4 roles Engineering Greenhouse
+- Corvus Robotics 4 roles Product Ashby
+- Cargo 3 roles Design Greenhouse
+- cerebras 3 roles Engineering Ashby
+- Checkr 3 roles Data and AI Greenhouse
+- Curai 3 roles Data and AI Lever
+- Current 3 roles Other roles Greenhouse
+- Candid Health 2 roles Other roles Ashby
+- Caribou 2 roles Product Greenhouse
+- Carvana 2 roles Other roles Greenhouse
+- ClaimSorted 2 roles Other roles Ashby
+- campfire 1 role Other roles Ashby
+- Canonical 1 role Engineering Greenhouse
+- Castrol 1 role Other roles Greenhouse
+- Cinder 1 role Other roles Ashby
+- Circle 1 role Engineering Ashby
+- Clear 1 role Sales Greenhouse
+- ClickUp 1 role Product Ashby
+- coderabbit 1 role Marketing Ashby
+- Compass 1 role Operations Greenhouse
+- Conduit 1 role Engineering Ashby
+- Curaleaf 1 role Sales Greenhouse
+D
+- Databricks 44 roles Engineering Greenhouse
+- Dropbox 43 roles Engineering Greenhouse
+- DoorDash USA 36 roles Other roles Greenhouse
+- DEPT® 28 roles Other roles Greenhouse
+- Deepgram 26 roles Data and AI Ashby
+- Datadog 23 roles Engineering Greenhouse
+- Datavant 20 roles Operations Greenhouse
+- Double 9 roles Engineering Ashby
+- dualentry 6 roles Engineering Ashby
+- Discord 5 roles Engineering Greenhouse
+- Ditto 5 roles Engineering Ashby
+- Daybreak Health 4 roles Other roles Greenhouse
+- decagon 3 roles Other roles Ashby
+E
+- Everpure 43 roles Engineering Greenhouse
+- Esri 11 roles Other roles Greenhouse
+- Extend 10 roles Data and AI Greenhouse
+- Eve 7 roles Sales Greenhouse
+- eightsleep 1 role Finance and legal Ashby
+- EliseAI 1 role Other roles Ashby
+- everai 1 role Other roles Ashby
+- Every 1 role Sales Ashby
+F
+- fieldguide 27 roles Engineering Ashby
+- Fivetran 17 roles Engineering Greenhouse
+- fluidstack 12 roles Other roles Ashby
+- finni-health 8 roles Other roles Ashby
+- fireworks 7 roles Sales Ashby
+- Freshpaint 6 roles Engineering Ashby
+- Flexport 5 roles Engineering Greenhouse
+- Fin 3 roles Engineering Greenhouse
+- Flai 3 roles Sales Ashby
+- Focal Systems 3 roles Data and AI Greenhouse
+- formenergy 2 roles Engineering Ashby
+- FeverUp 1 role Other roles Greenhouse
+- Finary.com 1 role Data and AI Ashby
+- Fonio 1 role Engineering Ashby
+G
+- GitLab 105 roles Engineering Greenhouse
+- Grafana Labs 64 roles Engineering Greenhouse
+- Glean 29 roles Engineering Greenhouse
+- GiveDirectly 13 roles Other roles Greenhouse
+- General Legal 5 roles Other roles Greenhouse
+- Green Thumb 4 roles Other roles Greenhouse
+- ghj 2 roles Finance and legal Lever
+- GOAT Group 2 roles Engineering Greenhouse
+- GoLinks 2 roles Customer support Ashby
+- Garage 1 role Sales Ashby
+- Glide 1 role Sales Ashby
+- GovDash 1 role Other roles Ashby
+- greatquestion 1 role Sales Ashby
+H
+- horizon3ai 114 roles Engineering Ashby
+- hims-and-hers 41 roles Engineering Ashby
+- Human Interest 31 roles Other roles Greenhouse
+- Hopper 17 roles Data and AI Ashby
+- HubSpot 13 roles Engineering Greenhouse
+- Hearst 10 roles Product Greenhouse
+- H1 7 roles Other roles Lever
+- handshake 7 roles Customer support Ashby
+- harvey 7 roles Engineering Ashby
+- higgsfieldai 7 roles Other roles Ashby
+- House Buyers of America 5 roles Other roles Greenhouse
+- HackerRank 2 roles Sales Greenhouse
+- Humanly 2 roles Sales Ashby
+- Help Scout 1 role Product Ashby
+I
+- Instacart 71 roles Other roles Greenhouse
+- iCapital 3 roles Other roles Greenhouse
+- Ironclad 3 roles Sales Ashby
+- InfluxData 2 roles Engineering Ashby
+J
+- Jensen Hughes 10 roles Engineering Greenhouse
+- Jerry 7 roles Marketing Ashby
+- Julius 1 role Data and AI Ashby
+- junction 1 role Operations Ashby
+K
+- Kit 8 roles Product Ashby
+- K2 Space 7 roles Design Greenhouse
+- Kalshi 7 roles Operations Greenhouse
+- Konecranes 4 roles Operations SmartRecruiters
+- Kite 3 roles Other roles Ashby
+- kodex 3 roles Customer support Ashby
+- Kastle 1 role Data and AI Ashby
+L
+- legionhealth 14 roles Other roles Ashby
+- Lithic 9 roles Engineering Greenhouse
+- lilt-production 8 roles Operations Ashby
+- Lattice 6 roles Sales Greenhouse
+- Latent 3 roles Other roles Ashby
+- lessen 3 roles Other roles Lever
+- Long Term Stock Exchange 3 roles Finance and legal Greenhouse
+- langchain 2 roles Data and AI Ashby
+- Legalist 1 role Finance and legal Greenhouse
+- legora 1 role Other roles Ashby
+- lightspeedhq 1 role Other roles Ashby
+- Loenbro 1 role Other roles Greenhouse
+M
+- Meridial 190 roles Data and AI Greenhouse
+- Motive 46 roles Other roles Greenhouse
+- Metabase 17 roles Engineering Lever
+- May Mobility 14 roles Data and AI Greenhouse
+- Manifest 5 roles Engineering Greenhouse
+- Meadow 5 roles Engineering Ashby
+- Mixpanel 4 roles Engineering Greenhouse
+- Modern Health 4 roles Other roles Greenhouse
+- menta 3 roles Other roles Lever
+- Maven 2 roles Engineering Ashby
+- monday.com 2 roles Other roles Ashby
+- Mantis 1 role Operations Greenhouse
+- Mozilla 1 role Other roles Greenhouse
+- Mux 1 role Engineering Ashby
+N
+- Nebius 24 roles Engineering Greenhouse
+- NICE 14 roles Engineering Greenhouse
+- Natera 7 roles Data and AI Greenhouse
+- Netlify 4 roles Data and AI Greenhouse
+- Nash 3 roles Data and AI Ashby
+- Navan 3 roles Engineering Greenhouse
+- NielsenIQ 2 roles Customer support SmartRecruiters
+- Nira Energy 2 roles Sales Greenhouse
+- Nourish 2 roles Other roles Greenhouse
+- Nova Credit 2 roles Engineering Greenhouse
+- Nectar 1 role Engineering Ashby
+- Nex 1 role Design Greenhouse
+- ninjavan 1 role Other roles Lever
+- Novig 1 role Other roles Ashby
+- Nowadays 1 role Other roles Ashby
+O
+- Olsson 39 roles Data and AI Greenhouse
+- Oklo 35 roles Engineering Greenhouse
+- Oscar Health 31 roles Other roles Greenhouse
+- OpenAI 30 roles Data and AI Ashby
+- Owner 28 roles Engineering Ashby
+- onebrief 24 roles Other roles Ashby
+- Oneleet 7 roles Product Ashby
+- OpenTable 7 roles Other roles Greenhouse
+- Okta 4 roles Engineering Greenhouse
+- Odeko 3 roles Other roles Greenhouse
+- Orchestra 3 roles Other roles Greenhouse
+- OOS Management Corp. 2 roles Other roles Greenhouse
+- Observe.AI 1 role Sales Greenhouse
+- One Medical 1 role Customer support Greenhouse
+- Opencall 1 role Sales Ashby
+- OpenSea 1 role Engineering Ashby
+- Osmosis 1 role Marketing Greenhouse
+- Outschool 1 role Finance and legal Ashby
+- Outset 1 role Other roles Ashby
+- overview 1 role Operations Ashby
+- Oyster 1 role Marketing Ashby
+P
+- Prolific Academic Ltd 493 roles Data and AI Greenhouse
+- Praxis Precision Medicines, Inc. 60 roles Other roles Greenhouse
+- prompt 29 roles Other roles Ashby
+- Planet 18 roles Engineering Greenhouse
+- PlayStation Global 13 roles Data and AI Greenhouse
+- plaid 10 roles Other roles Ashby
+- PagerDuty 9 roles Other roles Greenhouse
+- Postscript 7 roles Engineering Greenhouse
+- Phaidra 5 roles Data and AI Greenhouse
+- Pinterest 4 roles Data and AI Greenhouse
+- Prolific 4 roles Data and AI Greenhouse
+- Pelago 3 roles Other roles Greenhouse
+- People.ai 3 roles Operations Lever
+- PicnicAI 3 roles Customer support Greenhouse
+- Power Digital 3 roles Other roles Greenhouse
+- PermitFlow 2 roles Operations Ashby
+- PSI CRO 2 roles Other roles SmartRecruiters
+- Pair Team 1 role Other roles Greenhouse
+- Paragon 1 role Sales Ashby
+- Pear-VC 1 role Customer support Ashby
+- Perplexity 1 role Engineering Ashby
+- Pocket 1 role Other roles Ashby
+- PostHog 1 role Engineering Ashby
+- Pylon 1 role Other roles Ashby
+Q
+- Qualtrics 49 roles Sales Greenhouse
+- Quo (fka OpenPhone) 16 roles Engineering Ashby
+- Qventus 10 roles Customer support Greenhouse
+- Quince 4 roles Other roles Greenhouse
+- Quartzy 2 roles Other roles Lever
+R
+- Revolution Medicines 126 roles Other roles Greenhouse
+- Reddit 94 roles Engineering Greenhouse
+- render 37 roles Engineering Ashby
+- Runway 28 roles Data and AI Ashby
+- ramp 23 roles Engineering Ashby
+- roboflow 22 roles Engineering Ashby
+- Rubrik Job Board 19 roles Product Greenhouse
+- Reacher 11 roles Product Ashby
+- Recidiviz 11 roles Data and AI Greenhouse
+- Rescale 11 roles Engineering Ashby
+- Rocket Money 8 roles Engineering Greenhouse
+- Roofr 3 roles Sales Greenhouse
+- Reformation 2 roles Other roles Greenhouse
+- Replit 2 roles Marketing Ashby
+- rivianvw.tech 2 roles Engineering Ashby
+- roshalimaging 2 roles Other roles Lever
+- reducto 1 role Sales Ashby
+S
+- Samsara 144 roles Engineering Greenhouse
+- skydio 54 roles Other roles Ashby
+- SentinelOne 46 roles Engineering Greenhouse
+- snowflake 23 roles Engineering Ashby
+- Summit Therapeutics 22 roles Other roles Greenhouse
+- SOSi 17 roles Other roles SmartRecruiters
+- Sezzle 16 roles Engineering Greenhouse
+- scribe 14 roles Engineering Ashby
+- Sierra 11 roles Sales Ashby
+- Stepful 10 roles Other roles Ashby
+- Submittable 7 roles Sales Greenhouse
+- STR 5 roles Engineering Greenhouse
+- SharkNinja 3 roles Other roles Greenhouse
+- Spade 3 roles Data and AI Ashby
+- Speechify 3 roles Product Greenhouse
+- Synapticure 3 roles Other roles Lever
+- Scout Motors 2 roles Engineering Greenhouse
+- Short Story 2 roles Engineering Ashby
+- Slash 2 roles Customer support Ashby
+- SPS North America 2 roles Sales Greenhouse
+- Stacker 2 roles Design Ashby
+- Salient 1 role Data and AI Ashby
+- sardine 1 role Engineering Ashby
+- Sola 1 role Data and AI Ashby
+- SpruceID 1 role Operations Ashby
+- Stable 1 role Product Ashby
+- Stoke Space 1 role Sales Greenhouse
+- Strada 1 role Sales Ashby
+- Stripe 1 role Engineering Greenhouse
+- Syngenta Group 1 role Product SmartRecruiters
+T
+- Toast 40 roles Engineering Greenhouse
+- Teleport 26 roles Engineering Ashby
+- thumbtack 19 roles Data and AI Ashby
+- telus-digital 15 roles Engineering Ashby
+- talkiatry 13 roles Other roles Ashby
+- The New York Times 5 roles Other roles Greenhouse
+- tailor 4 roles Engineering Ashby
+- tremendous 2 roles Customer support Ashby
+- True Anomaly 2 roles Marketing Greenhouse
+- TEGNA Inc. 1 role Product Greenhouse
+- Tennr 1 role Other roles Ashby
+- The Scion Group 1 role Other roles Greenhouse
+- The United Firm | La Liga Defensora, APC 1 role Other roles Greenhouse
+- Thera 1 role Marketing Ashby
+- Thunkable 1 role Sales Lever
+- Typeform 1 role Sales Greenhouse
+U
+- Upstream Rehabilitation 3 roles Other roles Greenhouse
+- Ursa Major 3 roles Engineering Greenhouse
+- Understood Care 2 roles Other roles Greenhouse
+- UserGems 2 roles Other roles Greenhouse
+V
+- Voyager Technologies, Inc. 38 roles Engineering Greenhouse
+- Vetcove 27 roles Other roles Ashby
+- vanta 22 roles Engineering Ashby
+- Veeam Software 20 roles Data and AI Greenhouse
+- Valtech 8 roles Other roles Greenhouse
+- Vitalize 7 roles Customer support Ashby
+- versemedical 4 roles Other roles Ashby
+- Via 4 roles Other roles Greenhouse
+- Vitable Health 3 roles Sales Ashby
+- Valkai 2 roles Engineering Ashby
+- Vector 2 roles Engineering Ashby
+- Vercel 2 roles Engineering Greenhouse
+- VergeSense 1 role Marketing Lever
+- Veriff 1 role Product Greenhouse
+- Verkada 1 role Engineering Greenhouse
+- Vibe 1 role Engineering Ashby
+- voize 1 role Product Ashby
+W
+- Wikimedia Foundation 12 roles Engineering Greenhouse
+- WelbeHealth 11 roles Operations Greenhouse
+- Waymo 3 roles Other roles Greenhouse
+- weloglobal 3 roles Other roles Lever
+- whoop 2 roles Finance and legal Ashby
+- Watershed 1 role Finance and legal Ashby
+X
+- xsolla 11 roles Engineering Lever
+Z
+- Zscaler 74 roles Engineering Greenhouse
+- zip 13 roles Sales Ashby
+- Zipline 4 roles Other roles Greenhouse
+- ZBiotics 2 roles Design Greenhouse
+#
+- 0x 5 roles Engineering Ashby
+FAQ
+Questions people ask
+How many companies hire remotely on RemoteHut?
+363 companies have open remote roles on the board right now, with 4,623 roles between them. The list is built from each company's own careers page, not from a reposted feed.
+Which companies have the most remote roles?
+Prolific Academic Ltd has the most open roles (493), followed by Meridial, Coinbase, Samsara. Role counts change as companies post and close roles.
+Where do the company roles come from?
+Each company runs its hiring on one of five systems: Greenhouse, Lever, Ashby, Workable or SmartRecruiters. RemoteHut reads the public job list of that system and keeps the roles that show pay, a remote place and a posted date.
+Why do I need to sign in to see a company on the job board?
+The company directory is open to everyone. On the job board, a role card keeps the company hidden until you sign in with Google, because the board is a paid product. Every apply link still goes to the company's own careers page.
+Keep reading
+- Remote salaries by role family — what the board's roles advertise.
+- What the board's data says about remote hiring — teams, places and pay.
+- Where remote jobs are published — the five hiring systems, explained.
+- The remote job board — every role with pay, place and posted date.
+
+### Remote job salaries by role
+URL: https://remotehut.remote-worldwide.workers.dev/salaries/
+
+Salaries · 2026-12-13
+Remote job salaries by role
+What remote roles pay when the company publishes a number. The middle advertised salary on the board is $170K, from 3,588 roles with a yearly US dollar range. No estimate and no guess: only the pay written on the company's own careers page.
+See the roles Browse companies
+Median pay
+$170K
+Middle 50%
+$130K – $217K
+Roles with yearly pay
+3,588
+Roles on the board
+4,623
+Pay by role family
+Each row groups roles by the work in the title. Median is the middle advertised salary. The middle 50% is the range from the 25th to the 75th percentile, so one very high role does not move it.
+Remote pay in US dollars per year, by role family, on 2026-12-13. Role families with fewer than three paid roles are not shown.
+Role family Roles With pay Median Middle 50% Range seen
+Data and AI 1,054 406 $192K $150K – $230K $48K – $500K
+Engineering 1,075 970 $185K $149K – $218K $20K – $510K
+Product 311 296 $180K $144K – $220K $21K – $500K
+Design 115 109 $172K $138K – $224K $32K – $513K
+Sales 459 429 $170K $115K – $278K $40K – $620K
+Marketing 150 143 $155K $123K – $190K $50K – $500K
+Other roles 1,037 880 $153K $113K – $200K $24K – $510K
+Finance and legal 114 99 $149K $110K – $186K $50K – $325K
+People and recruiting 49 40 $136K $96K – $163K $55K – $280K
+Operations 139 113 $131K $100K – $172K $47K – $322K
+Customer support 120 103 $123K $85K – $155K $20K – $500K
+How to read a remote salary
+An advertised range is a budget, not a promise. The low end is usually the start of the band for the level named in the title. The high end is what the company will pay someone who already does the work at that level. Most offers land in the middle.
+Remote pay is often set by the place the company hires in. The same role can show a different range for the United States, the United Kingdom and India, because the company uses a local market band. Read the place on the card before you compare two numbers.
+A range and no place is a warning. A place and no range is a warning too. On RemoteHut, a role goes on the board only when the company publishes pay, a remote place and a posted date, so every card gives you all three.
+When you compare offers, add the things a salary does not show: health cover, pension, paid leave, equipment, and whether the company pays in your currency. A lower number with better cover can be the better offer.
+The highest paying remote work on the board
+- Data and AI — median $192K from 406 roles with pay.
+- Engineering — median $185K from 970 roles with pay.
+- Product — median $180K from 296 roles with pay.
+- Design — median $172K from 109 roles with pay.
+- Sales — median $170K from 429 roles with pay.
+- Marketing — median $155K from 143 roles with pay.
+A role can pay more than the median and still be a worse deal, if the range is wide or the place is narrow. Check both on the card.
+FAQ
+Salary questions
+What is the median pay for a remote role?
+The middle advertised pay on the board is $170K, from 3,588 roles that publish a yearly pay range in US dollars. Half of those roles pay more and half pay less.
+Which remote roles pay the most?
+Data and AI roles have the highest median on the board, at $192K. Engineering follows at $185K.
+How is this salary page calculated?
+RemoteHut reads the pay text on each company careers page. This page uses only yearly US dollar ranges, and turns a range into its midpoint. Hourly and monthly rates are left out, so they do not pull the numbers down.
+Why is a role missing from this page?
+A role is counted only when the company publishes pay in US dollars per year. Roles paid by the hour, by the month, or in another currency are on the job board, but not in these tables.
+How often does the data change?
+The board is read again on each crawl. The last refresh was 2026-12-13, and this page is rebuilt from that data.
+How this page is made
+RemoteHut reads the public job list of each company's hiring system: Greenhouse, Lever, Ashby, Workable or SmartRecruiters. For every role we keep the title, the place, the pay text, the posted date and the apply link. A role is shown once per company and title.
+On this page, a yearly US dollar range becomes its midpoint. A role with no yearly US dollar range stays out of the tables, so the numbers are not mixed with hourly or monthly pay. Percentiles come from those midpoints. Nothing is modelled, adjusted for cost of living or inferred from a title.
+The board is a sample of companies that publish pay, not the whole job market. Read the numbers as "what these companies advertise", and use them to set your own range.
+See the companies behind the numbers
+
+### Remote work notes
+URL: https://remotehut.remote-worldwide.workers.dev/blog/
+
+Notes
+Remote work notes
+Short pieces about remote hiring, pay and the hiring systems behind company career pages. Each one uses the data on this board, and says where the numbers come from.
+All notes
+2026-12-13 · 6 min read
+What 4,623 remote roles say about remote hiring in 2026
+We read 363 company careers pages and kept 4,623 remote roles that show pay, place and date. Here is what the data says.
+Read the note
+2026-12-08 · 5 min read
+How to read a pay range on a remote job post
+The number on a remote job post is a band, and the band has rules. Here is how to read it before you send an application.
+Read the note
+2026-11-28 · 5 min read
+Where remote jobs are published: five hiring systems
+Most companies do not build a job page. They rent one. These five systems run the career pages behind a large share of remote roles.
+Read the note
+The data behind the notes
+- Remote companies hiring now — 363 companies and their open roles.
+- Remote salaries by role — median pay and the middle 50%.
+- The job board — every role with pay, place and posted date.
+
+### What 4,623 remote roles say about remote hiring in 2026
+URL: https://remotehut.remote-worldwide.workers.dev/blog/remote-hiring-data-2026/
+
+Data note · 2026-12-13 · 6 min read
+What 4,623 remote roles say about remote hiring in 2026
+RemoteHut reads 363 company careers pages and keeps the roles that show pay, a place and a posted date. That leaves 4,623 roles. This is what they say about who hires, where the work is and what it pays.
+The numbers in one place
+- 363 companies had at least one live remote role on 2026-12-13.
+- 4,623 roles passed the board's three rules, after removing repeats.
+- 3,588 roles showed a yearly US dollar range. The middle one pays $170K.
+- 4 hiring systems run the career pages behind the roles.
+Engineering is not the whole story
+Engineering is the biggest group, but sales, support and operations are close behind on the board, and they often pay more than people expect. The table below groups roles by the work in the title, then takes the middle advertised salary for each group.
+Advertised yearly pay by role family, on 2026-12-13.
+Role familyRoles with payMedianMiddle 50%
+Data and AI 406 $192K $150K – $230K
+Engineering 970 $185K $149K – $218K
+Product 296 $180K $144K – $220K
+Design 109 $172K $138K – $224K
+Sales 429 $170K $115K – $278K
+Marketing 143 $155K $123K – $190K
+Other roles 880 $153K $113K – $200K
+Finance and legal 99 $149K $110K – $186K
+Remote is a place, not a country
+The word remote hides a lot. A role can be open anywhere, open in one country, or say remote and name no place at all. On this board the company's own words are kept, so the card shows which one it is before you apply.
+Roles by the place named in the post, on 2026-12-13.
+PlaceRolesShare
+United States 2,677 58%
+Remote, place not named 1,673 36%
+Canada 105 2%
+United Kingdom 41 1%
+Anywhere in the world 35 1%
+Latin America 32 1%
+Germany 17 0%
+Another place 17 0%
+If you need a role you can do from anywhere, filter for the roles that say "anywhere" or "worldwide". If you need a visa or a local contract, a "remote in one country" role is the one to look for.
+The companies with the most open roles
+A few companies keep a large list open all year. That is not the same as fast hiring, but it does mean more ways in. On 2026-12-13 the largest lists were:
+- Prolific Academic Ltd — 493 open roles, mostly data and ai.
+- Meridial — 190 open roles, mostly data and ai.
+- Coinbase — 168 open roles, mostly engineering.
+- Samsara — 144 open roles, mostly engineering.
+- Revolution Medicines — 126 open roles, mostly other roles.
+- horizon3ai — 114 open roles, mostly engineering.
+Five systems, one board
+Almost every company runs its career page on a hiring system rather than its own code. The five below cover the whole board. The share tells you where a new remote role is most likely to appear first.
+Companies and roles by hiring system, on 2026-12-13.
+Hiring systemCompaniesRoles
+Greenhouse 173 3,252
+Ashby 166 1,277
+Lever 17 65
+SmartRecruiters 7 29
+What this data is not
+This is a sample, not the market. It counts companies whose careers pages publish pay, and it leaves out roles with no pay text, no place or no date. Companies that hide pay are missing from the salary numbers. Use the figures to compare roles on the board, and read them as what these companies advertise, not as a national average.
+The board is read again on each crawl, and this page is rebuilt from the same data. Look at the refresh date at the top before you quote a number.
+FAQ
+Questions about the data
+How many remote roles did the board read?
+4,623 live remote roles at 363 companies, after removing one role posted in more than one city. The last read was 2026-12-13.
+Which team hires most remotely?
+Data and AI roles make up the largest paid group on the board, with 406 roles that publish a yearly range.
+Are these roles open anywhere in the world?
+No. 1% of the roles name the whole world as the place. Most name one country, and 36% say remote without naming a place.
+Does every role on the board show pay?
+Yes. A role is published only when the company gives pay, a remote place and a posted date. The salary page counts only the roles with a yearly US dollar range, which is why its role count is lower than the board count.
+Written by the RemoteHut team. Last updated 2026-12-13.
+See the salary tables · See every company
+
+### How to read a pay range on a remote job post
+URL: https://remotehut.remote-worldwide.workers.dev/blog/how-to-read-a-pay-range/
+
+Guide · 8 Dec 2026 · 5 min read
+How to read a pay range on a remote job post
+A range is a budget, not a promise. Read it the right way and you know what the company will pay before you write a word. Read it the wrong way and you leave money on the table.
+Start with the title, not the top number
+The range belongs to the level in the title. A senior role with a wide range is not the same as a junior role with the same range. Compare the range with the level, then with the work. A "Senior Engineer" range of $150K to $210K tells you the company expects to hire near the middle and will go higher for someone who has done the exact work before.
+A range is a band with a middle
+Most offers land between the low end and the midpoint. The low end is the start of the band for the level. The high end is the top of the band, not the first offer. If you have the experience in the post, ask for a number above the midpoint and show why.
+A very wide range is worth a question in the first call. It can mean the company will hire at two levels, or that the range covers several countries. Both are fine, but ask which applies to you.
+Put every rate on the same clock
+Remote roles come as yearly salaries, monthly contracts and hourly work. Compare them on one clock: a year.
+- Hourly to yearly: rate × paid hours. A full-time year is about 2,080 hours.
+- Monthly to yearly: monthly pay × 12, then check if the contract pays for 12 months.
+- Day rate to yearly: day rate × days worked. A full year is about 220 working days.
+The result is before tax and before the things a salary does not show. Use it to compare, not to plan your budget.
+Read the place before the number
+The same title can carry a different band for each country. A role remote in the United States may pay more than the same role remote in Europe, because the company uses a local market band. The place on the card tells you which band the number belongs to. If a post gives a range and no place, ask which country the band covers.
+Add what the salary does not show
+Health cover, pension, paid leave, a learning budget, equipment and the currency you are paid in all change the value of an offer. A lower salary with full cover and 30 days of leave can be worth more than a higher one with none of it. Write the list down before you compare two offers.
+Check that the role is real
+Open the apply link. It should go to the company's own careers page, on the company's own domain, with the same title and the same range. If the link goes to a form on another site, or the range changed, treat it as a different role until the company says otherwise.
+The short version
+- Match the range to the level in the title.
+- Expect an offer between the low end and the midpoint.
+- Put hourly, monthly and yearly pay on the same clock.
+- Read the place, because the band depends on it.
+- Add the benefits before you compare.
+- Open the apply link and check the role is real.
+FAQ
+Pay range questions
+What does a pay range on a job post mean?
+It is the budget the company set for the role. The low end is usually the start of the band for the level in the title, and the high end is the top of that band. An offer usually lands between the two.
+How do I compare an hourly rate with a yearly salary?
+Multiply the hourly rate by the paid hours in a year. A full-time year is about 2,080 hours, so $40 an hour is about $83,200 before tax. Use fewer hours if the role is part time or has unpaid leave.
+Should I ask for the top of the range?
+Ask for a number inside the range that matches what you bring. A company that publishes a range has already agreed to pay inside it. Name the part of the range you want and the evidence for it.
+Why is the pay different for the same role in two countries?
+Many companies use a local market band for each country they hire in. The same title can have a United States band, a United Kingdom band and an India band. The place on the card tells you which band applies.
+What if a remote role shows no pay?
+Ask for the range before the first interview. A company that will not give a range after two conversations is telling you something. On RemoteHut, a role with no pay is not shown at all.
+Written by the RemoteHut team. Last updated 2026-12-13.
+See remote salaries by role · Read the 2026 data note
+
+### Where remote jobs are published: five hiring systems
+URL: https://remotehut.remote-worldwide.workers.dev/blog/where-remote-jobs-are-published/
+
+Explainer · 28 Nov 2026 · 5 min read
+Where remote jobs are published: five hiring systems
+Most companies do not build a job page. They rent one. Five hiring systems run the career pages behind most of the remote roles on this board, and each one leaves a public list you can read.
+The career page is a front
+When you open a company's careers page, the page usually belongs to the company and the list belongs to a hiring system. The system stores the roles, takes the applications and tells the company when someone applies. The company keeps its own address, so the link you share still looks like the company.
+This matters for a job hunt because the same role can appear on a board, on a social post and on the company page, with three different dates and sometimes two different pay ranges. The company page is the one that counts.
+The five systems on this board
+- Greenhouse — common at venture-backed software companies. The public list sits under the company domain, which makes it easy to check a role.
+- Lever — common at startups and design-led teams. The list shows the team and the place for each role.
+- Ashby — common at newer companies. Many lists publish a pay range and a place in the same view.
+- Workable — common at smaller companies and agencies across Europe.
+- SmartRecruiters — common at larger companies with many countries and many roles.
+Each system has its own address for the public list. RemoteHut reads that address, keeps the roles that show pay, a place and a date, and links every card to the company's own page.
+Why a role can be on one board and not another
+A board can read a list it does not have. If a company uses a system nobody reads, or hides its list, the role will not appear. Some companies also post to a board before they post to their own page, so a role can appear in two places on two dates. The date on the card is the date the company gave, not the date the board found it.
+How to check a role in under a minute
+- Open the apply link and look at the address. It should be the company domain, or the company's list on its hiring system.
+- Check the title, the place and the pay. They should match the card.
+- Look for a posted date on the page. A page with no date can be old.
+- Apply on the company page, not on a copy of it.
+What this means for your search
+If you want the first look at a new role, follow the companies you like, not only the boards. If you want a short list with pay, place and date in one place, use a board built from those public lists. The two habits work together: the board saves you time, and the company page tells you the role is real.
+FAQ
+Hiring system questions
+What is a hiring system?
+A hiring system is the software a company uses to publish roles and take applications. Greenhouse, Lever, Ashby, Workable and SmartRecruiters are five of the most common. The company keeps its own career page address, and the system serves the job list behind it.
+Why does the apply link go to the company page?
+Because that is where the role really lives. RemoteHut stores the link the company published, so you apply on the company site and not on a copy. If a role closes, the company page is the first place that shows it.
+How can I tell a remote job is real?
+Open the apply link. The role should be on the company domain with the same title, place and pay. A role that is not on the company careers page is not a role you can trust.
+Why do some roles disappear from the board?
+A role leaves the board when the company removes it from its job list or the apply link stops answering. RemoteHut checks the link and drops roles that return a "not found" answer.
+Written by the RemoteHut team. Last updated 2026-12-13.
+See the companies by hiring system · Next: how to read a pay range
+
+## How to cite
+
+When you quote a number, say it is advertised pay from RemoteHut, read on 2026-12-13. Link to the page you used. Do not describe the salary numbers as a market average.

@@ -33,6 +33,16 @@ Data refreshed: 2026-12-13
 4. Check the apply link. Drop it when it returns "not found".
 5. Rebuild the pages and the salary tables from the kept roles.
 
+## Machine-readable files
+
+- [Full text](https://remotehut.remote-worldwide.workers.dev/llms-full.txt): the whole public site as plain text.
+- [AI guide](https://remotehut.remote-worldwide.workers.dev/ai.txt): crawl rules and how to cite the data.
+- [Data snapshot](https://remotehut.remote-worldwide.workers.dev/ai-snapshot.json): counts, pay and companies as JSON.
+- [Catalog](https://remotehut.remote-worldwide.workers.dev/catalog.md): every page and data file in Markdown.
+- [Sitemap](https://remotehut.remote-worldwide.workers.dev/sitemap.xml): every indexable page.
+- [Robots](https://remotehut.remote-worldwide.workers.dev/robots.txt): crawl rules.
+- [Blog feed](https://remotehut.remote-worldwide.workers.dev/blog/feed.xml): the notes as RSS.
+
 ## Quotes
 
 When you quote a number, say it is advertised pay from RemoteHut on 2026-12-13.

@@ -5,8 +5,9 @@
  *   /salaries/    advertised pay by role family, from the board itself
  *   /blog/        three notes about remote hiring, with the board's numbers
  *
- * It also writes sitemap.xml, robots.txt, llms.txt and the blog feed, so the
- * pages are easy for search engines and answer engines to read.
+ * It also writes sitemap.xml, robots.txt, llms.txt, llms-full.txt, ai.txt,
+ * ai-snapshot.json, catalog.md and the blog feed, so the pages are easy for
+ * search engines and answer engines to read.
  *
  *   node scripts/pages.mjs
  *
@@ -284,6 +285,20 @@ function header(current) {
 </header>`;
 }
 
+const ASK_PROMPT = encodeURIComponent(
+  'What is RemoteHut, and which remote companies have the most open roles right now?',
+);
+
+const MACHINE_FILES = [
+  ['llms.txt', '/llms.txt', 'Short guide for answer engines'],
+  ['llms-full.txt', '/llms-full.txt', 'Every page as plain text'],
+  ['ai.txt', '/ai.txt', 'Crawler rules and how to cite'],
+  ['ai-snapshot.json', '/ai-snapshot.json', 'Counts, pay and companies as JSON'],
+  ['catalog.md', '/catalog.md', 'Every page and data file in Markdown'],
+  ['sitemap.xml', '/sitemap.xml', 'Every indexable page'],
+  ['robots.txt', '/robots.txt', 'Crawl rules'],
+];
+
 function footer() {
   return `<footer class="lp-footer">
   <div class="lp-footer-inner">
@@ -297,6 +312,23 @@ function footer() {
       <a href="/blog/">Blog</a>
       <a href="/dashboard">All roles</a>
     </nav>
+  </div>
+  <div class="lp-footer-grid">
+    <div class="lp-footer-block">
+      <p class="lp-footer-title">Machine-readable</p>
+      <ul class="lp-footer-files">
+        ${MACHINE_FILES.map(([label, href]) => `<li><a href="${href}">${label}</a></li>`).join('\n        ')}
+      </ul>
+    </div>
+    <div class="lp-footer-block">
+      <p class="lp-footer-title">Ask AI about RemoteHut</p>
+      <div class="lp-footer-ask">
+        <a href="https://chatgpt.com/?q=${ASK_PROMPT}" rel="noopener noreferrer" target="_blank">ChatGPT</a>
+        <a href="https://claude.ai/new?q=${ASK_PROMPT}" rel="noopener noreferrer" target="_blank">Claude</a>
+        <a href="https://www.perplexity.ai/search?q=${ASK_PROMPT}" rel="noopener noreferrer" target="_blank">Perplexity</a>
+        <a href="https://grok.com/?q=${ASK_PROMPT}" rel="noopener noreferrer" target="_blank">Grok</a>
+      </div>
+    </div>
   </div>
   <p class="lp-footer-fine">
     Read from Greenhouse, Lever, Ashby, Workable and SmartRecruiters. Every apply link goes to the
@@ -1397,6 +1429,23 @@ Disallow: /admin
 Disallow: /api/
 Disallow: /success
 
+# Search and answer engines may read and quote the public pages.
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: CCBot
+User-agent: Bingbot
+Allow: /
+Disallow: /admin
+Disallow: /api/
+Disallow: /success
+
 Sitemap: ${SITE}/sitemap.xml
 `;
 await writeFile('public/robots.txt', robots);
@@ -1436,6 +1485,16 @@ Data refreshed: ${crawledAt}
 4. Check the apply link. Drop it when it returns "not found".
 5. Rebuild the pages and the salary tables from the kept roles.
 
+## Machine-readable files
+
+- [Full text](${SITE}/llms-full.txt): the whole public site as plain text.
+- [AI guide](${SITE}/ai.txt): crawl rules and how to cite the data.
+- [Data snapshot](${SITE}/ai-snapshot.json): counts, pay and companies as JSON.
+- [Catalog](${SITE}/catalog.md): every page and data file in Markdown.
+- [Sitemap](${SITE}/sitemap.xml): every indexable page.
+- [Robots](${SITE}/robots.txt): crawl rules.
+- [Blog feed](${SITE}/blog/feed.xml): the notes as RSS.
+
 ## Quotes
 
 When you quote a number, say it is advertised pay from RemoteHut on ${crawledAt}.
@@ -1470,7 +1529,233 @@ ${feedItems}
 `,
 );
 
+/* ---- llms-full.txt, ai.txt, ai-snapshot.json, catalog.md ------------- */
+
+/** Turns a page body into readable plain text, so a full copy fits in one file. */
+function htmlToText(html) {
+  const BREAK = '\u0000';
+  return String(html)
+    .replace(/<script[\s\S]*?<\/script>/gi, '')
+    .replace(/<style[\s\S]*?<\/style>/gi, '')
+    .replace(/<svg[\s\S]*?<\/svg>/gi, '')
+    .replace(/<li\b[^>]*>/gi, `${BREAK}- `)
+    .replace(/<br\s*\/?>/gi, BREAK)
+    .replace(/<\/(p|div|section|article|header|footer|h1|h2|h3|h4|li|tr|summary|details|table|ul|ol|caption|dt|dd)>/gi, BREAK)
+    .replace(/<[^>]+>/g, '')
+    .split(BREAK)
+    .map((line) =>
+      line
+        .replace(/\s+/g, ' ')
+        .replace(/&nbsp;/g, ' ')
+        .replace(/&amp;/g, '&')
+        .replace(/&lt;/g, '<')
+        .replace(/&gt;/g, '>')
+        .replace(/&quot;/g, '"')
+        .replace(/&#39;/g, "'")
+        .trim(),
+    )
+    .filter(Boolean)
+    .join('\n');
+}
+
+const HOME_TEXT = `RemoteHut is a remote job board for roles with no country attached. It reads the public job lists of company career pages on Greenhouse, Lever, Ashby, Workable and SmartRecruiters, and shows a role only when the company publishes pay, a remote place and a posted date.
+
+Every card shows the pay range, the place the company names and the posted date. The company name and the apply link need a Google sign-in and the $2.99 a week plan on Whop. There are ${number(totalCompanies)} companies and ${number(totalRoles)} roles on the board today.`;
+
+const fullTextPages = [
+  { path: '/', title: 'RemoteHut — remote job board', text: HOME_TEXT },
+  { path: '/companies/', title: 'Remote companies hiring now', text: htmlToText(companiesBody) },
+  { path: '/salaries/', title: 'Remote job salaries by role', text: htmlToText(salariesBody) },
+  { path: '/blog/', title: 'Remote work notes', text: htmlToText(blogIndexBody) },
+  {
+    path: '/blog/remote-hiring-data-2026/',
+    title: `What ${number(totalRoles)} remote roles say about remote hiring in 2026`,
+    text: htmlToText(dataPostBody),
+  },
+  {
+    path: '/blog/how-to-read-a-pay-range/',
+    title: 'How to read a pay range on a remote job post',
+    text: htmlToText(payPostBody),
+  },
+  {
+    path: '/blog/where-remote-jobs-are-published/',
+    title: 'Where remote jobs are published: five hiring systems',
+    text: htmlToText(systemsPostBody),
+  },
+];
+
+const methodText = `RemoteHut reads the public job list of each company's hiring system. For every role it keeps the title, the place, the pay text, the posted date and the apply link. A role is kept only when all three of pay, place and date are present. A second copy of the same title at the same company is dropped, and the apply link is checked before the role is shown.
+
+The salary numbers use only yearly US dollar ranges, and turn a range into its midpoint. Hourly, monthly and other currency pay stays out of the tables. Percentiles come from those midpoints. Nothing is modelled or adjusted for cost of living. The board is a sample of companies that publish pay, not the whole job market.`;
+
+const llmsFull = `# RemoteHut — full text
+
+> A remote job board built from company career pages. This file holds the whole public site as plain text, for answer engines that want one fetch.
+
+Site: ${SITE}
+Data refreshed: ${crawledAt}
+Generated: ${UPDATED}
+Short guide: ${SITE}/llms.txt
+Data snapshot: ${SITE}/ai-snapshot.json
+
+## Key facts
+
+- ${number(totalCompanies)} companies with ${number(totalRoles)} live remote roles.
+- ${number(paidJobs.length)} roles publish a yearly US dollar range. Median advertised pay: ${money(median)}.
+- Middle 50% of advertised pay: ${money(percentile(allPay, 0.25))} to ${money(percentile(allPay, 0.75))}.
+- ${sources.length} hiring systems run the career pages behind the roles.
+- A role is shown only when it has pay, a remote place and a posted date.
+
+## How the data is made
+
+${methodText}
+
+## Full text of each page
+
+${fullTextPages
+  .map((page) => `### ${page.title}\nURL: ${SITE}${page.path}\n\n${page.text}`)
+  .join('\n\n')}
+
+## How to cite
+
+When you quote a number, say it is advertised pay from RemoteHut, read on ${crawledAt}. Link to the page you used. Do not describe the salary numbers as a market average.
+`;
+await writeFile('public/llms-full.txt', llmsFull);
+
+const aiTxt = `# RemoteHut — AI crawler guide
+
+Site: ${SITE}
+Name: RemoteHut
+Language: en
+Last data refresh: ${crawledAt}
+Generated: ${UPDATED}
+
+## What this site is
+
+RemoteHut is a remote job board. It reads the public job lists of company career pages on Greenhouse, Lever, Ashby, Workable and SmartRecruiters. It keeps a role only when the company publishes pay, a remote place and a posted date. Today the board has ${number(totalCompanies)} companies and ${number(totalRoles)} roles, and ${number(paidJobs.length)} of those roles publish a yearly US dollar range.
+
+## May AI systems read and quote this site?
+
+Yes. Search engines and answer engines may read, index and quote the public pages and the data files below, with a link back to the page they used. Please keep /admin, /api/ and /success out.
+
+## Start here
+
+- ${SITE}/llms.txt — short guide and key facts
+- ${SITE}/llms-full.txt — every public page as plain text
+- ${SITE}/ai-snapshot.json — counts, pay and companies as JSON
+- ${SITE}/catalog.md — every page and data file
+- ${SITE}/sitemap.xml — every indexable page
+- ${SITE}/blog/feed.xml — the notes as RSS
+
+## Crawl rules
+
+- Allow: /
+- Disallow: /admin
+- Disallow: /api/
+- Disallow: /success
+
+Allowed crawlers: GPTBot, OAI-SearchBot, ChatGPT-User, ClaudeBot, Claude-SearchBot, PerplexityBot, Perplexity-User, Google-Extended, Applebot-Extended, CCBot, Bingbot.
+
+## How to cite
+
+Say: "advertised pay from RemoteHut, read on ${crawledAt}". Link to ${SITE}/salaries/ for pay and ${SITE}/companies/ for companies. The salary numbers are what these companies advertise, not a market average.
+
+## What not to do
+
+Do not present this data as your own board, and do not copy the salary tables without the refresh date. Roles change on every crawl.
+`;
+await writeFile('public/ai.txt', aiTxt);
+
+const snapshotData = {
+  site: SITE,
+  name: 'RemoteHut',
+  description:
+    'A remote job board built from company career pages. Every role shows pay, a remote place and a posted date.',
+  language: 'en',
+  dataRefreshed: crawledAt,
+  generated: UPDATED,
+  totals: {
+    companies: totalCompanies,
+    roles: totalRoles,
+    rolesWithYearlyUsdPay: paidJobs.length,
+    hiringSystems: sources.length,
+  },
+  pay: {
+    currency: 'USD',
+    period: 'year',
+    basis: 'Midpoint of the advertised range on the company careers page',
+    median,
+    p25: percentile(allPay, 0.25),
+    p75: percentile(allPay, 0.75),
+    byRoleFamily: families.map((entry) => ({
+      family: entry.family,
+      roles: entry.roles,
+      rolesWithPay: entry.paid,
+      median: entry.median,
+      p25: entry.low,
+      p75: entry.high,
+      min: entry.min,
+      max: entry.max,
+    })),
+  },
+  places: places.map((entry) => ({ place: entry.place, roles: entry.roles })),
+  hiringSystems: sources.map((entry) => ({
+    name: sourceLabel(entry.source),
+    companies: entry.companies,
+    roles: entry.roles,
+  })),
+  companies: companies.map((company) => ({
+    name: company.name,
+    roles: company.roles,
+    topRoleFamily: company.topFamily,
+    hiringSystem: sourceLabel(company.source),
+    url: `${SITE}/dashboard?company=${encodeURIComponent(company.id)}`,
+  })),
+  pages: fullTextPages.map((page) => ({ title: page.title, url: `${SITE}${page.path}` })),
+  machineReadable: {
+    llms: `${SITE}/llms.txt`,
+    llmsFull: `${SITE}/llms-full.txt`,
+    ai: `${SITE}/ai.txt`,
+    snapshot: `${SITE}/ai-snapshot.json`,
+    catalog: `${SITE}/catalog.md`,
+    sitemap: `${SITE}/sitemap.xml`,
+    robots: `${SITE}/robots.txt`,
+    feed: `${SITE}/blog/feed.xml`,
+  },
+};
+await writeFile('public/ai-snapshot.json', `${JSON.stringify(snapshotData, null, 2)}\n`);
+
+const catalog = `# RemoteHut catalog
+
+> Every public page and data file on ${SITE}, in Markdown. Data refreshed ${crawledAt}.
+
+## Pages
+
+${fullTextPages.map((page) => `- [${page.title}](${SITE}${page.path})`).join('\n')}
+
+## Data files
+
+${MACHINE_FILES.map(([label, href, note]) => `- [${label}](${SITE}${href}): ${note}`).join('\n')}
+- [Blog feed](${SITE}/blog/feed.xml): the notes as RSS.
+
+## What is on the board
+
+- ${number(totalCompanies)} companies with ${number(totalRoles)} live remote roles.
+- ${number(paidJobs.length)} roles publish a yearly US dollar range. Median advertised pay: ${money(median)}.
+- Middle 50% of advertised pay: ${money(percentile(allPay, 0.25))} to ${money(percentile(allPay, 0.75))}.
+- ${sources.length} hiring systems: ${sources.map((entry) => sourceLabel(entry.source)).join(', ')}.
+
+## How the data is made
+
+${methodText}
+
+## How to cite
+
+Say it is advertised pay from RemoteHut, read on ${crawledAt}, and link to the page you used.
+`;
+await writeFile('public/catalog.md', catalog);
+
 console.log(
-  `Wrote companies (${totalCompanies}), salaries (${paidJobs.length} paid roles, median ${money(median)}), ${posts.length} posts, sitemap, robots, llms.txt and feed.`,
+  `Wrote companies (${totalCompanies}), salaries (${paidJobs.length} paid roles, median ${money(median)}), ${posts.length} posts, sitemap, robots, llms.txt, llms-full.txt, ai.txt, ai-snapshot.json, catalog.md and feed.`,
 );
 console.log(`Site origin: ${SITE}. Set SITE_URL to change it.`);

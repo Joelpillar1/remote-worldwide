@@ -1,0 +1,41 @@
+# RemoteHut — AI crawler guide
+
+Site: https://remotehut.remote-worldwide.workers.dev
+Name: RemoteHut
+Language: en
+Last data refresh: 2026-12-13
+Generated: 2026-12-13
+
+## What this site is
+
+RemoteHut is a remote job board. It reads the public job lists of company career pages on Greenhouse, Lever, Ashby, Workable and SmartRecruiters. It keeps a role only when the company publishes pay, a remote place and a posted date. Today the board has 363 companies and 4,623 roles, and 3,588 of those roles publish a yearly US dollar range.
+
+## May AI systems read and quote this site?
+
+Yes. Search engines and answer engines may read, index and quote the public pages and the data files below, with a link back to the page they used. Please keep /admin, /api/ and /success out.
+
+## Start here
+
+- https://remotehut.remote-worldwide.workers.dev/llms.txt — short guide and key facts
+- https://remotehut.remote-worldwide.workers.dev/llms-full.txt — every public page as plain text
+- https://remotehut.remote-worldwide.workers.dev/ai-snapshot.json — counts, pay and companies as JSON
+- https://remotehut.remote-worldwide.workers.dev/catalog.md — every page and data file
+- https://remotehut.remote-worldwide.workers.dev/sitemap.xml — every indexable page
+- https://remotehut.remote-worldwide.workers.dev/blog/feed.xml — the notes as RSS
+
+## Crawl rules
+
+- Allow: /
+- Disallow: /admin
+- Disallow: /api/
+- Disallow: /success
+
+Allowed crawlers: GPTBot, OAI-SearchBot, ChatGPT-User, ClaudeBot, Claude-SearchBot, PerplexityBot, Perplexity-User, Google-Extended, Applebot-Extended, CCBot, Bingbot.
+
+## How to cite
+
+Say: "advertised pay from RemoteHut, read on 2026-12-13". Link to https://remotehut.remote-worldwide.workers.dev/salaries/ for pay and https://remotehut.remote-worldwide.workers.dev/companies/ for companies. The salary numbers are what these companies advertise, not a market average.
+
+## What not to do
+
+Do not present this data as your own board, and do not copy the salary tables without the refresh date. Roles change on every crawl.
