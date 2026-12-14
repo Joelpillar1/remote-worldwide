@@ -1,8 +1,7 @@
 # RemoteHut
 
-> RemoteHut is a remote job board. It reads the public job lists of company career pages
-> (Greenhouse, Lever, Ashby, Workable and SmartRecruiters) and keeps roles that show pay, a remote
-> place and a posted date.
+> RemoteHut is a remote job board. It reads the public job lists on company career pages and keeps
+> roles that show pay, a remote place and a posted date.
 
 Site: https://remotehut.remote-worldwide.workers.dev
 Data refreshed: 2026-12-13
@@ -20,10 +19,10 @@ Data refreshed: 2026-12-13
 - [Job board](https://remotehut.remote-worldwide.workers.dev/dashboard): every role, with the company shown after Google sign-in.
 - [Companies](https://remotehut.remote-worldwide.workers.dev/companies/): all companies with open roles and their role counts.
 - [Salaries](https://remotehut.remote-worldwide.workers.dev/salaries/): advertised pay by role family, with medians and quartiles.
-- [Blog](https://remotehut.remote-worldwide.workers.dev/blog/): notes on remote hiring, pay and hiring systems.
+- [Blog](https://remotehut.remote-worldwide.workers.dev/blog/): notes on remote hiring, pay and company career pages.
 - [Remote hiring data, 2026](https://remotehut.remote-worldwide.workers.dev/blog/remote-hiring-data-2026/): the board's numbers in one place.
 - [How to read a pay range](https://remotehut.remote-worldwide.workers.dev/blog/how-to-read-a-pay-range/): a guide to pay bands.
-- [Where remote jobs are published](https://remotehut.remote-worldwide.workers.dev/blog/where-remote-jobs-are-published/): the five systems.
+- [Where remote jobs are published](https://remotehut.remote-worldwide.workers.dev/blog/where-remote-jobs-are-published/): read the company page, not a copy.
 
 ## How the data is made
 

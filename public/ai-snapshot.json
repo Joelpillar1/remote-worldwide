@@ -4,12 +4,12 @@
   "description": "A remote job board built from company career pages. Every role shows pay, a remote place and a posted date.",
   "language": "en",
   "dataRefreshed": "2026-12-13",
-  "generated": "2026-12-13",
+  "generated": "2026-12-14",
   "totals": {
     "companies": 363,
     "roles": 4623,
     "rolesWithYearlyUsdPay": 3588,
-    "hiringSystems": 4
+    "places": 11
   },
   "pay": {
     "currency": "USD",
@@ -177,2568 +177,2183 @@
       "roles": 4
     }
   ],
-  "hiringSystems": [
-    {
-      "name": "Greenhouse",
-      "companies": 173,
-      "roles": 3252
-    },
-    {
-      "name": "Ashby",
-      "companies": 166,
-      "roles": 1277
-    },
-    {
-      "name": "Lever",
-      "companies": 17,
-      "roles": 65
-    },
-    {
-      "name": "SmartRecruiters",
-      "companies": 7,
-      "roles": 29
-    }
-  ],
   "companies": [
     {
       "name": "Prolific Academic Ltd",
       "roles": 493,
       "topRoleFamily": "Data and AI",
-      "hiringSystem": "Greenhouse",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=prolificacademicltd"
     },
     {
       "name": "Meridial",
       "roles": 190,
       "topRoleFamily": "Data and AI",
-      "hiringSystem": "Greenhouse",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=agency"
     },
     {
       "name": "Coinbase",
       "roles": 168,
       "topRoleFamily": "Engineering",
-      "hiringSystem": "Greenhouse",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=coinbase"
     },
     {
       "name": "Samsara",
       "roles": 144,
       "topRoleFamily": "Engineering",
-      "hiringSystem": "Greenhouse",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=samsara"
     },
     {
       "name": "Revolution Medicines",
       "roles": 126,
       "topRoleFamily": "Other roles",
-      "hiringSystem": "Greenhouse",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=revolutionmedicines"
     },
     {
       "name": "horizon3ai",
       "roles": 114,
       "topRoleFamily": "Engineering",
-      "hiringSystem": "Ashby",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=horizon3ai"
     },
     {
       "name": "GitLab",
       "roles": 105,
       "topRoleFamily": "Engineering",
-      "hiringSystem": "Greenhouse",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=gitlab"
     },
     {
       "name": "Reddit",
       "roles": 94,
       "topRoleFamily": "Engineering",
-      "hiringSystem": "Greenhouse",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=reddit"
     },
     {
       "name": "Affirm",
       "roles": 87,
       "topRoleFamily": "Engineering",
-      "hiringSystem": "Greenhouse",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=affirm"
     },
     {
       "name": "Zscaler",
       "roles": 74,
       "topRoleFamily": "Engineering",
-      "hiringSystem": "Greenhouse",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=zscaler"
     },
     {
       "name": "Instacart",
       "roles": 71,
       "topRoleFamily": "Other roles",
-      "hiringSystem": "Greenhouse",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=instacart"
     },
     {
       "name": "Grafana Labs",
       "roles": 64,
       "topRoleFamily": "Engineering",
-      "hiringSystem": "Greenhouse",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=grafanalabs"
     },
     {
       "name": "Praxis Precision Medicines, Inc.",
       "roles": 60,
       "topRoleFamily": "Other roles",
-      "hiringSystem": "Greenhouse",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=praxisprecisionmedicines"
     },
     {
       "name": "skydio",
       "roles": 54,
       "topRoleFamily": "Other roles",
-      "hiringSystem": "Ashby",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=skydio"
     },
     {
       "name": "Anthropic",
       "roles": 53,
       "topRoleFamily": "Engineering",
-      "hiringSystem": "Greenhouse",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=anthropic"
     },
     {
       "name": "Qualtrics",
       "roles": 49,
       "topRoleFamily": "Sales",
-      "hiringSystem": "Greenhouse",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=qualtrics"
     },
     {
       "name": "ashby",
       "roles": 46,
       "topRoleFamily": "Engineering",
-      "hiringSystem": "Ashby",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=ashby"
     },
     {
       "name": "Motive",
       "roles": 46,
       "topRoleFamily": "Other roles",
-      "hiringSystem": "Greenhouse",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=gomotive"
     },
     {
       "name": "SentinelOne",
       "roles": 46,
       "topRoleFamily": "Engineering",
-      "hiringSystem": "Greenhouse",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=sentinellabs"
     },
     {
       "name": "Databricks",
       "roles": 44,
       "topRoleFamily": "Engineering",
-      "hiringSystem": "Greenhouse",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=databricks"
     },
     {
       "name": "Dropbox",
       "roles": 43,
       "topRoleFamily": "Engineering",
-      "hiringSystem": "Greenhouse",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=dropbox"
     },
     {
       "name": "Everpure",
       "roles": 43,
       "topRoleFamily": "Engineering",
-      "hiringSystem": "Greenhouse",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=purestorage"
     },
     {
       "name": "AlphaSense",
       "roles": 42,
       "topRoleFamily": "Sales",
-      "hiringSystem": "Greenhouse",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=alphasense"
     },
     {
       "name": "hims-and-hers",
       "roles": 41,
       "topRoleFamily": "Engineering",
-      "hiringSystem": "Ashby",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=hims-and-hers"
     },
     {
       "name": "Toast",
       "roles": 40,
       "topRoleFamily": "Engineering",
-      "hiringSystem": "Greenhouse",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=toast"
     },
     {
       "name": "Olsson",
       "roles": 39,
       "topRoleFamily": "Data and AI",
-      "hiringSystem": "Greenhouse",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=olsson"
     },
     {
       "name": "Voyager Technologies, Inc.",
       "roles": 38,
       "topRoleFamily": "Engineering",
-      "hiringSystem": "Greenhouse",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=voyagertechnologiesinc"
     },
     {
       "name": "render",
       "roles": 37,
       "topRoleFamily": "Engineering",
-      "hiringSystem": "Ashby",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=render"
     },
     {
       "name": "DoorDash USA",
       "roles": 36,
       "topRoleFamily": "Other roles",
-      "hiringSystem": "Greenhouse",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=doordashusa"
     },
     {
       "name": "Oklo",
       "roles": 35,
       "topRoleFamily": "Engineering",
-      "hiringSystem": "Greenhouse",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=oklo"
     },
     {
       "name": "Axiom Talent Platform",
       "roles": 33,
       "topRoleFamily": "Other roles",
-      "hiringSystem": "Greenhouse",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=axiomtalentplatform"
     },
     {
       "name": "Human Interest",
       "roles": 31,
       "topRoleFamily": "Other roles",
-      "hiringSystem": "Greenhouse",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=humaninterest"
     },
     {
       "name": "Oscar Health",
       "roles": 31,
       "topRoleFamily": "Other roles",
-      "hiringSystem": "Greenhouse",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=oscar"
     },
     {
       "name": "OpenAI",
       "roles": 30,
       "topRoleFamily": "Data and AI",
-      "hiringSystem": "Ashby",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=openai"
     },
     {
       "name": "anyone-ai",
       "roles": 29,
       "topRoleFamily": "Other roles",
-      "hiringSystem": "Ashby",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=anyone-ai"
     },
     {
       "name": "Glean",
       "roles": 29,
       "topRoleFamily": "Engineering",
-      "hiringSystem": "Greenhouse",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=gleanwork"
     },
     {
       "name": "prompt",
       "roles": 29,
       "topRoleFamily": "Other roles",
-      "hiringSystem": "Ashby",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=prompt"
     },
     {
       "name": "DEPT®",
       "roles": 28,
       "topRoleFamily": "Other roles",
-      "hiringSystem": "Greenhouse",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=dept"
     },
     {
       "name": "Owner",
       "roles": 28,
       "topRoleFamily": "Engineering",
-      "hiringSystem": "Ashby",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=owner"
     },
     {
       "name": "Runway",
       "roles": 28,
       "topRoleFamily": "Data and AI",
-      "hiringSystem": "Ashby",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=runway"
     },
     {
       "name": "CannonDesign",
       "roles": 27,
       "topRoleFamily": "Other roles",
-      "hiringSystem": "Greenhouse",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=cannondesign"
     },
     {
       "name": "fieldguide",
       "roles": 27,
       "topRoleFamily": "Engineering",
-      "hiringSystem": "Ashby",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=fieldguide"
     },
     {
       "name": "Vetcove",
       "roles": 27,
       "topRoleFamily": "Other roles",
-      "hiringSystem": "Ashby",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=vetcove"
     },
     {
       "name": "Deepgram",
       "roles": 26,
       "topRoleFamily": "Data and AI",
-      "hiringSystem": "Ashby",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=deepgram"
     },
     {
       "name": "Teleport",
       "roles": 26,
       "topRoleFamily": "Engineering",
-      "hiringSystem": "Ashby",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=goteleport"
     },
     {
       "name": "clipboard",
       "roles": 24,
       "topRoleFamily": "Other roles",
-      "hiringSystem": "Ashby",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=clipboard"
     },
     {
       "name": "Nebius",
       "roles": 24,
       "topRoleFamily": "Engineering",
-      "hiringSystem": "Greenhouse",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=nebius"
     },
     {
       "name": "onebrief",
       "roles": 24,
       "topRoleFamily": "Other roles",
-      "hiringSystem": "Ashby",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=onebrief"
     },
     {
       "name": "Datadog",
       "roles": 23,
       "topRoleFamily": "Engineering",
-      "hiringSystem": "Greenhouse",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=datadog"
     },
     {
       "name": "ramp",
       "roles": 23,
       "topRoleFamily": "Engineering",
-      "hiringSystem": "Ashby",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=ramp-2"
     },
     {
       "name": "snowflake",
       "roles": 23,
       "topRoleFamily": "Engineering",
-      "hiringSystem": "Ashby",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=snowflake"
     },
     {
       "name": "roboflow",
       "roles": 22,
       "topRoleFamily": "Engineering",
-      "hiringSystem": "Ashby",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=roboflow"
     },
     {
       "name": "Summit Therapeutics",
       "roles": 22,
       "topRoleFamily": "Other roles",
-      "hiringSystem": "Greenhouse",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=summittherapeutics"
     },
     {
       "name": "vanta",
       "roles": 22,
       "topRoleFamily": "Engineering",
-      "hiringSystem": "Ashby",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=vanta"
     },
     {
       "name": "Atticus",
       "roles": 21,
       "topRoleFamily": "Other roles",
-      "hiringSystem": "Ashby",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=atticus"
     },
     {
       "name": "Datavant",
       "roles": 20,
       "topRoleFamily": "Operations",
-      "hiringSystem": "Greenhouse",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=datavant2"
     },
     {
       "name": "Veeam Software",
       "roles": 20,
       "topRoleFamily": "Data and AI",
-      "hiringSystem": "Greenhouse",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=veeamsoftware"
     },
     {
       "name": "Camunda",
       "roles": 19,
       "topRoleFamily": "Engineering",
-      "hiringSystem": "Ashby",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=camunda"
     },
     {
       "name": "Rubrik Job Board",
       "roles": 19,
       "topRoleFamily": "Product",
-      "hiringSystem": "Greenhouse",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=rubrik"
     },
     {
       "name": "thumbtack",
       "roles": 19,
       "topRoleFamily": "Data and AI",
-      "hiringSystem": "Ashby",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=thumbtack"
     },
     {
       "name": "Planet",
       "roles": 18,
       "topRoleFamily": "Engineering",
-      "hiringSystem": "Greenhouse",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=planetlabs"
     },
     {
       "name": "Anduril Industries",
       "roles": 17,
       "topRoleFamily": "Engineering",
-      "hiringSystem": "Greenhouse",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=andurilindustries"
     },
     {
       "name": "Charlie Health",
       "roles": 17,
       "topRoleFamily": "Other roles",
-      "hiringSystem": "Greenhouse",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=charliehealth"
     },
     {
       "name": "Fivetran ",
       "roles": 17,
       "topRoleFamily": "Engineering",
-      "hiringSystem": "Greenhouse",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=fivetran"
     },
     {
       "name": "Hopper",
       "roles": 17,
       "topRoleFamily": "Data and AI",
-      "hiringSystem": "Ashby",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=hopper"
     },
     {
       "name": "Metabase",
       "roles": 17,
       "topRoleFamily": "Engineering",
-      "hiringSystem": "Lever",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=metabase"
     },
     {
       "name": "SOSi",
       "roles": 17,
       "topRoleFamily": "Other roles",
-      "hiringSystem": "SmartRecruiters",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=sosi1"
     },
     {
       "name": "aios",
       "roles": 16,
       "topRoleFamily": "Other roles",
-      "hiringSystem": "Ashby",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=aios"
     },
     {
       "name": "Quo (fka OpenPhone)",
       "roles": 16,
       "topRoleFamily": "Engineering",
-      "hiringSystem": "Ashby",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=openphone"
     },
     {
       "name": "Sezzle",
       "roles": 16,
       "topRoleFamily": "Engineering",
-      "hiringSystem": "Greenhouse",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=sezzle"
     },
     {
       "name": "Addepar",
       "roles": 15,
       "topRoleFamily": "Engineering",
-      "hiringSystem": "Greenhouse",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=addepar1"
     },
     {
       "name": "Airbnb",
       "roles": 15,
       "topRoleFamily": "Data and AI",
-      "hiringSystem": "Greenhouse",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=airbnb"
     },
     {
       "name": "BetterHelp",
       "roles": 15,
       "topRoleFamily": "Other roles",
-      "hiringSystem": "Greenhouse",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=betterhelp"
     },
     {
       "name": "Clera",
       "roles": 15,
       "topRoleFamily": "Engineering",
-      "hiringSystem": "Ashby",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=clera"
     },
     {
       "name": "telus-digital",
       "roles": 15,
       "topRoleFamily": "Engineering",
-      "hiringSystem": "Ashby",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=telus-digital"
     },
     {
       "name": "legionhealth",
       "roles": 14,
       "topRoleFamily": "Other roles",
-      "hiringSystem": "Ashby",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=legionhealth"
     },
     {
       "name": "May Mobility",
       "roles": 14,
       "topRoleFamily": "Data and AI",
-      "hiringSystem": "Greenhouse",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=may-mobility"
     },
     {
       "name": "NICE",
       "roles": 14,
       "topRoleFamily": "Engineering",
-      "hiringSystem": "Greenhouse",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=nice"
     },
     {
       "name": "scribe",
       "roles": 14,
       "topRoleFamily": "Engineering",
-      "hiringSystem": "Ashby",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=scribe"
     },
     {
       "name": "Cloudflare",
       "roles": 13,
       "topRoleFamily": "Engineering",
-      "hiringSystem": "Greenhouse",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=cloudflare"
     },
     {
       "name": "GiveDirectly",
       "roles": 13,
       "topRoleFamily": "Other roles",
-      "hiringSystem": "Greenhouse",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=givedirectly"
     },
     {
       "name": "HubSpot",
       "roles": 13,
       "topRoleFamily": "Engineering",
-      "hiringSystem": "Greenhouse",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=hubspotjobs"
     },
     {
       "name": "PlayStation Global",
       "roles": 13,
       "topRoleFamily": "Data and AI",
-      "hiringSystem": "Greenhouse",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=sonyinteractiveentertainmentglobal"
     },
     {
       "name": "talkiatry",
       "roles": 13,
       "topRoleFamily": "Other roles",
-      "hiringSystem": "Ashby",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=talkiatry"
     },
     {
       "name": "zip",
       "roles": 13,
       "topRoleFamily": "Sales",
-      "hiringSystem": "Ashby",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=zip"
     },
     {
       "name": "Atwell, LLC",
       "roles": 12,
       "topRoleFamily": "Engineering",
-      "hiringSystem": "Greenhouse",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=atwellgroup"
     },
     {
       "name": "fluidstack",
       "roles": 12,
       "topRoleFamily": "Other roles",
-      "hiringSystem": "Ashby",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=fluidstack"
     },
     {
       "name": "Wikimedia Foundation",
       "roles": 12,
       "topRoleFamily": "Engineering",
-      "hiringSystem": "Greenhouse",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=wikimedia"
     },
     {
       "name": "airwallex",
       "roles": 11,
       "topRoleFamily": "Other roles",
-      "hiringSystem": "Ashby",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=airwallex"
     },
     {
       "name": "Axon",
       "roles": 11,
       "topRoleFamily": "Engineering",
-      "hiringSystem": "Greenhouse",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=axon"
     },
     {
       "name": "Bitwarden",
       "roles": 11,
       "topRoleFamily": "Engineering",
-      "hiringSystem": "Greenhouse",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=bitwarden"
     },
     {
       "name": "Carrot",
       "roles": 11,
       "topRoleFamily": "Other roles",
-      "hiringSystem": "Greenhouse",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=carrotfertility"
     },
     {
       "name": "curri",
       "roles": 11,
       "topRoleFamily": "Engineering",
-      "hiringSystem": "Ashby",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=curri"
     },
     {
       "name": "Esri",
       "roles": 11,
       "topRoleFamily": "Other roles",
-      "hiringSystem": "Greenhouse",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=esri"
     },
     {
       "name": "Reacher",
       "roles": 11,
       "topRoleFamily": "Product",
-      "hiringSystem": "Ashby",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=reacher"
     },
     {
       "name": "Recidiviz",
       "roles": 11,
       "topRoleFamily": "Data and AI",
-      "hiringSystem": "Greenhouse",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=recidiviz"
     },
     {
       "name": "Rescale",
       "roles": 11,
       "topRoleFamily": "Engineering",
-      "hiringSystem": "Ashby",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=rescale"
     },
     {
       "name": "Sierra",
       "roles": 11,
       "topRoleFamily": "Sales",
-      "hiringSystem": "Ashby",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=sierra"
     },
     {
       "name": "WelbeHealth",
       "roles": 11,
       "topRoleFamily": "Operations",
-      "hiringSystem": "Greenhouse",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=welbehealth"
     },
     {
       "name": "xsolla",
       "roles": 11,
       "topRoleFamily": "Engineering",
-      "hiringSystem": "Lever",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=xsolla"
     },
     {
       "name": "Amplitude",
       "roles": 10,
       "topRoleFamily": "Engineering",
-      "hiringSystem": "Ashby",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=amplitude"
     },
     {
       "name": "Extend",
       "roles": 10,
       "topRoleFamily": "Data and AI",
-      "hiringSystem": "Greenhouse",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=extend"
     },
     {
       "name": "Hearst",
       "roles": 10,
       "topRoleFamily": "Product",
-      "hiringSystem": "Greenhouse",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=hearst"
     },
     {
       "name": "Jensen Hughes",
       "roles": 10,
       "topRoleFamily": "Engineering",
-      "hiringSystem": "Greenhouse",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=jensenhughes"
     },
     {
       "name": "plaid",
       "roles": 10,
       "topRoleFamily": "Other roles",
-      "hiringSystem": "Ashby",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=plaid"
     },
     {
       "name": "Qventus",
       "roles": 10,
       "topRoleFamily": "Customer support",
-      "hiringSystem": "Greenhouse",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=qventus"
     },
     {
       "name": "Stepful",
       "roles": 10,
       "topRoleFamily": "Other roles",
-      "hiringSystem": "Ashby",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=stepful"
     },
     {
       "name": "ABC Legal Services",
       "roles": 9,
       "topRoleFamily": "Engineering",
-      "hiringSystem": "Greenhouse",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=abclegalservices"
     },
     {
       "name": "ClassDojo",
       "roles": 9,
       "topRoleFamily": "Finance and legal",
-      "hiringSystem": "Ashby",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=classdojo"
     },
     {
       "name": "Double",
       "roles": 9,
       "topRoleFamily": "Engineering",
-      "hiringSystem": "Ashby",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=doublehq"
     },
     {
       "name": "Lithic",
       "roles": 9,
       "topRoleFamily": "Engineering",
-      "hiringSystem": "Greenhouse",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=lithic"
     },
     {
       "name": "PagerDuty",
       "roles": 9,
       "topRoleFamily": "Other roles",
-      "hiringSystem": "Greenhouse",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=pagerduty"
     },
     {
       "name": "CookUnity",
       "roles": 8,
       "topRoleFamily": "Data and AI",
-      "hiringSystem": "Greenhouse",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=cookunity"
     },
     {
       "name": "Crusoe",
       "roles": 8,
       "topRoleFamily": "Other roles",
-      "hiringSystem": "Ashby",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=crusoe"
     },
     {
       "name": "finni-health",
       "roles": 8,
       "topRoleFamily": "Other roles",
-      "hiringSystem": "Ashby",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=finni-health"
     },
     {
       "name": "Kit",
       "roles": 8,
       "topRoleFamily": "Product",
-      "hiringSystem": "Ashby",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=kit"
     },
     {
       "name": "lilt-production",
       "roles": 8,
       "topRoleFamily": "Operations",
-      "hiringSystem": "Ashby",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=lilt-production"
     },
     {
       "name": "Rocket Money",
       "roles": 8,
       "topRoleFamily": "Engineering",
-      "hiringSystem": "Greenhouse",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=truebill"
     },
     {
       "name": "Valtech",
       "roles": 8,
       "topRoleFamily": "Other roles",
-      "hiringSystem": "Greenhouse",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=valtech"
     },
     {
       "name": "Axle",
       "roles": 7,
       "topRoleFamily": "Data and AI",
-      "hiringSystem": "Greenhouse",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=axle"
     },
     {
       "name": "BillionToOne",
       "roles": 7,
       "topRoleFamily": "Other roles",
-      "hiringSystem": "Greenhouse",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=billiontoone"
     },
     {
       "name": "Celonis",
       "roles": 7,
       "topRoleFamily": "Engineering",
-      "hiringSystem": "Greenhouse",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=celonis"
     },
     {
       "name": "CircuitHub",
       "roles": 7,
       "topRoleFamily": "Engineering",
-      "hiringSystem": "Ashby",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=circuithub"
     },
     {
       "name": "Clever",
       "roles": 7,
       "topRoleFamily": "Engineering",
-      "hiringSystem": "Greenhouse",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=clever"
     },
     {
       "name": "Eve",
       "roles": 7,
       "topRoleFamily": "Sales",
-      "hiringSystem": "Greenhouse",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=eve"
     },
     {
       "name": "fireworks",
       "roles": 7,
       "topRoleFamily": "Sales",
-      "hiringSystem": "Ashby",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=fireworks"
     },
     {
       "name": "H1",
       "roles": 7,
       "topRoleFamily": "Other roles",
-      "hiringSystem": "Lever",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=h1"
     },
     {
       "name": "handshake",
       "roles": 7,
       "topRoleFamily": "Customer support",
-      "hiringSystem": "Ashby",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=handshake"
     },
     {
       "name": "harvey",
       "roles": 7,
       "topRoleFamily": "Engineering",
-      "hiringSystem": "Ashby",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=harvey"
     },
     {
       "name": "higgsfieldai",
       "roles": 7,
       "topRoleFamily": "Other roles",
-      "hiringSystem": "Ashby",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=higgsfieldai"
     },
     {
       "name": "Jerry",
       "roles": 7,
       "topRoleFamily": "Marketing",
-      "hiringSystem": "Ashby",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=jerry-inc"
     },
     {
       "name": "K2 Space",
       "roles": 7,
       "topRoleFamily": "Design",
-      "hiringSystem": "Greenhouse",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=k2-space"
     },
     {
       "name": "Kalshi",
       "roles": 7,
       "topRoleFamily": "Operations",
-      "hiringSystem": "Greenhouse",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=kalshi"
     },
     {
       "name": "Natera",
       "roles": 7,
       "topRoleFamily": "Data and AI",
-      "hiringSystem": "Greenhouse",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=natera"
     },
     {
       "name": "Oneleet",
       "roles": 7,
       "topRoleFamily": "Product",
-      "hiringSystem": "Ashby",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=oneleet"
     },
     {
       "name": "OpenTable",
       "roles": 7,
       "topRoleFamily": "Other roles",
-      "hiringSystem": "Greenhouse",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=opentable"
     },
     {
       "name": "Postscript",
       "roles": 7,
       "topRoleFamily": "Engineering",
-      "hiringSystem": "Greenhouse",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=postscript"
     },
     {
       "name": "Submittable",
       "roles": 7,
       "topRoleFamily": "Sales",
-      "hiringSystem": "Greenhouse",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=submittable"
     },
     {
       "name": "Vitalize",
       "roles": 7,
       "topRoleFamily": "Customer support",
-      "hiringSystem": "Ashby",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=vitalize"
     },
     {
       "name": "Alloy",
       "roles": 6,
       "topRoleFamily": "Engineering",
-      "hiringSystem": "Greenhouse",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=alloy"
     },
     {
       "name": "Apex Companies",
       "roles": 6,
       "topRoleFamily": "Engineering",
-      "hiringSystem": "Greenhouse",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=apexcompanies"
     },
     {
       "name": "dualentry",
       "roles": 6,
       "topRoleFamily": "Engineering",
-      "hiringSystem": "Ashby",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=dualentry"
     },
     {
       "name": "Freshpaint",
       "roles": 6,
       "topRoleFamily": "Engineering",
-      "hiringSystem": "Ashby",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=freshpaint"
     },
     {
       "name": "Lattice",
       "roles": 6,
       "topRoleFamily": "Sales",
-      "hiringSystem": "Greenhouse",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=lattice"
     },
     {
       "name": "0x",
       "roles": 5,
       "topRoleFamily": "Engineering",
-      "hiringSystem": "Ashby",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=0x"
     },
     {
       "name": "blueberrypediatrics",
       "roles": 5,
       "topRoleFamily": "Other roles",
-      "hiringSystem": "Ashby",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=blueberrypediatrics"
     },
     {
       "name": "CoreWeave",
       "roles": 5,
       "topRoleFamily": "Engineering",
-      "hiringSystem": "Greenhouse",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=coreweave"
     },
     {
       "name": "Discord",
       "roles": 5,
       "topRoleFamily": "Engineering",
-      "hiringSystem": "Greenhouse",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=discord"
     },
     {
       "name": "Ditto",
       "roles": 5,
       "topRoleFamily": "Engineering",
-      "hiringSystem": "Ashby",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=ditto"
     },
     {
       "name": "Flexport",
       "roles": 5,
       "topRoleFamily": "Engineering",
-      "hiringSystem": "Greenhouse",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=flexport"
     },
     {
       "name": "General Legal",
       "roles": 5,
       "topRoleFamily": "Other roles",
-      "hiringSystem": "Greenhouse",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=general-legal"
     },
     {
       "name": "House Buyers of America",
       "roles": 5,
       "topRoleFamily": "Other roles",
-      "hiringSystem": "Greenhouse",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=housebuyersofamerica"
     },
     {
       "name": "Manifest",
       "roles": 5,
       "topRoleFamily": "Engineering",
-      "hiringSystem": "Greenhouse",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=manifest"
     },
     {
       "name": "Meadow",
       "roles": 5,
       "topRoleFamily": "Engineering",
-      "hiringSystem": "Ashby",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=meadow"
     },
     {
       "name": "Phaidra",
       "roles": 5,
       "topRoleFamily": "Data and AI",
-      "hiringSystem": "Greenhouse",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=phaidra"
     },
     {
       "name": "STR",
       "roles": 5,
       "topRoleFamily": "Engineering",
-      "hiringSystem": "Greenhouse",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=systemstechnologyresearch"
     },
     {
       "name": "The New York Times",
       "roles": 5,
       "topRoleFamily": "Other roles",
-      "hiringSystem": "Greenhouse",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=thenewyorktimes"
     },
     {
       "name": "apex-technology-inc",
       "roles": 4,
       "topRoleFamily": "Sales",
-      "hiringSystem": "Ashby",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=apex-technology-inc"
     },
     {
       "name": "Benesch",
       "roles": 4,
       "topRoleFamily": "Operations",
-      "hiringSystem": "Greenhouse",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=alfredbeneschco"
     },
     {
       "name": "Canopy",
       "roles": 4,
       "topRoleFamily": "Other roles",
-      "hiringSystem": "Greenhouse",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=canopy"
     },
     {
       "name": "CareMessage",
       "roles": 4,
       "topRoleFamily": "Other roles",
-      "hiringSystem": "Ashby",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=caremessage"
     },
     {
       "name": "Commure",
       "roles": 4,
       "topRoleFamily": "Sales",
-      "hiringSystem": "Ashby",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=commure"
     },
     {
       "name": "Cortex",
       "roles": 4,
       "topRoleFamily": "Engineering",
-      "hiringSystem": "Greenhouse",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=cortex"
     },
     {
       "name": "Corvus Robotics",
       "roles": 4,
       "topRoleFamily": "Product",
-      "hiringSystem": "Ashby",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=corvus-robotics"
     },
     {
       "name": "Daybreak Health",
       "roles": 4,
       "topRoleFamily": "Other roles",
-      "hiringSystem": "Greenhouse",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=daybreakhealth"
     },
     {
       "name": "Green Thumb",
       "roles": 4,
       "topRoleFamily": "Other roles",
-      "hiringSystem": "Greenhouse",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=greenthumbindustries"
     },
     {
       "name": "Konecranes",
       "roles": 4,
       "topRoleFamily": "Operations",
-      "hiringSystem": "SmartRecruiters",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=konecranes"
     },
     {
       "name": "Mixpanel",
       "roles": 4,
       "topRoleFamily": "Engineering",
-      "hiringSystem": "Greenhouse",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=mixpanel"
     },
     {
       "name": "Modern Health",
       "roles": 4,
       "topRoleFamily": "Other roles",
-      "hiringSystem": "Greenhouse",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=modern-health"
     },
     {
       "name": "Netlify",
       "roles": 4,
       "topRoleFamily": "Data and AI",
-      "hiringSystem": "Greenhouse",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=netlify"
     },
     {
       "name": "Okta",
       "roles": 4,
       "topRoleFamily": "Engineering",
-      "hiringSystem": "Greenhouse",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=okta"
     },
     {
       "name": "Pinterest",
       "roles": 4,
       "topRoleFamily": "Data and AI",
-      "hiringSystem": "Greenhouse",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=pinterest"
     },
     {
       "name": "Prolific ",
       "roles": 4,
       "topRoleFamily": "Data and AI",
-      "hiringSystem": "Greenhouse",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=prolific"
     },
     {
       "name": "Quince",
       "roles": 4,
       "topRoleFamily": "Other roles",
-      "hiringSystem": "Greenhouse",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=quince"
     },
     {
       "name": "tailor",
       "roles": 4,
       "topRoleFamily": "Engineering",
-      "hiringSystem": "Ashby",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=tailor"
     },
     {
       "name": "versemedical",
       "roles": 4,
       "topRoleFamily": "Other roles",
-      "hiringSystem": "Ashby",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=versemedical"
     },
     {
       "name": "Via",
       "roles": 4,
       "topRoleFamily": "Other roles",
-      "hiringSystem": "Greenhouse",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=via"
     },
     {
       "name": "Zipline",
       "roles": 4,
       "topRoleFamily": "Other roles",
-      "hiringSystem": "Greenhouse",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=flyzipline"
     },
     {
       "name": "Algolia",
       "roles": 3,
       "topRoleFamily": "Sales",
-      "hiringSystem": "Greenhouse",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=algolia"
     },
     {
       "name": "alpacahealth",
       "roles": 3,
       "topRoleFamily": "Customer support",
-      "hiringSystem": "Ashby",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=alpacahealth"
     },
     {
       "name": "Apollo",
       "roles": 3,
       "topRoleFamily": "Data and AI",
-      "hiringSystem": "Ashby",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=apollo"
     },
     {
       "name": "Asana",
       "roles": 3,
       "topRoleFamily": "Other roles",
-      "hiringSystem": "Greenhouse",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=asana"
     },
     {
       "name": "Cargo",
       "roles": 3,
       "topRoleFamily": "Design",
-      "hiringSystem": "Greenhouse",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=cargo"
     },
     {
       "name": "cerebras",
       "roles": 3,
       "topRoleFamily": "Engineering",
-      "hiringSystem": "Ashby",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=cerebras"
     },
     {
       "name": "Checkr",
       "roles": 3,
       "topRoleFamily": "Data and AI",
-      "hiringSystem": "Greenhouse",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=checkr"
     },
     {
       "name": "Curai",
       "roles": 3,
       "topRoleFamily": "Data and AI",
-      "hiringSystem": "Lever",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=curai"
     },
     {
       "name": "Current",
       "roles": 3,
       "topRoleFamily": "Other roles",
-      "hiringSystem": "Greenhouse",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=current"
     },
     {
       "name": "decagon",
       "roles": 3,
       "topRoleFamily": "Other roles",
-      "hiringSystem": "Ashby",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=decagon"
     },
     {
       "name": "Fin",
       "roles": 3,
       "topRoleFamily": "Engineering",
-      "hiringSystem": "Greenhouse",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=intercom"
     },
     {
       "name": "Flai",
       "roles": 3,
       "topRoleFamily": "Sales",
-      "hiringSystem": "Ashby",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=flai"
     },
     {
       "name": "Focal Systems",
       "roles": 3,
       "topRoleFamily": "Data and AI",
-      "hiringSystem": "Greenhouse",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=focalsystems"
     },
     {
       "name": "iCapital",
       "roles": 3,
       "topRoleFamily": "Other roles",
-      "hiringSystem": "Greenhouse",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=icapitalnetwork"
     },
     {
       "name": "Ironclad",
       "roles": 3,
       "topRoleFamily": "Sales",
-      "hiringSystem": "Ashby",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=ironclad"
     },
     {
       "name": "Kite",
       "roles": 3,
       "topRoleFamily": "Other roles",
-      "hiringSystem": "Ashby",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=kite"
     },
     {
       "name": "kodex",
       "roles": 3,
       "topRoleFamily": "Customer support",
-      "hiringSystem": "Ashby",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=kodex"
     },
     {
       "name": "Latent",
       "roles": 3,
       "topRoleFamily": "Other roles",
-      "hiringSystem": "Ashby",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=latent"
     },
     {
       "name": "lessen",
       "roles": 3,
       "topRoleFamily": "Other roles",
-      "hiringSystem": "Lever",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=lessen"
     },
     {
       "name": "Long Term Stock Exchange",
       "roles": 3,
       "topRoleFamily": "Finance and legal",
-      "hiringSystem": "Greenhouse",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=long-term-stock-exchange"
     },
     {
       "name": "menta",
       "roles": 3,
       "topRoleFamily": "Other roles",
-      "hiringSystem": "Lever",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=menta"
     },
     {
       "name": "Nash",
       "roles": 3,
       "topRoleFamily": "Data and AI",
-      "hiringSystem": "Ashby",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=nash"
     },
     {
       "name": "Navan",
       "roles": 3,
       "topRoleFamily": "Engineering",
-      "hiringSystem": "Greenhouse",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=tripactions"
     },
     {
       "name": "Odeko",
       "roles": 3,
       "topRoleFamily": "Other roles",
-      "hiringSystem": "Greenhouse",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=odeko"
     },
     {
       "name": "Orchestra",
       "roles": 3,
       "topRoleFamily": "Other roles",
-      "hiringSystem": "Greenhouse",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=orchestra"
     },
     {
       "name": "Pelago",
       "roles": 3,
       "topRoleFamily": "Other roles",
-      "hiringSystem": "Greenhouse",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=pelago"
     },
     {
       "name": "People.ai",
       "roles": 3,
       "topRoleFamily": "Operations",
-      "hiringSystem": "Lever",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=people-ai"
     },
     {
       "name": "PicnicAI",
       "roles": 3,
       "topRoleFamily": "Customer support",
-      "hiringSystem": "Greenhouse",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=picnicai"
     },
     {
       "name": "Power Digital",
       "roles": 3,
       "topRoleFamily": "Other roles",
-      "hiringSystem": "Greenhouse",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=powerdigitalmarketing"
     },
     {
       "name": "Roofr",
       "roles": 3,
       "topRoleFamily": "Sales",
-      "hiringSystem": "Greenhouse",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=roofr"
     },
     {
       "name": "SharkNinja",
       "roles": 3,
       "topRoleFamily": "Other roles",
-      "hiringSystem": "Greenhouse",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=sharkninjaoperatingllc"
     },
     {
       "name": "Spade",
       "roles": 3,
       "topRoleFamily": "Data and AI",
-      "hiringSystem": "Ashby",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=spade"
     },
     {
       "name": "Speechify",
       "roles": 3,
       "topRoleFamily": "Product",
-      "hiringSystem": "Greenhouse",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=speechify"
     },
     {
       "name": "Synapticure",
       "roles": 3,
       "topRoleFamily": "Other roles",
-      "hiringSystem": "Lever",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=synapticure"
     },
     {
       "name": "Upstream Rehabilitation",
       "roles": 3,
       "topRoleFamily": "Other roles",
-      "hiringSystem": "Greenhouse",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=urpt"
     },
     {
       "name": "Ursa Major",
       "roles": 3,
       "topRoleFamily": "Engineering",
-      "hiringSystem": "Greenhouse",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=ursamajor"
     },
     {
       "name": "Vitable Health",
       "roles": 3,
       "topRoleFamily": "Sales",
-      "hiringSystem": "Ashby",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=vitable-health"
     },
     {
       "name": "Waymo",
       "roles": 3,
       "topRoleFamily": "Other roles",
-      "hiringSystem": "Greenhouse",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=waymo"
     },
     {
       "name": "weloglobal",
       "roles": 3,
       "topRoleFamily": "Other roles",
-      "hiringSystem": "Lever",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=weloglobal"
     },
     {
       "name": "AbbVie",
       "roles": 2,
       "topRoleFamily": "Other roles",
-      "hiringSystem": "SmartRecruiters",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=abbvie"
     },
     {
       "name": "ACLU",
       "roles": 2,
       "topRoleFamily": "Other roles",
-      "hiringSystem": "Greenhouse",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=aclu"
     },
     {
       "name": "ALTEN Technology USA",
       "roles": 2,
       "topRoleFamily": "Design",
-      "hiringSystem": "Greenhouse",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=altentechnologyusa"
     },
     {
       "name": "astro-mechanica",
       "roles": 2,
       "topRoleFamily": "Engineering",
-      "hiringSystem": "Ashby",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=astro-mechanica"
     },
     {
       "name": "Atomic",
       "roles": 2,
       "topRoleFamily": "Engineering",
-      "hiringSystem": "Ashby",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=atomic"
     },
     {
       "name": "Benepass",
       "roles": 2,
       "topRoleFamily": "Other roles",
-      "hiringSystem": "Ashby",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=benepass"
     },
     {
       "name": "Bolster",
       "roles": 2,
       "topRoleFamily": "Engineering",
-      "hiringSystem": "Lever",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=bolster"
     },
     {
       "name": "Box",
       "roles": 2,
       "topRoleFamily": "Engineering",
-      "hiringSystem": "Greenhouse",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=boxinc"
     },
     {
       "name": "Buffer",
       "roles": 2,
       "topRoleFamily": "Engineering",
-      "hiringSystem": "Ashby",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=buffer"
     },
     {
       "name": "Candid Health",
       "roles": 2,
       "topRoleFamily": "Other roles",
-      "hiringSystem": "Ashby",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=candid-health"
     },
     {
       "name": "Caribou",
       "roles": 2,
       "topRoleFamily": "Product",
-      "hiringSystem": "Greenhouse",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=caribou"
     },
     {
       "name": "Carvana",
       "roles": 2,
       "topRoleFamily": "Other roles",
-      "hiringSystem": "Greenhouse",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=carvana"
     },
     {
       "name": "ClaimSorted",
       "roles": 2,
       "topRoleFamily": "Other roles",
-      "hiringSystem": "Ashby",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=claimsorted"
     },
     {
       "name": "formenergy",
       "roles": 2,
       "topRoleFamily": "Engineering",
-      "hiringSystem": "Ashby",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=formenergy"
     },
     {
       "name": "ghj",
       "roles": 2,
       "topRoleFamily": "Finance and legal",
-      "hiringSystem": "Lever",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=ghj"
     },
     {
       "name": "GOAT Group",
       "roles": 2,
       "topRoleFamily": "Engineering",
-      "hiringSystem": "Greenhouse",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=goatgroup"
     },
     {
       "name": "GoLinks",
       "roles": 2,
       "topRoleFamily": "Customer support",
-      "hiringSystem": "Ashby",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=golinks"
     },
     {
       "name": "HackerRank",
       "roles": 2,
       "topRoleFamily": "Sales",
-      "hiringSystem": "Greenhouse",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=hackerrank"
     },
     {
       "name": "Humanly",
       "roles": 2,
       "topRoleFamily": "Sales",
-      "hiringSystem": "Ashby",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=humanly"
     },
     {
       "name": "InfluxData",
       "roles": 2,
       "topRoleFamily": "Engineering",
-      "hiringSystem": "Ashby",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=influxdata"
     },
     {
       "name": "langchain",
       "roles": 2,
       "topRoleFamily": "Data and AI",
-      "hiringSystem": "Ashby",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=langchain"
     },
     {
       "name": "Maven",
       "roles": 2,
       "topRoleFamily": "Engineering",
-      "hiringSystem": "Ashby",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=maven"
     },
     {
       "name": "monday.com",
       "roles": 2,
       "topRoleFamily": "Other roles",
-      "hiringSystem": "Ashby",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=monday-com"
     },
     {
       "name": "NielsenIQ",
       "roles": 2,
       "topRoleFamily": "Customer support",
-      "hiringSystem": "SmartRecruiters",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=nielseniq"
     },
     {
       "name": "Nira Energy",
       "roles": 2,
       "topRoleFamily": "Sales",
-      "hiringSystem": "Greenhouse",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=nira-energy"
     },
     {
       "name": "Nourish",
       "roles": 2,
       "topRoleFamily": "Other roles",
-      "hiringSystem": "Greenhouse",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=usenourish"
     },
     {
       "name": "Nova Credit",
       "roles": 2,
       "topRoleFamily": "Engineering",
-      "hiringSystem": "Greenhouse",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=nova-credit"
     },
     {
       "name": "OOS Management Corp.",
       "roles": 2,
       "topRoleFamily": "Other roles",
-      "hiringSystem": "Greenhouse",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=oosmanagementcorp"
     },
     {
       "name": "PermitFlow",
       "roles": 2,
       "topRoleFamily": "Operations",
-      "hiringSystem": "Ashby",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=permitflow"
     },
     {
       "name": "PSI CRO",
       "roles": 2,
       "topRoleFamily": "Other roles",
-      "hiringSystem": "SmartRecruiters",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=psicro"
     },
     {
       "name": "Quartzy",
       "roles": 2,
       "topRoleFamily": "Other roles",
-      "hiringSystem": "Lever",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=quartzy"
     },
     {
       "name": "Reformation",
       "roles": 2,
       "topRoleFamily": "Other roles",
-      "hiringSystem": "Greenhouse",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=reformation"
     },
     {
       "name": "Replit",
       "roles": 2,
       "topRoleFamily": "Marketing",
-      "hiringSystem": "Ashby",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=replit"
     },
     {
       "name": "rivianvw.tech",
       "roles": 2,
       "topRoleFamily": "Engineering",
-      "hiringSystem": "Ashby",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=rivianvw-tech"
     },
     {
       "name": "roshalimaging",
       "roles": 2,
       "topRoleFamily": "Other roles",
-      "hiringSystem": "Lever",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=roshalimaging"
     },
     {
       "name": "Scout Motors",
       "roles": 2,
       "topRoleFamily": "Engineering",
-      "hiringSystem": "Greenhouse",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=scoutmotors"
     },
     {
       "name": "Short Story",
       "roles": 2,
       "topRoleFamily": "Engineering",
-      "hiringSystem": "Ashby",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=short-story"
     },
     {
       "name": "Slash",
       "roles": 2,
       "topRoleFamily": "Customer support",
-      "hiringSystem": "Ashby",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=slash"
     },
     {
       "name": "SPS North America",
       "roles": 2,
       "topRoleFamily": "Sales",
-      "hiringSystem": "Greenhouse",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=spsnorthamerica"
     },
     {
       "name": "Stacker",
       "roles": 2,
       "topRoleFamily": "Design",
-      "hiringSystem": "Ashby",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=stacker"
     },
     {
       "name": "tremendous",
       "roles": 2,
       "topRoleFamily": "Customer support",
-      "hiringSystem": "Ashby",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=tremendous"
     },
     {
       "name": "True Anomaly",
       "roles": 2,
       "topRoleFamily": "Marketing",
-      "hiringSystem": "Greenhouse",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=trueanomalyinc"
     },
     {
       "name": "Understood Care",
       "roles": 2,
       "topRoleFamily": "Other roles",
-      "hiringSystem": "Greenhouse",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=understood-care"
     },
     {
       "name": "UserGems",
       "roles": 2,
       "topRoleFamily": "Other roles",
-      "hiringSystem": "Greenhouse",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=usergems"
     },
     {
       "name": "Valkai",
       "roles": 2,
       "topRoleFamily": "Engineering",
-      "hiringSystem": "Ashby",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=valkai"
     },
     {
       "name": "Vector",
       "roles": 2,
       "topRoleFamily": "Engineering",
-      "hiringSystem": "Ashby",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=vector"
     },
     {
       "name": "Vercel",
       "roles": 2,
       "topRoleFamily": "Engineering",
-      "hiringSystem": "Greenhouse",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=vercel"
     },
     {
       "name": "whoop",
       "roles": 2,
       "topRoleFamily": "Finance and legal",
-      "hiringSystem": "Ashby",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=whoop"
     },
     {
       "name": "ZBiotics",
       "roles": 2,
       "topRoleFamily": "Design",
-      "hiringSystem": "Greenhouse",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=zbiotics"
     },
     {
       "name": "Abacum",
       "roles": 1,
       "topRoleFamily": "Product",
-      "hiringSystem": "Ashby",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=abacum"
     },
     {
       "name": "AfterQuery",
       "roles": 1,
       "topRoleFamily": "Engineering",
-      "hiringSystem": "Ashby",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=afterquery"
     },
     {
       "name": "Agave",
       "roles": 1,
       "topRoleFamily": "Sales",
-      "hiringSystem": "Ashby",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=agave"
     },
     {
       "name": "alan",
       "roles": 1,
       "topRoleFamily": "Engineering",
-      "hiringSystem": "Ashby",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=alan"
     },
     {
       "name": "Alchemy",
       "roles": 1,
       "topRoleFamily": "Engineering",
-      "hiringSystem": "Ashby",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=alchemy"
     },
     {
       "name": "ALO",
       "roles": 1,
       "topRoleFamily": "Other roles",
-      "hiringSystem": "Greenhouse",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=aloyoga"
     },
     {
       "name": "Anaplan",
       "roles": 1,
       "topRoleFamily": "Other roles",
-      "hiringSystem": "Greenhouse",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=anaplan"
     },
     {
       "name": "Anima",
       "roles": 1,
       "topRoleFamily": "Product",
-      "hiringSystem": "Ashby",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=anima"
     },
     {
       "name": "applied",
       "roles": 1,
       "topRoleFamily": "Engineering",
-      "hiringSystem": "Ashby",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=applied"
     },
     {
       "name": "Assembly",
       "roles": 1,
       "topRoleFamily": "Sales",
-      "hiringSystem": "Ashby",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=assembly"
     },
     {
       "name": "AssemblyAI",
       "roles": 1,
       "topRoleFamily": "Other roles",
-      "hiringSystem": "Greenhouse",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=assemblyai"
     },
     {
       "name": "Atlas",
       "roles": 1,
       "topRoleFamily": "Other roles",
-      "hiringSystem": "Ashby",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=atlas"
     },
     {
       "name": "BackerKit",
       "roles": 1,
       "topRoleFamily": "Engineering",
-      "hiringSystem": "Lever",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=backerkit"
     },
     {
       "name": "basis-ai",
       "roles": 1,
       "topRoleFamily": "Other roles",
-      "hiringSystem": "Ashby",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=basis-ai"
     },
     {
       "name": "BEUMER Group",
       "roles": 1,
       "topRoleFamily": "Other roles",
-      "hiringSystem": "SmartRecruiters",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=beumergroup1"
     },
     {
       "name": "Bland AI",
       "roles": 1,
       "topRoleFamily": "Other roles",
-      "hiringSystem": "Ashby",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=bland-ai"
     },
     {
       "name": "bobyard",
       "roles": 1,
       "topRoleFamily": "Data and AI",
-      "hiringSystem": "Ashby",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=bobyard"
     },
     {
       "name": "Braze",
       "roles": 1,
       "topRoleFamily": "Other roles",
-      "hiringSystem": "Greenhouse",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=braze"
     },
     {
       "name": "Bree",
       "roles": 1,
       "topRoleFamily": "Data and AI",
-      "hiringSystem": "Ashby",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=bree"
     },
     {
       "name": "Bretton AI",
       "roles": 1,
       "topRoleFamily": "Engineering",
-      "hiringSystem": "Ashby",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=bretton-ai"
     },
     {
       "name": "campfire",
       "roles": 1,
       "topRoleFamily": "Other roles",
-      "hiringSystem": "Ashby",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=campfire"
     },
     {
       "name": "Canonical",
       "roles": 1,
       "topRoleFamily": "Engineering",
-      "hiringSystem": "Greenhouse",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=canonical"
     },
     {
       "name": "Castrol",
       "roles": 1,
       "topRoleFamily": "Other roles",
-      "hiringSystem": "Greenhouse",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=castrol"
     },
     {
       "name": "Cinder",
       "roles": 1,
       "topRoleFamily": "Other roles",
-      "hiringSystem": "Ashby",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=cinder-2"
     },
     {
       "name": "Circle",
       "roles": 1,
       "topRoleFamily": "Engineering",
-      "hiringSystem": "Ashby",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=circle"
     },
     {
       "name": "Clear",
       "roles": 1,
       "topRoleFamily": "Sales",
-      "hiringSystem": "Greenhouse",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=clear"
     },
     {
       "name": "ClickUp",
       "roles": 1,
       "topRoleFamily": "Product",
-      "hiringSystem": "Ashby",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=clickup"
     },
     {
       "name": "coderabbit",
       "roles": 1,
       "topRoleFamily": "Marketing",
-      "hiringSystem": "Ashby",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=coderabbit"
     },
     {
       "name": "Compass",
       "roles": 1,
       "topRoleFamily": "Operations",
-      "hiringSystem": "Greenhouse",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=urbancompass"
     },
     {
       "name": "Conduit",
       "roles": 1,
       "topRoleFamily": "Engineering",
-      "hiringSystem": "Ashby",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=conduit-ai"
     },
     {
       "name": "Curaleaf",
       "roles": 1,
       "topRoleFamily": "Sales",
-      "hiringSystem": "Greenhouse",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=curaleaf"
     },
     {
       "name": "eightsleep",
       "roles": 1,
       "topRoleFamily": "Finance and legal",
-      "hiringSystem": "Ashby",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=eightsleep"
     },
     {
       "name": "EliseAI",
       "roles": 1,
       "topRoleFamily": "Other roles",
-      "hiringSystem": "Ashby",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=eliseai"
     },
     {
       "name": "everai",
       "roles": 1,
       "topRoleFamily": "Other roles",
-      "hiringSystem": "Ashby",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=everai"
     },
     {
       "name": "Every",
       "roles": 1,
       "topRoleFamily": "Sales",
-      "hiringSystem": "Ashby",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=every"
     },
     {
       "name": "FeverUp",
       "roles": 1,
       "topRoleFamily": "Other roles",
-      "hiringSystem": "Greenhouse",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=feverup"
     },
     {
       "name": "Finary.com",
       "roles": 1,
       "topRoleFamily": "Data and AI",
-      "hiringSystem": "Ashby",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=finary-com"
     },
     {
       "name": "Fonio",
       "roles": 1,
       "topRoleFamily": "Engineering",
-      "hiringSystem": "Ashby",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=fonio"
     },
     {
       "name": "Garage",
       "roles": 1,
       "topRoleFamily": "Sales",
-      "hiringSystem": "Ashby",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=garage-2"
     },
     {
       "name": "Glide",
       "roles": 1,
       "topRoleFamily": "Sales",
-      "hiringSystem": "Ashby",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=glide"
     },
     {
       "name": "GovDash",
       "roles": 1,
       "topRoleFamily": "Other roles",
-      "hiringSystem": "Ashby",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=govdash"
     },
     {
       "name": "greatquestion",
       "roles": 1,
       "topRoleFamily": "Sales",
-      "hiringSystem": "Ashby",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=greatquestion"
     },
     {
       "name": "Help Scout",
       "roles": 1,
       "topRoleFamily": "Product",
-      "hiringSystem": "Ashby",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=helpscout"
     },
     {
       "name": "Julius",
       "roles": 1,
       "topRoleFamily": "Data and AI",
-      "hiringSystem": "Ashby",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=julius"
     },
     {
       "name": "junction",
       "roles": 1,
       "topRoleFamily": "Operations",
-      "hiringSystem": "Ashby",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=junction"
     },
     {
       "name": "Kastle",
       "roles": 1,
       "topRoleFamily": "Data and AI",
-      "hiringSystem": "Ashby",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=kastle"
     },
     {
       "name": "Legalist",
       "roles": 1,
       "topRoleFamily": "Finance and legal",
-      "hiringSystem": "Greenhouse",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=legalist"
     },
     {
       "name": "legora",
       "roles": 1,
       "topRoleFamily": "Other roles",
-      "hiringSystem": "Ashby",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=legora"
     },
     {
       "name": "lightspeedhq",
       "roles": 1,
       "topRoleFamily": "Other roles",
-      "hiringSystem": "Ashby",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=lightspeedhq"
     },
     {
       "name": "Loenbro",
       "roles": 1,
       "topRoleFamily": "Other roles",
-      "hiringSystem": "Greenhouse",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=loenbro"
     },
     {
       "name": "Mantis",
       "roles": 1,
       "topRoleFamily": "Operations",
-      "hiringSystem": "Greenhouse",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=mantis"
     },
     {
       "name": "Mozilla",
       "roles": 1,
       "topRoleFamily": "Other roles",
-      "hiringSystem": "Greenhouse",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=mozilla"
     },
     {
       "name": "Mux",
       "roles": 1,
       "topRoleFamily": "Engineering",
-      "hiringSystem": "Ashby",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=mux"
     },
     {
       "name": "Nectar",
       "roles": 1,
       "topRoleFamily": "Engineering",
-      "hiringSystem": "Ashby",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=nectar"
     },
     {
       "name": "Nex",
       "roles": 1,
       "topRoleFamily": "Design",
-      "hiringSystem": "Greenhouse",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=nex"
     },
     {
       "name": "ninjavan",
       "roles": 1,
       "topRoleFamily": "Other roles",
-      "hiringSystem": "Lever",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=ninjavan"
     },
     {
       "name": "Novig",
       "roles": 1,
       "topRoleFamily": "Other roles",
-      "hiringSystem": "Ashby",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=novig"
     },
     {
       "name": "Nowadays",
       "roles": 1,
       "topRoleFamily": "Other roles",
-      "hiringSystem": "Ashby",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=nowadays"
     },
     {
       "name": "Observe.AI",
       "roles": 1,
       "topRoleFamily": "Sales",
-      "hiringSystem": "Greenhouse",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=observeai"
     },
     {
       "name": "One Medical",
       "roles": 1,
       "topRoleFamily": "Customer support",
-      "hiringSystem": "Greenhouse",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=onemedical"
     },
     {
       "name": "Opencall",
       "roles": 1,
       "topRoleFamily": "Sales",
-      "hiringSystem": "Ashby",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=opencall"
     },
     {
       "name": "OpenSea",
       "roles": 1,
       "topRoleFamily": "Engineering",
-      "hiringSystem": "Ashby",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=opensea"
     },
     {
       "name": "Osmosis",
       "roles": 1,
       "topRoleFamily": "Marketing",
-      "hiringSystem": "Greenhouse",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=osmosis"
     },
     {
       "name": "Outschool",
       "roles": 1,
       "topRoleFamily": "Finance and legal",
-      "hiringSystem": "Ashby",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=outschool"
     },
     {
       "name": "Outset",
       "roles": 1,
       "topRoleFamily": "Other roles",
-      "hiringSystem": "Ashby",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=outset"
     },
     {
       "name": "overview",
       "roles": 1,
       "topRoleFamily": "Operations",
-      "hiringSystem": "Ashby",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=overview"
     },
     {
       "name": "Oyster",
       "roles": 1,
       "topRoleFamily": "Marketing",
-      "hiringSystem": "Ashby",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=oyster"
     },
     {
       "name": "Pair Team",
       "roles": 1,
       "topRoleFamily": "Other roles",
-      "hiringSystem": "Greenhouse",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=pair-team"
     },
     {
       "name": "Paragon",
       "roles": 1,
       "topRoleFamily": "Sales",
-      "hiringSystem": "Ashby",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=paragon"
     },
     {
       "name": "Pear-VC",
       "roles": 1,
       "topRoleFamily": "Customer support",
-      "hiringSystem": "Ashby",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=pear-vc"
     },
     {
       "name": "Perplexity",
       "roles": 1,
       "topRoleFamily": "Engineering",
-      "hiringSystem": "Ashby",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=perplexity"
     },
     {
       "name": "Pocket",
       "roles": 1,
       "topRoleFamily": "Other roles",
-      "hiringSystem": "Ashby",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=pocket"
     },
     {
       "name": "PostHog",
       "roles": 1,
       "topRoleFamily": "Engineering",
-      "hiringSystem": "Ashby",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=posthog"
     },
     {
       "name": "Pylon",
       "roles": 1,
       "topRoleFamily": "Other roles",
-      "hiringSystem": "Ashby",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=pylon"
     },
     {
       "name": "reducto",
       "roles": 1,
       "topRoleFamily": "Sales",
-      "hiringSystem": "Ashby",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=reducto"
     },
     {
       "name": "Salient",
       "roles": 1,
       "topRoleFamily": "Data and AI",
-      "hiringSystem": "Ashby",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=salient"
     },
     {
       "name": "sardine",
       "roles": 1,
       "topRoleFamily": "Engineering",
-      "hiringSystem": "Ashby",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=sardine"
     },
     {
       "name": "Sola",
       "roles": 1,
       "topRoleFamily": "Data and AI",
-      "hiringSystem": "Ashby",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=sola"
     },
     {
       "name": "SpruceID",
       "roles": 1,
       "topRoleFamily": "Operations",
-      "hiringSystem": "Ashby",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=spruceid-yc-w21"
     },
     {
       "name": "Stable",
       "roles": 1,
       "topRoleFamily": "Product",
-      "hiringSystem": "Ashby",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=stable"
     },
     {
       "name": "Stoke Space ",
       "roles": 1,
       "topRoleFamily": "Sales",
-      "hiringSystem": "Greenhouse",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=stokespacetechnologies"
     },
     {
       "name": "Strada",
       "roles": 1,
       "topRoleFamily": "Sales",
-      "hiringSystem": "Ashby",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=strada"
     },
     {
       "name": "Stripe",
       "roles": 1,
       "topRoleFamily": "Engineering",
-      "hiringSystem": "Greenhouse",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=stripe"
     },
     {
       "name": "Syngenta Group",
       "roles": 1,
       "topRoleFamily": "Product",
-      "hiringSystem": "SmartRecruiters",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=syngentagroup"
     },
     {
       "name": "TEGNA Inc.",
       "roles": 1,
       "topRoleFamily": "Product",
-      "hiringSystem": "Greenhouse",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=tegnainc"
     },
     {
       "name": "Tennr",
       "roles": 1,
       "topRoleFamily": "Other roles",
-      "hiringSystem": "Ashby",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=tennr"
     },
     {
       "name": "The Scion Group",
       "roles": 1,
       "topRoleFamily": "Other roles",
-      "hiringSystem": "Greenhouse",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=thesciongroupllc"
     },
     {
       "name": "The United Firm | La Liga Defensora, APC",
       "roles": 1,
       "topRoleFamily": "Other roles",
-      "hiringSystem": "Greenhouse",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=unitedfirm"
     },
     {
       "name": "Thera",
       "roles": 1,
       "topRoleFamily": "Marketing",
-      "hiringSystem": "Ashby",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=thera"
     },
     {
       "name": "Thunkable",
       "roles": 1,
       "topRoleFamily": "Sales",
-      "hiringSystem": "Lever",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=thunkable"
     },
     {
       "name": "Typeform",
       "roles": 1,
       "topRoleFamily": "Sales",
-      "hiringSystem": "Greenhouse",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=typeform"
     },
     {
       "name": "VergeSense",
       "roles": 1,
       "topRoleFamily": "Marketing",
-      "hiringSystem": "Lever",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=vergesense"
     },
     {
       "name": "Veriff",
       "roles": 1,
       "topRoleFamily": "Product",
-      "hiringSystem": "Greenhouse",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=veriff"
     },
     {
       "name": "Verkada",
       "roles": 1,
       "topRoleFamily": "Engineering",
-      "hiringSystem": "Greenhouse",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=verkada"
     },
     {
       "name": "Vibe",
       "roles": 1,
       "topRoleFamily": "Engineering",
-      "hiringSystem": "Ashby",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=vibe"
     },
     {
       "name": "voize",
       "roles": 1,
       "topRoleFamily": "Product",
-      "hiringSystem": "Ashby",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=voize"
     },
     {
       "name": "Watershed",
       "roles": 1,
       "topRoleFamily": "Finance and legal",
-      "hiringSystem": "Ashby",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=watershed"
     }
   ],
@@ -2768,7 +2383,7 @@
       "url": "https://remotehut.remote-worldwide.workers.dev/blog/how-to-read-a-pay-range/"
     },
     {
-      "title": "Where remote jobs are published: five hiring systems",
+      "title": "Where remote jobs are published: follow the company career page",
       "url": "https://remotehut.remote-worldwide.workers.dev/blog/where-remote-jobs-are-published/"
     }
   ],

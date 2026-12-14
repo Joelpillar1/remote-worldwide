@@ -13,12 +13,12 @@ Data snapshot: https://remotehut.remote-worldwide.workers.dev/ai-snapshot.json
 - 363 companies with 4,623 live remote roles.
 - 3,588 roles publish a yearly US dollar range. Median advertised pay: $170K.
 - Middle 50% of advertised pay: $130K to $217K.
-- 4 hiring systems run the career pages behind the roles.
+- 11 places are named across the roles, from anywhere in the world to one country.
 - A role is shown only when it has pay, a remote place and a posted date.
 
 ## How the data is made
 
-RemoteHut reads the public job list of each company's hiring system. For every role it keeps the title, the place, the pay text, the posted date and the apply link. A role is kept only when all three of pay, place and date are present. A second copy of the same title at the same company is dropped, and the apply link is checked before the role is shown.
+RemoteHut reads the public job list on each company's own careers page. For every role it keeps the title, the place, the pay text, the posted date and the apply link. A role is kept only when all three of pay, place and date are present. A second copy of the same title at the same company is dropped, and the apply link is checked before the role is shown.
 
 The salary numbers use only yearly US dollar ranges, and turn a range into its midpoint. Hourly, monthly and other currency pay stays out of the tables. Percentiles come from those midpoints. Nothing is modelled or adjusted for cost of living. The board is a sample of companies that publish pay, not the whole job market.
 
@@ -27,7 +27,7 @@ The salary numbers use only yearly US dollar ranges, and turn a range into its m
 ### RemoteHut — remote job board
 URL: https://remotehut.remote-worldwide.workers.dev/
 
-RemoteHut is a remote job board for roles with no country attached. It reads the public job lists of company career pages on Greenhouse, Lever, Ashby, Workable and SmartRecruiters, and shows a role only when the company publishes pay, a remote place and a posted date.
+RemoteHut is a remote job board for roles with no country attached. It reads the public job lists on company career pages, and shows a role only when the company publishes pay, a remote place and a posted date.
 
 Every card shows the pay range, the place the company names and the posted date. The company name and the apply link need a Google sign-in and the $2.99 a week plan on Whop. There are 363 companies and 4,623 roles on the board today.
 
@@ -42,68 +42,60 @@ Companies
 363
 Open remote roles
 4,623
-Hiring systems
-4
+Role families
+11
 Data refreshed
 2026-12-13
 Companies with the most open remote roles
 Ordered by the number of live roles on the board. A role counts once, even when a company posts it in more than one city.
 - Prolific Academic Ltd 493 roles
-Data and AI · Greenhouse
+Data and AI
 - Meridial 190 roles
-Data and AI · Greenhouse
+Data and AI
 - Coinbase 168 roles
-Engineering · Greenhouse
+Engineering
 - Samsara 144 roles
-Engineering · Greenhouse
+Engineering
 - Revolution Medicines 126 roles
-Other roles · Greenhouse
+Other roles
 - horizon3ai 114 roles
-Engineering · Ashby
+Engineering
 - GitLab 105 roles
-Engineering · Greenhouse
+Engineering
 - Reddit 94 roles
-Engineering · Greenhouse
+Engineering
 - Affirm 87 roles
-Engineering · Greenhouse
+Engineering
 - Zscaler 74 roles
-Engineering · Greenhouse
+Engineering
 - Instacart 71 roles
-Other roles · Greenhouse
+Other roles
 - Grafana Labs 64 roles
-Engineering · Greenhouse
+Engineering
 - Praxis Precision Medicines, Inc. 60 roles
-Other roles · Greenhouse
+Other roles
 - skydio 54 roles
-Other roles · Ashby
+Other roles
 - Anthropic 53 roles
-Engineering · Greenhouse
+Engineering
 - Qualtrics 49 roles
-Sales · Greenhouse
+Sales
 - ashby 46 roles
-Engineering · Ashby
+Engineering
 - Motive 46 roles
-Other roles · Greenhouse
+Other roles
 - SentinelOne 46 roles
-Engineering · Greenhouse
+Engineering
 - Databricks 44 roles
-Engineering · Greenhouse
+Engineering
 - Dropbox 43 roles
-Engineering · Greenhouse
+Engineering
 - Everpure 43 roles
-Engineering · Greenhouse
+Engineering
 - AlphaSense 42 roles
-Sales · Greenhouse
+Sales
 - hims-and-hers 41 roles
-Engineering · Ashby
-Companies by hiring system
-Each company runs its own job list. RemoteHut reads the public list of the system the company picked.
-Companies and roles on the board, by hiring system, on 2026-12-13.
-Hiring systemCompaniesRolesShare of roles
-Greenhouse 173 3,252 70%
-Ashby 166 1,277 28%
-Lever 17 65 1%
-SmartRecruiters 7 29 1%
+Engineering
 Where the roles say you can work
 A role is remote, but "remote" is not one place. The board keeps the place the company names, so you know if the role is open anywhere or only in one country.
 Remote roles by the place named in the post, on 2026-12-13.
@@ -123,394 +115,394 @@ Every company with at least one live remote role. Open a company to see its role
 Filter companies by name 363 companies
 A B C D E F G H I J K L M N O P Q R S T U V W X Z # No company matches that name.
 A
-- Affirm 87 roles Engineering Greenhouse
-- Anthropic 53 roles Engineering Greenhouse
-- ashby 46 roles Engineering Ashby
-- AlphaSense 42 roles Sales Greenhouse
-- Axiom Talent Platform 33 roles Other roles Greenhouse
-- anyone-ai 29 roles Other roles Ashby
-- Atticus 21 roles Other roles Ashby
-- Anduril Industries 17 roles Engineering Greenhouse
-- aios 16 roles Other roles Ashby
-- Addepar 15 roles Engineering Greenhouse
-- Airbnb 15 roles Data and AI Greenhouse
-- Atwell, LLC 12 roles Engineering Greenhouse
-- airwallex 11 roles Other roles Ashby
-- Axon 11 roles Engineering Greenhouse
-- Amplitude 10 roles Engineering Ashby
-- ABC Legal Services 9 roles Engineering Greenhouse
-- Axle 7 roles Data and AI Greenhouse
-- Alloy 6 roles Engineering Greenhouse
-- Apex Companies 6 roles Engineering Greenhouse
-- apex-technology-inc 4 roles Sales Ashby
-- Algolia 3 roles Sales Greenhouse
-- alpacahealth 3 roles Customer support Ashby
-- Apollo 3 roles Data and AI Ashby
-- Asana 3 roles Other roles Greenhouse
-- AbbVie 2 roles Other roles SmartRecruiters
-- ACLU 2 roles Other roles Greenhouse
-- ALTEN Technology USA 2 roles Design Greenhouse
-- astro-mechanica 2 roles Engineering Ashby
-- Atomic 2 roles Engineering Ashby
-- Abacum 1 role Product Ashby
-- AfterQuery 1 role Engineering Ashby
-- Agave 1 role Sales Ashby
-- alan 1 role Engineering Ashby
-- Alchemy 1 role Engineering Ashby
-- ALO 1 role Other roles Greenhouse
-- Anaplan 1 role Other roles Greenhouse
-- Anima 1 role Product Ashby
-- applied 1 role Engineering Ashby
-- Assembly 1 role Sales Ashby
-- AssemblyAI 1 role Other roles Greenhouse
-- Atlas 1 role Other roles Ashby
+- Affirm 87 roles Engineering
+- Anthropic 53 roles Engineering
+- ashby 46 roles Engineering
+- AlphaSense 42 roles Sales
+- Axiom Talent Platform 33 roles Other roles
+- anyone-ai 29 roles Other roles
+- Atticus 21 roles Other roles
+- Anduril Industries 17 roles Engineering
+- aios 16 roles Other roles
+- Addepar 15 roles Engineering
+- Airbnb 15 roles Data and AI
+- Atwell, LLC 12 roles Engineering
+- airwallex 11 roles Other roles
+- Axon 11 roles Engineering
+- Amplitude 10 roles Engineering
+- ABC Legal Services 9 roles Engineering
+- Axle 7 roles Data and AI
+- Alloy 6 roles Engineering
+- Apex Companies 6 roles Engineering
+- apex-technology-inc 4 roles Sales
+- Algolia 3 roles Sales
+- alpacahealth 3 roles Customer support
+- Apollo 3 roles Data and AI
+- Asana 3 roles Other roles
+- AbbVie 2 roles Other roles
+- ACLU 2 roles Other roles
+- ALTEN Technology USA 2 roles Design
+- astro-mechanica 2 roles Engineering
+- Atomic 2 roles Engineering
+- Abacum 1 role Product
+- AfterQuery 1 role Engineering
+- Agave 1 role Sales
+- alan 1 role Engineering
+- Alchemy 1 role Engineering
+- ALO 1 role Other roles
+- Anaplan 1 role Other roles
+- Anima 1 role Product
+- applied 1 role Engineering
+- Assembly 1 role Sales
+- AssemblyAI 1 role Other roles
+- Atlas 1 role Other roles
 B
-- BetterHelp 15 roles Other roles Greenhouse
-- Bitwarden 11 roles Engineering Greenhouse
-- BillionToOne 7 roles Other roles Greenhouse
-- blueberrypediatrics 5 roles Other roles Ashby
-- Benesch 4 roles Operations Greenhouse
-- Benepass 2 roles Other roles Ashby
-- Bolster 2 roles Engineering Lever
-- Box 2 roles Engineering Greenhouse
-- Buffer 2 roles Engineering Ashby
-- BackerKit 1 role Engineering Lever
-- basis-ai 1 role Other roles Ashby
-- BEUMER Group 1 role Other roles SmartRecruiters
-- Bland AI 1 role Other roles Ashby
-- bobyard 1 role Data and AI Ashby
-- Braze 1 role Other roles Greenhouse
-- Bree 1 role Data and AI Ashby
-- Bretton AI 1 role Engineering Ashby
+- BetterHelp 15 roles Other roles
+- Bitwarden 11 roles Engineering
+- BillionToOne 7 roles Other roles
+- blueberrypediatrics 5 roles Other roles
+- Benesch 4 roles Operations
+- Benepass 2 roles Other roles
+- Bolster 2 roles Engineering
+- Box 2 roles Engineering
+- Buffer 2 roles Engineering
+- BackerKit 1 role Engineering
+- basis-ai 1 role Other roles
+- BEUMER Group 1 role Other roles
+- Bland AI 1 role Other roles
+- bobyard 1 role Data and AI
+- Braze 1 role Other roles
+- Bree 1 role Data and AI
+- Bretton AI 1 role Engineering
 C
-- Coinbase 168 roles Engineering Greenhouse
-- CannonDesign 27 roles Other roles Greenhouse
-- clipboard 24 roles Other roles Ashby
-- Camunda 19 roles Engineering Ashby
-- Charlie Health 17 roles Other roles Greenhouse
-- Clera 15 roles Engineering Ashby
-- Cloudflare 13 roles Engineering Greenhouse
-- Carrot 11 roles Other roles Greenhouse
-- curri 11 roles Engineering Ashby
-- ClassDojo 9 roles Finance and legal Ashby
-- CookUnity 8 roles Data and AI Greenhouse
-- Crusoe 8 roles Other roles Ashby
-- Celonis 7 roles Engineering Greenhouse
-- CircuitHub 7 roles Engineering Ashby
-- Clever 7 roles Engineering Greenhouse
-- CoreWeave 5 roles Engineering Greenhouse
-- Canopy 4 roles Other roles Greenhouse
-- CareMessage 4 roles Other roles Ashby
-- Commure 4 roles Sales Ashby
-- Cortex 4 roles Engineering Greenhouse
-- Corvus Robotics 4 roles Product Ashby
-- Cargo 3 roles Design Greenhouse
-- cerebras 3 roles Engineering Ashby
-- Checkr 3 roles Data and AI Greenhouse
-- Curai 3 roles Data and AI Lever
-- Current 3 roles Other roles Greenhouse
-- Candid Health 2 roles Other roles Ashby
-- Caribou 2 roles Product Greenhouse
-- Carvana 2 roles Other roles Greenhouse
-- ClaimSorted 2 roles Other roles Ashby
-- campfire 1 role Other roles Ashby
-- Canonical 1 role Engineering Greenhouse
-- Castrol 1 role Other roles Greenhouse
-- Cinder 1 role Other roles Ashby
-- Circle 1 role Engineering Ashby
-- Clear 1 role Sales Greenhouse
-- ClickUp 1 role Product Ashby
-- coderabbit 1 role Marketing Ashby
-- Compass 1 role Operations Greenhouse
-- Conduit 1 role Engineering Ashby
-- Curaleaf 1 role Sales Greenhouse
+- Coinbase 168 roles Engineering
+- CannonDesign 27 roles Other roles
+- clipboard 24 roles Other roles
+- Camunda 19 roles Engineering
+- Charlie Health 17 roles Other roles
+- Clera 15 roles Engineering
+- Cloudflare 13 roles Engineering
+- Carrot 11 roles Other roles
+- curri 11 roles Engineering
+- ClassDojo 9 roles Finance and legal
+- CookUnity 8 roles Data and AI
+- Crusoe 8 roles Other roles
+- Celonis 7 roles Engineering
+- CircuitHub 7 roles Engineering
+- Clever 7 roles Engineering
+- CoreWeave 5 roles Engineering
+- Canopy 4 roles Other roles
+- CareMessage 4 roles Other roles
+- Commure 4 roles Sales
+- Cortex 4 roles Engineering
+- Corvus Robotics 4 roles Product
+- Cargo 3 roles Design
+- cerebras 3 roles Engineering
+- Checkr 3 roles Data and AI
+- Curai 3 roles Data and AI
+- Current 3 roles Other roles
+- Candid Health 2 roles Other roles
+- Caribou 2 roles Product
+- Carvana 2 roles Other roles
+- ClaimSorted 2 roles Other roles
+- campfire 1 role Other roles
+- Canonical 1 role Engineering
+- Castrol 1 role Other roles
+- Cinder 1 role Other roles
+- Circle 1 role Engineering
+- Clear 1 role Sales
+- ClickUp 1 role Product
+- coderabbit 1 role Marketing
+- Compass 1 role Operations
+- Conduit 1 role Engineering
+- Curaleaf 1 role Sales
 D
-- Databricks 44 roles Engineering Greenhouse
-- Dropbox 43 roles Engineering Greenhouse
-- DoorDash USA 36 roles Other roles Greenhouse
-- DEPT® 28 roles Other roles Greenhouse
-- Deepgram 26 roles Data and AI Ashby
-- Datadog 23 roles Engineering Greenhouse
-- Datavant 20 roles Operations Greenhouse
-- Double 9 roles Engineering Ashby
-- dualentry 6 roles Engineering Ashby
-- Discord 5 roles Engineering Greenhouse
-- Ditto 5 roles Engineering Ashby
-- Daybreak Health 4 roles Other roles Greenhouse
-- decagon 3 roles Other roles Ashby
+- Databricks 44 roles Engineering
+- Dropbox 43 roles Engineering
+- DoorDash USA 36 roles Other roles
+- DEPT® 28 roles Other roles
+- Deepgram 26 roles Data and AI
+- Datadog 23 roles Engineering
+- Datavant 20 roles Operations
+- Double 9 roles Engineering
+- dualentry 6 roles Engineering
+- Discord 5 roles Engineering
+- Ditto 5 roles Engineering
+- Daybreak Health 4 roles Other roles
+- decagon 3 roles Other roles
 E
-- Everpure 43 roles Engineering Greenhouse
-- Esri 11 roles Other roles Greenhouse
-- Extend 10 roles Data and AI Greenhouse
-- Eve 7 roles Sales Greenhouse
-- eightsleep 1 role Finance and legal Ashby
-- EliseAI 1 role Other roles Ashby
-- everai 1 role Other roles Ashby
-- Every 1 role Sales Ashby
+- Everpure 43 roles Engineering
+- Esri 11 roles Other roles
+- Extend 10 roles Data and AI
+- Eve 7 roles Sales
+- eightsleep 1 role Finance and legal
+- EliseAI 1 role Other roles
+- everai 1 role Other roles
+- Every 1 role Sales
 F
-- fieldguide 27 roles Engineering Ashby
-- Fivetran 17 roles Engineering Greenhouse
-- fluidstack 12 roles Other roles Ashby
-- finni-health 8 roles Other roles Ashby
-- fireworks 7 roles Sales Ashby
-- Freshpaint 6 roles Engineering Ashby
-- Flexport 5 roles Engineering Greenhouse
-- Fin 3 roles Engineering Greenhouse
-- Flai 3 roles Sales Ashby
-- Focal Systems 3 roles Data and AI Greenhouse
-- formenergy 2 roles Engineering Ashby
-- FeverUp 1 role Other roles Greenhouse
-- Finary.com 1 role Data and AI Ashby
-- Fonio 1 role Engineering Ashby
+- fieldguide 27 roles Engineering
+- Fivetran 17 roles Engineering
+- fluidstack 12 roles Other roles
+- finni-health 8 roles Other roles
+- fireworks 7 roles Sales
+- Freshpaint 6 roles Engineering
+- Flexport 5 roles Engineering
+- Fin 3 roles Engineering
+- Flai 3 roles Sales
+- Focal Systems 3 roles Data and AI
+- formenergy 2 roles Engineering
+- FeverUp 1 role Other roles
+- Finary.com 1 role Data and AI
+- Fonio 1 role Engineering
 G
-- GitLab 105 roles Engineering Greenhouse
-- Grafana Labs 64 roles Engineering Greenhouse
-- Glean 29 roles Engineering Greenhouse
-- GiveDirectly 13 roles Other roles Greenhouse
-- General Legal 5 roles Other roles Greenhouse
-- Green Thumb 4 roles Other roles Greenhouse
-- ghj 2 roles Finance and legal Lever
-- GOAT Group 2 roles Engineering Greenhouse
-- GoLinks 2 roles Customer support Ashby
-- Garage 1 role Sales Ashby
-- Glide 1 role Sales Ashby
-- GovDash 1 role Other roles Ashby
-- greatquestion 1 role Sales Ashby
+- GitLab 105 roles Engineering
+- Grafana Labs 64 roles Engineering
+- Glean 29 roles Engineering
+- GiveDirectly 13 roles Other roles
+- General Legal 5 roles Other roles
+- Green Thumb 4 roles Other roles
+- ghj 2 roles Finance and legal
+- GOAT Group 2 roles Engineering
+- GoLinks 2 roles Customer support
+- Garage 1 role Sales
+- Glide 1 role Sales
+- GovDash 1 role Other roles
+- greatquestion 1 role Sales
 H
-- horizon3ai 114 roles Engineering Ashby
-- hims-and-hers 41 roles Engineering Ashby
-- Human Interest 31 roles Other roles Greenhouse
-- Hopper 17 roles Data and AI Ashby
-- HubSpot 13 roles Engineering Greenhouse
-- Hearst 10 roles Product Greenhouse
-- H1 7 roles Other roles Lever
-- handshake 7 roles Customer support Ashby
-- harvey 7 roles Engineering Ashby
-- higgsfieldai 7 roles Other roles Ashby
-- House Buyers of America 5 roles Other roles Greenhouse
-- HackerRank 2 roles Sales Greenhouse
-- Humanly 2 roles Sales Ashby
-- Help Scout 1 role Product Ashby
+- horizon3ai 114 roles Engineering
+- hims-and-hers 41 roles Engineering
+- Human Interest 31 roles Other roles
+- Hopper 17 roles Data and AI
+- HubSpot 13 roles Engineering
+- Hearst 10 roles Product
+- H1 7 roles Other roles
+- handshake 7 roles Customer support
+- harvey 7 roles Engineering
+- higgsfieldai 7 roles Other roles
+- House Buyers of America 5 roles Other roles
+- HackerRank 2 roles Sales
+- Humanly 2 roles Sales
+- Help Scout 1 role Product
 I
-- Instacart 71 roles Other roles Greenhouse
-- iCapital 3 roles Other roles Greenhouse
-- Ironclad 3 roles Sales Ashby
-- InfluxData 2 roles Engineering Ashby
+- Instacart 71 roles Other roles
+- iCapital 3 roles Other roles
+- Ironclad 3 roles Sales
+- InfluxData 2 roles Engineering
 J
-- Jensen Hughes 10 roles Engineering Greenhouse
-- Jerry 7 roles Marketing Ashby
-- Julius 1 role Data and AI Ashby
-- junction 1 role Operations Ashby
+- Jensen Hughes 10 roles Engineering
+- Jerry 7 roles Marketing
+- Julius 1 role Data and AI
+- junction 1 role Operations
 K
-- Kit 8 roles Product Ashby
-- K2 Space 7 roles Design Greenhouse
-- Kalshi 7 roles Operations Greenhouse
-- Konecranes 4 roles Operations SmartRecruiters
-- Kite 3 roles Other roles Ashby
-- kodex 3 roles Customer support Ashby
-- Kastle 1 role Data and AI Ashby
+- Kit 8 roles Product
+- K2 Space 7 roles Design
+- Kalshi 7 roles Operations
+- Konecranes 4 roles Operations
+- Kite 3 roles Other roles
+- kodex 3 roles Customer support
+- Kastle 1 role Data and AI
 L
-- legionhealth 14 roles Other roles Ashby
-- Lithic 9 roles Engineering Greenhouse
-- lilt-production 8 roles Operations Ashby
-- Lattice 6 roles Sales Greenhouse
-- Latent 3 roles Other roles Ashby
-- lessen 3 roles Other roles Lever
-- Long Term Stock Exchange 3 roles Finance and legal Greenhouse
-- langchain 2 roles Data and AI Ashby
-- Legalist 1 role Finance and legal Greenhouse
-- legora 1 role Other roles Ashby
-- lightspeedhq 1 role Other roles Ashby
-- Loenbro 1 role Other roles Greenhouse
+- legionhealth 14 roles Other roles
+- Lithic 9 roles Engineering
+- lilt-production 8 roles Operations
+- Lattice 6 roles Sales
+- Latent 3 roles Other roles
+- lessen 3 roles Other roles
+- Long Term Stock Exchange 3 roles Finance and legal
+- langchain 2 roles Data and AI
+- Legalist 1 role Finance and legal
+- legora 1 role Other roles
+- lightspeedhq 1 role Other roles
+- Loenbro 1 role Other roles
 M
-- Meridial 190 roles Data and AI Greenhouse
-- Motive 46 roles Other roles Greenhouse
-- Metabase 17 roles Engineering Lever
-- May Mobility 14 roles Data and AI Greenhouse
-- Manifest 5 roles Engineering Greenhouse
-- Meadow 5 roles Engineering Ashby
-- Mixpanel 4 roles Engineering Greenhouse
-- Modern Health 4 roles Other roles Greenhouse
-- menta 3 roles Other roles Lever
-- Maven 2 roles Engineering Ashby
-- monday.com 2 roles Other roles Ashby
-- Mantis 1 role Operations Greenhouse
-- Mozilla 1 role Other roles Greenhouse
-- Mux 1 role Engineering Ashby
+- Meridial 190 roles Data and AI
+- Motive 46 roles Other roles
+- Metabase 17 roles Engineering
+- May Mobility 14 roles Data and AI
+- Manifest 5 roles Engineering
+- Meadow 5 roles Engineering
+- Mixpanel 4 roles Engineering
+- Modern Health 4 roles Other roles
+- menta 3 roles Other roles
+- Maven 2 roles Engineering
+- monday.com 2 roles Other roles
+- Mantis 1 role Operations
+- Mozilla 1 role Other roles
+- Mux 1 role Engineering
 N
-- Nebius 24 roles Engineering Greenhouse
-- NICE 14 roles Engineering Greenhouse
-- Natera 7 roles Data and AI Greenhouse
-- Netlify 4 roles Data and AI Greenhouse
-- Nash 3 roles Data and AI Ashby
-- Navan 3 roles Engineering Greenhouse
-- NielsenIQ 2 roles Customer support SmartRecruiters
-- Nira Energy 2 roles Sales Greenhouse
-- Nourish 2 roles Other roles Greenhouse
-- Nova Credit 2 roles Engineering Greenhouse
-- Nectar 1 role Engineering Ashby
-- Nex 1 role Design Greenhouse
-- ninjavan 1 role Other roles Lever
-- Novig 1 role Other roles Ashby
-- Nowadays 1 role Other roles Ashby
+- Nebius 24 roles Engineering
+- NICE 14 roles Engineering
+- Natera 7 roles Data and AI
+- Netlify 4 roles Data and AI
+- Nash 3 roles Data and AI
+- Navan 3 roles Engineering
+- NielsenIQ 2 roles Customer support
+- Nira Energy 2 roles Sales
+- Nourish 2 roles Other roles
+- Nova Credit 2 roles Engineering
+- Nectar 1 role Engineering
+- Nex 1 role Design
+- ninjavan 1 role Other roles
+- Novig 1 role Other roles
+- Nowadays 1 role Other roles
 O
-- Olsson 39 roles Data and AI Greenhouse
-- Oklo 35 roles Engineering Greenhouse
-- Oscar Health 31 roles Other roles Greenhouse
-- OpenAI 30 roles Data and AI Ashby
-- Owner 28 roles Engineering Ashby
-- onebrief 24 roles Other roles Ashby
-- Oneleet 7 roles Product Ashby
-- OpenTable 7 roles Other roles Greenhouse
-- Okta 4 roles Engineering Greenhouse
-- Odeko 3 roles Other roles Greenhouse
-- Orchestra 3 roles Other roles Greenhouse
-- OOS Management Corp. 2 roles Other roles Greenhouse
-- Observe.AI 1 role Sales Greenhouse
-- One Medical 1 role Customer support Greenhouse
-- Opencall 1 role Sales Ashby
-- OpenSea 1 role Engineering Ashby
-- Osmosis 1 role Marketing Greenhouse
-- Outschool 1 role Finance and legal Ashby
-- Outset 1 role Other roles Ashby
-- overview 1 role Operations Ashby
-- Oyster 1 role Marketing Ashby
+- Olsson 39 roles Data and AI
+- Oklo 35 roles Engineering
+- Oscar Health 31 roles Other roles
+- OpenAI 30 roles Data and AI
+- Owner 28 roles Engineering
+- onebrief 24 roles Other roles
+- Oneleet 7 roles Product
+- OpenTable 7 roles Other roles
+- Okta 4 roles Engineering
+- Odeko 3 roles Other roles
+- Orchestra 3 roles Other roles
+- OOS Management Corp. 2 roles Other roles
+- Observe.AI 1 role Sales
+- One Medical 1 role Customer support
+- Opencall 1 role Sales
+- OpenSea 1 role Engineering
+- Osmosis 1 role Marketing
+- Outschool 1 role Finance and legal
+- Outset 1 role Other roles
+- overview 1 role Operations
+- Oyster 1 role Marketing
 P
-- Prolific Academic Ltd 493 roles Data and AI Greenhouse
-- Praxis Precision Medicines, Inc. 60 roles Other roles Greenhouse
-- prompt 29 roles Other roles Ashby
-- Planet 18 roles Engineering Greenhouse
-- PlayStation Global 13 roles Data and AI Greenhouse
-- plaid 10 roles Other roles Ashby
-- PagerDuty 9 roles Other roles Greenhouse
-- Postscript 7 roles Engineering Greenhouse
-- Phaidra 5 roles Data and AI Greenhouse
-- Pinterest 4 roles Data and AI Greenhouse
-- Prolific 4 roles Data and AI Greenhouse
-- Pelago 3 roles Other roles Greenhouse
-- People.ai 3 roles Operations Lever
-- PicnicAI 3 roles Customer support Greenhouse
-- Power Digital 3 roles Other roles Greenhouse
-- PermitFlow 2 roles Operations Ashby
-- PSI CRO 2 roles Other roles SmartRecruiters
-- Pair Team 1 role Other roles Greenhouse
-- Paragon 1 role Sales Ashby
-- Pear-VC 1 role Customer support Ashby
-- Perplexity 1 role Engineering Ashby
-- Pocket 1 role Other roles Ashby
-- PostHog 1 role Engineering Ashby
-- Pylon 1 role Other roles Ashby
+- Prolific Academic Ltd 493 roles Data and AI
+- Praxis Precision Medicines, Inc. 60 roles Other roles
+- prompt 29 roles Other roles
+- Planet 18 roles Engineering
+- PlayStation Global 13 roles Data and AI
+- plaid 10 roles Other roles
+- PagerDuty 9 roles Other roles
+- Postscript 7 roles Engineering
+- Phaidra 5 roles Data and AI
+- Pinterest 4 roles Data and AI
+- Prolific 4 roles Data and AI
+- Pelago 3 roles Other roles
+- People.ai 3 roles Operations
+- PicnicAI 3 roles Customer support
+- Power Digital 3 roles Other roles
+- PermitFlow 2 roles Operations
+- PSI CRO 2 roles Other roles
+- Pair Team 1 role Other roles
+- Paragon 1 role Sales
+- Pear-VC 1 role Customer support
+- Perplexity 1 role Engineering
+- Pocket 1 role Other roles
+- PostHog 1 role Engineering
+- Pylon 1 role Other roles
 Q
-- Qualtrics 49 roles Sales Greenhouse
-- Quo (fka OpenPhone) 16 roles Engineering Ashby
-- Qventus 10 roles Customer support Greenhouse
-- Quince 4 roles Other roles Greenhouse
-- Quartzy 2 roles Other roles Lever
+- Qualtrics 49 roles Sales
+- Quo (fka OpenPhone) 16 roles Engineering
+- Qventus 10 roles Customer support
+- Quince 4 roles Other roles
+- Quartzy 2 roles Other roles
 R
-- Revolution Medicines 126 roles Other roles Greenhouse
-- Reddit 94 roles Engineering Greenhouse
-- render 37 roles Engineering Ashby
-- Runway 28 roles Data and AI Ashby
-- ramp 23 roles Engineering Ashby
-- roboflow 22 roles Engineering Ashby
-- Rubrik Job Board 19 roles Product Greenhouse
-- Reacher 11 roles Product Ashby
-- Recidiviz 11 roles Data and AI Greenhouse
-- Rescale 11 roles Engineering Ashby
-- Rocket Money 8 roles Engineering Greenhouse
-- Roofr 3 roles Sales Greenhouse
-- Reformation 2 roles Other roles Greenhouse
-- Replit 2 roles Marketing Ashby
-- rivianvw.tech 2 roles Engineering Ashby
-- roshalimaging 2 roles Other roles Lever
-- reducto 1 role Sales Ashby
+- Revolution Medicines 126 roles Other roles
+- Reddit 94 roles Engineering
+- render 37 roles Engineering
+- Runway 28 roles Data and AI
+- ramp 23 roles Engineering
+- roboflow 22 roles Engineering
+- Rubrik Job Board 19 roles Product
+- Reacher 11 roles Product
+- Recidiviz 11 roles Data and AI
+- Rescale 11 roles Engineering
+- Rocket Money 8 roles Engineering
+- Roofr 3 roles Sales
+- Reformation 2 roles Other roles
+- Replit 2 roles Marketing
+- rivianvw.tech 2 roles Engineering
+- roshalimaging 2 roles Other roles
+- reducto 1 role Sales
 S
-- Samsara 144 roles Engineering Greenhouse
-- skydio 54 roles Other roles Ashby
-- SentinelOne 46 roles Engineering Greenhouse
-- snowflake 23 roles Engineering Ashby
-- Summit Therapeutics 22 roles Other roles Greenhouse
-- SOSi 17 roles Other roles SmartRecruiters
-- Sezzle 16 roles Engineering Greenhouse
-- scribe 14 roles Engineering Ashby
-- Sierra 11 roles Sales Ashby
-- Stepful 10 roles Other roles Ashby
-- Submittable 7 roles Sales Greenhouse
-- STR 5 roles Engineering Greenhouse
-- SharkNinja 3 roles Other roles Greenhouse
-- Spade 3 roles Data and AI Ashby
-- Speechify 3 roles Product Greenhouse
-- Synapticure 3 roles Other roles Lever
-- Scout Motors 2 roles Engineering Greenhouse
-- Short Story 2 roles Engineering Ashby
-- Slash 2 roles Customer support Ashby
-- SPS North America 2 roles Sales Greenhouse
-- Stacker 2 roles Design Ashby
-- Salient 1 role Data and AI Ashby
-- sardine 1 role Engineering Ashby
-- Sola 1 role Data and AI Ashby
-- SpruceID 1 role Operations Ashby
-- Stable 1 role Product Ashby
-- Stoke Space 1 role Sales Greenhouse
-- Strada 1 role Sales Ashby
-- Stripe 1 role Engineering Greenhouse
-- Syngenta Group 1 role Product SmartRecruiters
+- Samsara 144 roles Engineering
+- skydio 54 roles Other roles
+- SentinelOne 46 roles Engineering
+- snowflake 23 roles Engineering
+- Summit Therapeutics 22 roles Other roles
+- SOSi 17 roles Other roles
+- Sezzle 16 roles Engineering
+- scribe 14 roles Engineering
+- Sierra 11 roles Sales
+- Stepful 10 roles Other roles
+- Submittable 7 roles Sales
+- STR 5 roles Engineering
+- SharkNinja 3 roles Other roles
+- Spade 3 roles Data and AI
+- Speechify 3 roles Product
+- Synapticure 3 roles Other roles
+- Scout Motors 2 roles Engineering
+- Short Story 2 roles Engineering
+- Slash 2 roles Customer support
+- SPS North America 2 roles Sales
+- Stacker 2 roles Design
+- Salient 1 role Data and AI
+- sardine 1 role Engineering
+- Sola 1 role Data and AI
+- SpruceID 1 role Operations
+- Stable 1 role Product
+- Stoke Space 1 role Sales
+- Strada 1 role Sales
+- Stripe 1 role Engineering
+- Syngenta Group 1 role Product
 T
-- Toast 40 roles Engineering Greenhouse
-- Teleport 26 roles Engineering Ashby
-- thumbtack 19 roles Data and AI Ashby
-- telus-digital 15 roles Engineering Ashby
-- talkiatry 13 roles Other roles Ashby
-- The New York Times 5 roles Other roles Greenhouse
-- tailor 4 roles Engineering Ashby
-- tremendous 2 roles Customer support Ashby
-- True Anomaly 2 roles Marketing Greenhouse
-- TEGNA Inc. 1 role Product Greenhouse
-- Tennr 1 role Other roles Ashby
-- The Scion Group 1 role Other roles Greenhouse
-- The United Firm | La Liga Defensora, APC 1 role Other roles Greenhouse
-- Thera 1 role Marketing Ashby
-- Thunkable 1 role Sales Lever
-- Typeform 1 role Sales Greenhouse
+- Toast 40 roles Engineering
+- Teleport 26 roles Engineering
+- thumbtack 19 roles Data and AI
+- telus-digital 15 roles Engineering
+- talkiatry 13 roles Other roles
+- The New York Times 5 roles Other roles
+- tailor 4 roles Engineering
+- tremendous 2 roles Customer support
+- True Anomaly 2 roles Marketing
+- TEGNA Inc. 1 role Product
+- Tennr 1 role Other roles
+- The Scion Group 1 role Other roles
+- The United Firm | La Liga Defensora, APC 1 role Other roles
+- Thera 1 role Marketing
+- Thunkable 1 role Sales
+- Typeform 1 role Sales
 U
-- Upstream Rehabilitation 3 roles Other roles Greenhouse
-- Ursa Major 3 roles Engineering Greenhouse
-- Understood Care 2 roles Other roles Greenhouse
-- UserGems 2 roles Other roles Greenhouse
+- Upstream Rehabilitation 3 roles Other roles
+- Ursa Major 3 roles Engineering
+- Understood Care 2 roles Other roles
+- UserGems 2 roles Other roles
 V
-- Voyager Technologies, Inc. 38 roles Engineering Greenhouse
-- Vetcove 27 roles Other roles Ashby
-- vanta 22 roles Engineering Ashby
-- Veeam Software 20 roles Data and AI Greenhouse
-- Valtech 8 roles Other roles Greenhouse
-- Vitalize 7 roles Customer support Ashby
-- versemedical 4 roles Other roles Ashby
-- Via 4 roles Other roles Greenhouse
-- Vitable Health 3 roles Sales Ashby
-- Valkai 2 roles Engineering Ashby
-- Vector 2 roles Engineering Ashby
-- Vercel 2 roles Engineering Greenhouse
-- VergeSense 1 role Marketing Lever
-- Veriff 1 role Product Greenhouse
-- Verkada 1 role Engineering Greenhouse
-- Vibe 1 role Engineering Ashby
-- voize 1 role Product Ashby
+- Voyager Technologies, Inc. 38 roles Engineering
+- Vetcove 27 roles Other roles
+- vanta 22 roles Engineering
+- Veeam Software 20 roles Data and AI
+- Valtech 8 roles Other roles
+- Vitalize 7 roles Customer support
+- versemedical 4 roles Other roles
+- Via 4 roles Other roles
+- Vitable Health 3 roles Sales
+- Valkai 2 roles Engineering
+- Vector 2 roles Engineering
+- Vercel 2 roles Engineering
+- VergeSense 1 role Marketing
+- Veriff 1 role Product
+- Verkada 1 role Engineering
+- Vibe 1 role Engineering
+- voize 1 role Product
 W
-- Wikimedia Foundation 12 roles Engineering Greenhouse
-- WelbeHealth 11 roles Operations Greenhouse
-- Waymo 3 roles Other roles Greenhouse
-- weloglobal 3 roles Other roles Lever
-- whoop 2 roles Finance and legal Ashby
-- Watershed 1 role Finance and legal Ashby
+- Wikimedia Foundation 12 roles Engineering
+- WelbeHealth 11 roles Operations
+- Waymo 3 roles Other roles
+- weloglobal 3 roles Other roles
+- whoop 2 roles Finance and legal
+- Watershed 1 role Finance and legal
 X
-- xsolla 11 roles Engineering Lever
+- xsolla 11 roles Engineering
 Z
-- Zscaler 74 roles Engineering Greenhouse
-- zip 13 roles Sales Ashby
-- Zipline 4 roles Other roles Greenhouse
-- ZBiotics 2 roles Design Greenhouse
+- Zscaler 74 roles Engineering
+- zip 13 roles Sales
+- Zipline 4 roles Other roles
+- ZBiotics 2 roles Design
 #
-- 0x 5 roles Engineering Ashby
+- 0x 5 roles Engineering
 FAQ
 Questions people ask
 How many companies hire remotely on RemoteHut?
@@ -518,13 +510,13 @@ How many companies hire remotely on RemoteHut?
 Which companies have the most remote roles?
 Prolific Academic Ltd has the most open roles (493), followed by Meridial, Coinbase, Samsara. Role counts change as companies post and close roles.
 Where do the company roles come from?
-Each company runs its hiring on one of five systems: Greenhouse, Lever, Ashby, Workable or SmartRecruiters. RemoteHut reads the public job list of that system and keeps the roles that show pay, a remote place and a posted date.
+Every role comes from the company's own public careers page. RemoteHut reads that page and keeps the roles that show pay, a remote place and a posted date. No role is copied from another job board.
 Why do I need to sign in to see a company on the job board?
 The company directory is open to everyone. On the job board, a role card keeps the company hidden until you sign in with Google, because the board is a paid product. Every apply link still goes to the company's own careers page.
 Keep reading
 - Remote salaries by role family — what the board's roles advertise.
 - What the board's data says about remote hiring — teams, places and pay.
-- Where remote jobs are published — the five hiring systems, explained.
+- Where remote jobs are published — why the company page is the source to trust.
 - The remote job board — every role with pay, place and posted date.
 
 ### Remote job salaries by role
@@ -583,7 +575,7 @@ A role is counted only when the company publishes pay in US dollars per year. Ro
 How often does the data change?
 The board is read again on each crawl. The last refresh was 2026-12-13, and this page is rebuilt from that data.
 How this page is made
-RemoteHut reads the public job list of each company's hiring system: Greenhouse, Lever, Ashby, Workable or SmartRecruiters. For every role we keep the title, the place, the pay text, the posted date and the apply link. A role is shown once per company and title.
+RemoteHut reads the public job list on each company's own careers page. For every role we keep the title, the place, the pay text, the posted date and the apply link. A role is shown once per company and title.
 On this page, a yearly US dollar range becomes its midpoint. A role with no yearly US dollar range stays out of the tables, so the numbers are not mixed with hourly or monthly pay. Percentiles come from those midpoints. Nothing is modelled, adjusted for cost of living or inferred from a title.
 The board is a sample of companies that publish pay, not the whole job market. Read the numbers as "what these companies advertise", and use them to set your own range.
 See the companies behind the numbers
@@ -593,7 +585,7 @@ URL: https://remotehut.remote-worldwide.workers.dev/blog/
 
 Notes
 Remote work notes
-Short pieces about remote hiring, pay and the hiring systems behind company career pages. Each one uses the data on this board, and says where the numbers come from.
+Short pieces about remote hiring, pay and the company career pages behind remote roles. Each one uses the data on this board, and says where the numbers come from.
 All notes
 2026-12-13 · 6 min read
 What 4,623 remote roles say about remote hiring in 2026
@@ -604,8 +596,8 @@ How to read a pay range on a remote job post
 The number on a remote job post is a band, and the band has rules. Here is how to read it before you send an application.
 Read the note
 2026-11-28 · 5 min read
-Where remote jobs are published: five hiring systems
-Most companies do not build a job page. They rent one. These five systems run the career pages behind a large share of remote roles.
+Where remote jobs are published: follow the company career page
+Most companies do not build a job page. They rent one, and the list behind it is public. Read the company page, not a copy of it.
 Read the note
 The data behind the notes
 - Remote companies hiring now — 363 companies and their open roles.
@@ -622,7 +614,7 @@ The numbers in one place
 - 363 companies had at least one live remote role on 2026-12-13.
 - 4,623 roles passed the board's three rules, after removing repeats.
 - 3,588 roles showed a yearly US dollar range. The middle one pays $170K.
-- 4 hiring systems run the career pages behind the roles.
+- 11 places are named across the roles, from anywhere in the world to one country.
 Engineering is not the whole story
 Engineering is the biggest group, but sales, support and operations are close behind on the board, and they often pay more than people expect. The table below groups roles by the work in the title, then takes the middle advertised salary for each group.
 Advertised yearly pay by role family, on 2026-12-13.
@@ -656,14 +648,6 @@ A few companies keep a large list open all year. That is not the same as fast hi
 - Samsara — 144 open roles, mostly engineering.
 - Revolution Medicines — 126 open roles, mostly other roles.
 - horizon3ai — 114 open roles, mostly engineering.
-Five systems, one board
-Almost every company runs its career page on a hiring system rather than its own code. The five below cover the whole board. The share tells you where a new remote role is most likely to appear first.
-Companies and roles by hiring system, on 2026-12-13.
-Hiring systemCompaniesRoles
-Greenhouse 173 3,252
-Ashby 166 1,277
-Lever 17 65
-SmartRecruiters 7 29
 What this data is not
 This is a sample, not the market. It counts companies whose careers pages publish pay, and it leaves out roles with no pay text, no place or no date. Companies that hide pay are missing from the salary numbers. Use the figures to compare roles on the board, and read them as what these companies advertise, not as a national average.
 The board is read again on each crawl, and this page is rebuilt from the same data. Look at the refresh date at the top before you quote a number.
@@ -725,22 +709,22 @@ Ask for the range before the first interview. A company that will not give a ran
 Written by the RemoteHut team. Last updated 2026-12-14.
 See remote salaries by role · Read the 2026 data note
 
-### Where remote jobs are published: five hiring systems
+### Where remote jobs are published: follow the company career page
 URL: https://remotehut.remote-worldwide.workers.dev/blog/where-remote-jobs-are-published/
 
 Explainer · 28 Nov 2026 · 5 min read
-Where remote jobs are published: five hiring systems
-Most companies do not build a job page. They rent one. Five hiring systems run the career pages behind most of the remote roles on this board, and each one leaves a public list you can read.
+Where remote jobs are published: follow the company career page
+Most companies do not build a job page. They rent one, and the list behind it is public. The company career page is where a remote role really lives.
 The career page is a front
 When you open a company's careers page, the page usually belongs to the company and the list belongs to a hiring system. The system stores the roles, takes the applications and tells the company when someone applies. The company keeps its own address, so the link you share still looks like the company.
 This matters for a job hunt because the same role can appear on a board, on a social post and on the company page, with three different dates and sometimes two different pay ranges. The company page is the one that counts.
-The five systems on this board
-- Greenhouse — common at venture-backed software companies. The public list sits under the company domain, which makes it easy to check a role.
-- Lever — common at startups and design-led teams. The list shows the team and the place for each role.
-- Ashby — common at newer companies. Many lists publish a pay range and a place in the same view.
-- Workable — common at smaller companies and agencies across Europe.
-- SmartRecruiters — common at larger companies with many countries and many roles.
-Each system has its own address for the public list. RemoteHut reads that address, keeps the roles that show pay, a place and a date, and links every card to the company's own page.
+What a public job list shows
+A hiring system publishes the roles a company has open. The company keeps its own address, so the same role has one page you can check. A good list gives you four things for each role:
+- The title — the work, in the company's own words.
+- The place — where the role can be done, named by the company.
+- The pay — a range the company is willing to pay, when it publishes one.
+- The date and the apply link — when the role went up, and where to apply.
+RemoteHut reads those public lists, keeps the roles that show pay, a place and a date, and links every card to the company's own page.
 Why a role can be on one board and not another
 A board can read a list it does not have. If a company uses a system nobody reads, or hides its list, the role will not appear. Some companies also post to a board before they post to their own page, so a role can appear in two places on two dates. The date on the card is the date the company gave, not the date the board found it.
 How to check a role in under a minute
@@ -753,7 +737,7 @@ If you want the first look at a new role, follow the companies you like, not onl
 FAQ
 Hiring system questions
 What is a hiring system?
-A hiring system is the software a company uses to publish roles and take applications. Greenhouse, Lever, Ashby, Workable and SmartRecruiters are five of the most common. The company keeps its own career page address, and the system serves the job list behind it.
+A hiring system is the software a company uses to publish roles and take applications. The company keeps its own career page address, and the system serves the job list behind it.
 Why does the apply link go to the company page?
 Because that is where the role really lives. RemoteHut stores the link the company published, so you apply on the company site and not on a copy. If a role closes, the company page is the first place that shows it.
 How can I tell a remote job is real?
@@ -761,7 +745,7 @@ Open the apply link. The role should be on the company domain with the same titl
 Why do some roles disappear from the board?
 A role leaves the board when the company removes it from its job list or the apply link stops answering. RemoteHut checks the link and drops roles that return a "not found" answer.
 Written by the RemoteHut team. Last updated 2026-12-14.
-See the companies by hiring system · Next: how to read a pay range
+See the companies on the board · Next: how to read a pay range
 
 ## How to cite
 

@@ -4,11 +4,11 @@ Site: https://remotehut.remote-worldwide.workers.dev
 Name: RemoteHut
 Language: en
 Last data refresh: 2026-12-13
-Generated: 2026-12-13
+Generated: 2026-12-14
 
 ## What this site is
 
-RemoteHut is a remote job board. It reads the public job lists of company career pages on Greenhouse, Lever, Ashby, Workable and SmartRecruiters. It keeps a role only when the company publishes pay, a remote place and a posted date. Today the board has 363 companies and 4,623 roles, and 3,588 of those roles publish a yearly US dollar range.
+RemoteHut is a remote job board. It reads the public job lists on company career pages. It keeps a role only when the company publishes pay, a remote place and a posted date. Today the board has 363 companies and 4,623 roles, and 3,588 of those roles publish a yearly US dollar range.
 
 ## May AI systems read and quote this site?
 

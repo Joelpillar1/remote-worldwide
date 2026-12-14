@@ -60,16 +60,6 @@ const money = (value) => {
 
 const pct = (part, whole) => (whole === 0 ? '0%' : `${Math.round((part / whole) * 100)}%`);
 
-const SOURCE_LABEL = {
-  ashby: 'Ashby',
-  greenhouse: 'Greenhouse',
-  lever: 'Lever',
-  smartrecruiters: 'SmartRecruiters',
-  workable: 'Workable',
-};
-
-const sourceLabel = (source) => SOURCE_LABEL[String(source ?? '').toLowerCase()] ?? 'Careers page';
-
 /** Reads "$153K – $213K" or "$120,000" as a yearly USD range. Skips hourly and monthly pay. */
 function annualPay(text) {
   const raw = String(text ?? '').trim();
@@ -228,18 +218,6 @@ const families = [...familyStats.values()]
   })
   .filter((entry) => entry.paid >= 3)
   .sort((a, b) => b.median - a.median || b.paid - a.paid);
-
-const sourceStats = new Map();
-for (const company of companies) {
-  let entry = sourceStats.get(company.source);
-  if (!entry) {
-    entry = { source: company.source, companies: 0, roles: 0 };
-    sourceStats.set(company.source, entry);
-  }
-  entry.companies += 1;
-  entry.roles += company.roles;
-}
-const sources = [...sourceStats.values()].sort((a, b) => b.roles - a.roles);
 
 const placeStats = new Map();
 for (const job of jobs) {
@@ -467,24 +445,13 @@ const companyFaq = [
   },
   {
     q: 'Where do the company roles come from?',
-    a: 'Each company runs its hiring on one of five systems: Greenhouse, Lever, Ashby, Workable or SmartRecruiters. RemoteHut reads the public job list of that system and keeps the roles that show pay, a remote place and a posted date.',
+    a: "Every role comes from the company's own public careers page. RemoteHut reads that page and keeps the roles that show pay, a remote place and a posted date. No role is copied from another job board.",
   },
   {
     q: 'Why do I need to sign in to see a company on the job board?',
     a: 'The company directory is open to everyone. On the job board, a role card keeps the company hidden until you sign in with Google, because the board is a paid product. Every apply link still goes to the company\'s own careers page.',
   },
 ];
-
-const sourceRows = sources
-  .map(
-    (entry) => `<tr>
-      <th scope="row">${esc(sourceLabel(entry.source))}</th>
-      <td>${number(entry.companies)}</td>
-      <td>${number(entry.roles)}</td>
-      <td>${pct(entry.roles, totalRoles)}</td>
-    </tr>`,
-  )
-  .join('\n      ');
 
 const placeRows = places
   .slice(0, 10)
@@ -503,7 +470,7 @@ const topCards = companies
     (company) => `<li class="content-card">
       <a class="content-card-name" href="/dashboard?company=${encodeURIComponent(company.id)}">${esc(company.name)}</a>
       <p class="content-card-big">${number(company.roles)} <span>roles</span></p>
-      <p class="content-card-meta">${esc(company.topFamily)} · ${esc(sourceLabel(company.source))}</p>
+      <p class="content-card-meta">${esc(company.topFamily)}</p>
     </li>`,
   )
   .join('\n    ');
@@ -517,7 +484,6 @@ const companyGroups = letters
           <a class="company-name" href="/dashboard?company=${encodeURIComponent(company.id)}">${esc(company.name)}</a>
           <span class="company-role-count">${number(company.roles)} ${company.roles === 1 ? 'role' : 'roles'}</span>
           <span class="company-family">${esc(company.topFamily)}</span>
-          <span class="company-source">${esc(sourceLabel(company.source))}</span>
         </li>`,
       )
       .join('\n        ');
@@ -548,7 +514,7 @@ const companiesBody = `<section class="content-hero">
   <dl>
     <div><dt>Companies</dt><dd>${number(totalCompanies)}</dd></div>
     <div><dt>Open remote roles</dt><dd>${number(totalRoles)}</dd></div>
-    <div><dt>Hiring systems</dt><dd>${sources.length}</dd></div>
+    <div><dt>Role families</dt><dd>${families.length}</dd></div>
     <div><dt>Data refreshed</dt><dd>${esc(crawledAt)}</dd></div>
   </dl>
 </section>
@@ -559,20 +525,6 @@ const companiesBody = `<section class="content-hero">
   <ul class="content-cards">
     ${topCards}
   </ul>
-</section>
-
-<section class="content-section" aria-labelledby="systems-title">
-  <h2 id="systems-title">Companies by hiring system</h2>
-  <p class="content-sub">Each company runs its own job list. RemoteHut reads the public list of the system the company picked.</p>
-  <div class="content-table-wrap">
-    <table class="content-table">
-      <caption>Companies and roles on the board, by hiring system, on ${esc(crawledAt)}.</caption>
-      <thead><tr><th scope="col">Hiring system</th><th scope="col">Companies</th><th scope="col">Roles</th><th scope="col">Share of roles</th></tr></thead>
-      <tbody>
-      ${sourceRows}
-      </tbody>
-    </table>
-  </div>
 </section>
 
 <section class="content-section" aria-labelledby="places-title">
@@ -613,7 +565,7 @@ ${faqSection(companyFaq)}
   <ul class="content-links">
     <li><a href="/salaries/">Remote salaries by role family</a> — what the board's roles advertise.</li>
     <li><a href="/blog/remote-hiring-data-2026/">What the board's data says about remote hiring</a> — teams, places and pay.</li>
-    <li><a href="/blog/where-remote-jobs-are-published/">Where remote jobs are published</a> — the five hiring systems, explained.</li>
+    <li><a href="/blog/where-remote-jobs-are-published/">Where remote jobs are published</a> — why the company page is the source to trust.</li>
     <li><a href="/dashboard">The remote job board</a> — every role with pay, place and posted date.</li>
   </ul>
 </section>`;
@@ -788,9 +740,9 @@ ${faqSection(salaryFaq, 'Salary questions')}
   <h2 id="method-title">How this page is made</h2>
   <div class="content-prose">
     <p>
-      RemoteHut reads the public job list of each company's hiring system: Greenhouse, Lever, Ashby,
-      Workable or SmartRecruiters. For every role we keep the title, the place, the pay text, the
-      posted date and the apply link. A role is shown once per company and title.
+      RemoteHut reads the public job list on each company's own careers page. For every role we keep
+      the title, the place, the pay text, the posted date and the apply link. A role is shown once
+      per company and title.
     </p>
     <p>
       On this page, a yearly US dollar range becomes its midpoint. A role with no yearly US dollar
@@ -857,14 +809,14 @@ const posts = [
   },
   {
     slug: 'where-remote-jobs-are-published',
-    title: 'Where remote jobs are published: five hiring systems',
+    title: 'Where remote jobs are published: follow the company career page',
     description:
-      'Greenhouse, Lever, Ashby, Workable and SmartRecruiters run most company career pages. What each one is, and how to check that a remote role is real.',
+      'Most company career pages are run by a hiring system. How to read the public job list, and how to check that a remote role is real.',
     published: '2026-11-28',
     updated: TODAY,
     reading: '5 min read',
     excerpt:
-      'Most companies do not build a job page. They rent one. These five systems run the career pages behind a large share of remote roles.',
+      'Most companies do not build a job page. They rent one, and the list behind it is public. Read the company page, not a copy of it.',
   },
 ];
 
@@ -874,7 +826,7 @@ const blogIndexBody = `<section class="content-hero">
   <p class="lp-eyebrow"><span class="lp-eyebrow-dot" aria-hidden="true"></span>Notes</p>
   <h1>Remote work notes</h1>
   <p class="content-lede">
-    Short pieces about remote hiring, pay and the hiring systems behind company career pages. Each
+    Short pieces about remote hiring, pay and the company career pages behind remote roles. Each
     one uses the data on this board, and says where the numbers come from.
   </p>
 </section>
@@ -911,7 +863,7 @@ await writeFile(
     path: '/blog/',
     title: 'Remote work notes — hiring, pay and careers data · RemoteHut',
     description:
-      'Notes on remote hiring, advertised pay and the five hiring systems behind company career pages, written from the RemoteHut board data.',
+      'Notes on remote hiring, advertised pay and how company career pages publish roles, written from the RemoteHut board data.',
     body: blogIndexBody,
     schemas: [
       breadcrumbs([{ name: 'Home', path: '/' }, { name: 'Blog', path: '/blog/' }]),
@@ -963,16 +915,6 @@ const placeTableRows = places
   )
   .join('\n      ');
 
-const sourceTableRows = sources
-  .map(
-    (entry) => `<tr>
-        <th scope="row">${esc(sourceLabel(entry.source))}</th>
-        <td>${number(entry.companies)}</td>
-        <td>${number(entry.roles)}</td>
-      </tr>`,
-  )
-  .join('\n      ');
-
 const dataFaq = [
   {
     q: 'How many remote roles did the board read?',
@@ -1009,7 +951,7 @@ const dataPostBody = `<article class="content-article">
       <li><strong>${number(totalCompanies)} companies</strong> had at least one live remote role on ${esc(crawledAt)}.</li>
       <li><strong>${number(totalRoles)} roles</strong> passed the board's three rules, after removing repeats.</li>
       <li><strong>${number(paidJobs.length)} roles</strong> showed a yearly US dollar range. The middle one pays ${money(median)}.</li>
-      <li><strong>${sources.length} hiring systems</strong> run the career pages behind the roles.</li>
+      <li><strong>${number(places.length)} places</strong> are named across the roles, from anywhere in the world to one country.</li>
     </ul>
 
     <h2>Engineering is not the whole story</h2>
@@ -1057,22 +999,6 @@ const dataPostBody = `<article class="content-article">
     <ul class="content-bullets">
       ${topCompanyList}
     </ul>
-
-    <h2>Five systems, one board</h2>
-    <p>
-      Almost every company runs its career page on a hiring system rather than its own code. The
-      five below cover the whole board. The share tells you where a new remote role is most likely
-      to appear first.
-    </p>
-    <div class="content-table-wrap">
-      <table class="content-table">
-        <caption>Companies and roles by hiring system, on ${esc(crawledAt)}.</caption>
-        <thead><tr><th scope="col">Hiring system</th><th scope="col">Companies</th><th scope="col">Roles</th></tr></thead>
-        <tbody>
-      ${sourceTableRows}
-        </tbody>
-      </table>
-    </div>
 
     <h2>What this data is not</h2>
     <p>
@@ -1278,7 +1204,7 @@ await writeFile(
 const systemsFaq = [
   {
     q: 'What is a hiring system?',
-    a: 'A hiring system is the software a company uses to publish roles and take applications. Greenhouse, Lever, Ashby, Workable and SmartRecruiters are five of the most common. The company keeps its own career page address, and the system serves the job list behind it.',
+    a: 'A hiring system is the software a company uses to publish roles and take applications. The company keeps its own career page address, and the system serves the job list behind it.',
   },
   {
     q: 'Why does the apply link go to the company page?',
@@ -1297,10 +1223,10 @@ const systemsFaq = [
 const systemsPostBody = `<article class="content-article">
   <header class="content-hero">
     <p class="lp-eyebrow"><span class="lp-eyebrow-dot" aria-hidden="true"></span>Explainer · <time datetime="2026-11-28">28 Nov 2026</time> · 5 min read</p>
-    <h1>Where remote jobs are published: five hiring systems</h1>
+    <h1>Where remote jobs are published: follow the company career page</h1>
     <p class="content-lede">
-      Most companies do not build a job page. They rent one. Five hiring systems run the career pages
-      behind most of the remote roles on this board, and each one leaves a public list you can read.
+      Most companies do not build a job page. They rent one, and the list behind it is public. The
+      company career page is where a remote role really lives.
     </p>
   </header>
 
@@ -1318,17 +1244,20 @@ const systemsPostBody = `<article class="content-article">
       company page is the one that counts.
     </p>
 
-    <h2>The five systems on this board</h2>
+    <h2>What a public job list shows</h2>
+    <p>
+      A hiring system publishes the roles a company has open. The company keeps its own address, so
+      the same role has one page you can check. A good list gives you four things for each role:
+    </p>
     <ul class="content-bullets">
-      <li><strong>Greenhouse</strong> — common at venture-backed software companies. The public list sits under the company domain, which makes it easy to check a role.</li>
-      <li><strong>Lever</strong> — common at startups and design-led teams. The list shows the team and the place for each role.</li>
-      <li><strong>Ashby</strong> — common at newer companies. Many lists publish a pay range and a place in the same view.</li>
-      <li><strong>Workable</strong> — common at smaller companies and agencies across Europe.</li>
-      <li><strong>SmartRecruiters</strong> — common at larger companies with many countries and many roles.</li>
+      <li><strong>The title</strong> — the work, in the company's own words.</li>
+      <li><strong>The place</strong> — where the role can be done, named by the company.</li>
+      <li><strong>The pay</strong> — a range the company is willing to pay, when it publishes one.</li>
+      <li><strong>The date and the apply link</strong> — when the role went up, and where to apply.</li>
     </ul>
     <p>
-      Each system has its own address for the public list. RemoteHut reads that address, keeps the
-      roles that show pay, a place and a date, and links every card to the company's own page.
+      RemoteHut reads those public lists, keeps the roles that show pay, a place and a date, and
+      links every card to the company's own page.
     </p>
 
     <h2>Why a role can be on one board and not another</h2>
@@ -1360,7 +1289,7 @@ const systemsPostBody = `<article class="content-article">
 
   <footer class="content-article-foot">
     <p>Written by the RemoteHut team. Last updated ${esc(TODAY)}.</p>
-    <p><a class="content-link" href="/companies/">See the companies by hiring system</a> · <a class="content-link" href="/blog/how-to-read-a-pay-range/">Next: how to read a pay range</a></p>
+    <p><a class="content-link" href="/companies/">See the companies on the board</a> · <a class="content-link" href="/blog/how-to-read-a-pay-range/">Next: how to read a pay range</a></p>
   </footer>
 </article>`;
 
@@ -1369,9 +1298,9 @@ await writeFile(
   'public/blog/where-remote-jobs-are-published/index.html',
   layout({
     path: '/blog/where-remote-jobs-are-published/',
-    title: 'Where remote jobs are published: five hiring systems · RemoteHut',
+    title: 'Where remote jobs are published: follow the company career page · RemoteHut',
     description:
-      'Greenhouse, Lever, Ashby, Workable and SmartRecruiters run most company career pages. What each system is and how to check that a remote role is real.',
+      'Most company career pages are run by a hiring system. How to read the public job list, and how to check that a remote role is real.',
     body: systemsPostBody,
     type: 'article',
     published: '2026-11-28',
@@ -1384,8 +1313,8 @@ await writeFile(
       ]),
       {
         '@type': 'BlogPosting',
-        headline: 'Where remote jobs are published: five hiring systems',
-        description: 'How Greenhouse, Lever, Ashby, Workable and SmartRecruiters publish remote roles.',
+        headline: 'Where remote jobs are published: follow the company career page',
+        description: 'How company career pages publish remote roles, and how to check that a role is real.',
         url: `${SITE}/blog/where-remote-jobs-are-published/`,
         datePublished: '2026-11-28',
         dateModified: TODAY,
@@ -1456,9 +1385,8 @@ await writeFile('public/robots.txt', robots);
 
 const llms = `# RemoteHut
 
-> RemoteHut is a remote job board. It reads the public job lists of company career pages
-> (Greenhouse, Lever, Ashby, Workable and SmartRecruiters) and keeps roles that show pay, a remote
-> place and a posted date.
+> RemoteHut is a remote job board. It reads the public job lists on company career pages and keeps
+> roles that show pay, a remote place and a posted date.
 
 Site: ${SITE}
 Data refreshed: ${crawledAt}
@@ -1476,10 +1404,10 @@ Data refreshed: ${crawledAt}
 - [Job board](${SITE}/dashboard): every role, with the company shown after Google sign-in.
 - [Companies](${SITE}/companies/): all companies with open roles and their role counts.
 - [Salaries](${SITE}/salaries/): advertised pay by role family, with medians and quartiles.
-- [Blog](${SITE}/blog/): notes on remote hiring, pay and hiring systems.
+- [Blog](${SITE}/blog/): notes on remote hiring, pay and company career pages.
 - [Remote hiring data, 2026](${SITE}/blog/remote-hiring-data-2026/): the board's numbers in one place.
 - [How to read a pay range](${SITE}/blog/how-to-read-a-pay-range/): a guide to pay bands.
-- [Where remote jobs are published](${SITE}/blog/where-remote-jobs-are-published/): the five systems.
+- [Where remote jobs are published](${SITE}/blog/where-remote-jobs-are-published/): read the company page, not a copy.
 
 ## How the data is made
 
@@ -1562,7 +1490,7 @@ function htmlToText(html) {
     .join('\n');
 }
 
-const HOME_TEXT = `RemoteHut is a remote job board for roles with no country attached. It reads the public job lists of company career pages on Greenhouse, Lever, Ashby, Workable and SmartRecruiters, and shows a role only when the company publishes pay, a remote place and a posted date.
+const HOME_TEXT = `RemoteHut is a remote job board for roles with no country attached. It reads the public job lists on company career pages, and shows a role only when the company publishes pay, a remote place and a posted date.
 
 Every card shows the pay range, the place the company names and the posted date. The company name and the apply link need a Google sign-in and the $2.99 a week plan on Whop. There are ${number(totalCompanies)} companies and ${number(totalRoles)} roles on the board today.`;
 
@@ -1583,12 +1511,12 @@ const fullTextPages = [
   },
   {
     path: '/blog/where-remote-jobs-are-published/',
-    title: 'Where remote jobs are published: five hiring systems',
+    title: 'Where remote jobs are published: follow the company career page',
     text: htmlToText(systemsPostBody),
   },
 ];
 
-const methodText = `RemoteHut reads the public job list of each company's hiring system. For every role it keeps the title, the place, the pay text, the posted date and the apply link. A role is kept only when all three of pay, place and date are present. A second copy of the same title at the same company is dropped, and the apply link is checked before the role is shown.
+const methodText = `RemoteHut reads the public job list on each company's own careers page. For every role it keeps the title, the place, the pay text, the posted date and the apply link. A role is kept only when all three of pay, place and date are present. A second copy of the same title at the same company is dropped, and the apply link is checked before the role is shown.
 
 The salary numbers use only yearly US dollar ranges, and turn a range into its midpoint. Hourly, monthly and other currency pay stays out of the tables. Percentiles come from those midpoints. Nothing is modelled or adjusted for cost of living. The board is a sample of companies that publish pay, not the whole job market.`;
 
@@ -1607,7 +1535,7 @@ Data snapshot: ${SITE}/ai-snapshot.json
 - ${number(totalCompanies)} companies with ${number(totalRoles)} live remote roles.
 - ${number(paidJobs.length)} roles publish a yearly US dollar range. Median advertised pay: ${money(median)}.
 - Middle 50% of advertised pay: ${money(percentile(allPay, 0.25))} to ${money(percentile(allPay, 0.75))}.
-- ${sources.length} hiring systems run the career pages behind the roles.
+- ${number(places.length)} places are named across the roles, from anywhere in the world to one country.
 - A role is shown only when it has pay, a remote place and a posted date.
 
 ## How the data is made
@@ -1636,7 +1564,7 @@ Generated: ${UPDATED}
 
 ## What this site is
 
-RemoteHut is a remote job board. It reads the public job lists of company career pages on Greenhouse, Lever, Ashby, Workable and SmartRecruiters. It keeps a role only when the company publishes pay, a remote place and a posted date. Today the board has ${number(totalCompanies)} companies and ${number(totalRoles)} roles, and ${number(paidJobs.length)} of those roles publish a yearly US dollar range.
+RemoteHut is a remote job board. It reads the public job lists on company career pages. It keeps a role only when the company publishes pay, a remote place and a posted date. Today the board has ${number(totalCompanies)} companies and ${number(totalRoles)} roles, and ${number(paidJobs.length)} of those roles publish a yearly US dollar range.
 
 ## May AI systems read and quote this site?
 
@@ -1682,7 +1610,7 @@ const snapshotData = {
     companies: totalCompanies,
     roles: totalRoles,
     rolesWithYearlyUsdPay: paidJobs.length,
-    hiringSystems: sources.length,
+    places: places.length,
   },
   pay: {
     currency: 'USD',
@@ -1703,16 +1631,10 @@ const snapshotData = {
     })),
   },
   places: places.map((entry) => ({ place: entry.place, roles: entry.roles })),
-  hiringSystems: sources.map((entry) => ({
-    name: sourceLabel(entry.source),
-    companies: entry.companies,
-    roles: entry.roles,
-  })),
   companies: companies.map((company) => ({
     name: company.name,
     roles: company.roles,
     topRoleFamily: company.topFamily,
-    hiringSystem: sourceLabel(company.source),
     url: `${SITE}/dashboard?company=${encodeURIComponent(company.id)}`,
   })),
   pages: fullTextPages.map((page) => ({ title: page.title, url: `${SITE}${page.path}` })),
@@ -1747,7 +1669,7 @@ ${MACHINE_FILES.map(([label, href, note]) => `- [${label}](${SITE}${href}): ${no
 - ${number(totalCompanies)} companies with ${number(totalRoles)} live remote roles.
 - ${number(paidJobs.length)} roles publish a yearly US dollar range. Median advertised pay: ${money(median)}.
 - Middle 50% of advertised pay: ${money(percentile(allPay, 0.25))} to ${money(percentile(allPay, 0.75))}.
-- ${sources.length} hiring systems: ${sources.map((entry) => sourceLabel(entry.source)).join(', ')}.
+- ${number(places.length)} places named by the roles, from anywhere in the world to one country.
 
 ## How the data is made
 
