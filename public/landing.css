@@ -1069,6 +1069,7 @@ body.landing ::selection {
 .lp-footer-ask a {
   display: inline-flex;
   align-items: center;
+  gap: 8px;
   padding: 8px 15px;
   border: 1px solid var(--lp-line);
   border-radius: 999px;
@@ -1078,9 +1079,21 @@ body.landing ::selection {
   transition: color var(--lp-speed) ease, border-color var(--lp-speed) ease;
 }
 
+.lp-footer-ask svg {
+  width: 15px;
+  height: 15px;
+  flex: none;
+  fill: #8a94a4;
+  transition: fill var(--lp-speed) ease;
+}
+
 .lp-footer-ask a:hover {
   color: var(--lp-ink);
   border-color: #b9c4d6;
+}
+
+.lp-footer-ask a:hover svg {
+  fill: #5b6474;
 }
 
 .lp-footer-fine {

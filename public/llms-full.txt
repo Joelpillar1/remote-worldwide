@@ -4,7 +4,7 @@
 
 Site: https://remotehut.remote-worldwide.workers.dev
 Data refreshed: 2026-12-13
-Generated: 2026-12-13
+Generated: 2026-12-14
 Short guide: https://remotehut.remote-worldwide.workers.dev/llms.txt
 Data snapshot: https://remotehut.remote-worldwide.workers.dev/ai-snapshot.json
 
@@ -615,7 +615,7 @@ The data behind the notes
 ### What 4,623 remote roles say about remote hiring in 2026
 URL: https://remotehut.remote-worldwide.workers.dev/blog/remote-hiring-data-2026/
 
-Data note · 2026-12-13 · 6 min read
+Data note · 2026-12-14 · 6 min read
 What 4,623 remote roles say about remote hiring in 2026
 RemoteHut reads 363 company careers pages and keeps the roles that show pay, a place and a posted date. That leaves 4,623 roles. This is what they say about who hires, where the work is and what it pays.
 The numbers in one place
@@ -677,7 +677,7 @@ Are these roles open anywhere in the world?
 No. 1% of the roles name the whole world as the place. Most name one country, and 36% say remote without naming a place.
 Does every role on the board show pay?
 Yes. A role is published only when the company gives pay, a remote place and a posted date. The salary page counts only the roles with a yearly US dollar range, which is why its role count is lower than the board count.
-Written by the RemoteHut team. Last updated 2026-12-13.
+Written by the RemoteHut team. Last updated 2026-12-14.
 See the salary tables · See every company
 
 ### How to read a pay range on a remote job post
@@ -722,7 +722,7 @@ Why is the pay different for the same role in two countries?
 Many companies use a local market band for each country they hire in. The same title can have a United States band, a United Kingdom band and an India band. The place on the card tells you which band applies.
 What if a remote role shows no pay?
 Ask for the range before the first interview. A company that will not give a range after two conversations is telling you something. On RemoteHut, a role with no pay is not shown at all.
-Written by the RemoteHut team. Last updated 2026-12-13.
+Written by the RemoteHut team. Last updated 2026-12-14.
 See remote salaries by role · Read the 2026 data note
 
 ### Where remote jobs are published: five hiring systems
@@ -760,7 +760,7 @@ How can I tell a remote job is real?
 Open the apply link. The role should be on the company domain with the same title, place and pay. A role that is not on the company careers page is not a role you can trust.
 Why do some roles disappear from the board?
 A role leaves the board when the company removes it from its job list or the apply link stops answering. RemoteHut checks the link and drops roles that return a "not found" answer.
-Written by the RemoteHut team. Last updated 2026-12-13.
+Written by the RemoteHut team. Last updated 2026-12-14.
 See the companies by hiring system · Next: how to read a pay range
 
 ## How to cite

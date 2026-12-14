@@ -289,6 +289,14 @@ const ASK_PROMPT = encodeURIComponent(
   'What is RemoteHut, and which remote companies have the most open roles right now?',
 );
 
+/* Brand marks, drawn in one colour so the footer stays quiet. */
+const AI_LINKS = [
+  { name: 'ChatGPT', icon: 'chatgpt', href: `https://chatgpt.com/?q=${ASK_PROMPT}` },
+  { name: 'Claude', icon: 'claude', href: `https://claude.ai/new?q=${ASK_PROMPT}` },
+  { name: 'Perplexity', icon: 'perplexity', href: `https://www.perplexity.ai/search?q=${ASK_PROMPT}` },
+  { name: 'Grok', icon: 'grok', href: `https://grok.com/?q=${ASK_PROMPT}` },
+];
+
 const MACHINE_FILES = [
   ['llms.txt', '/llms.txt', 'Short guide for answer engines'],
   ['llms-full.txt', '/llms-full.txt', 'Every page as plain text'],
@@ -323,17 +331,13 @@ function footer() {
     <div class="lp-footer-block">
       <p class="lp-footer-title">Ask AI about RemoteHut</p>
       <div class="lp-footer-ask">
-        <a href="https://chatgpt.com/?q=${ASK_PROMPT}" rel="noopener noreferrer" target="_blank">ChatGPT</a>
-        <a href="https://claude.ai/new?q=${ASK_PROMPT}" rel="noopener noreferrer" target="_blank">Claude</a>
-        <a href="https://www.perplexity.ai/search?q=${ASK_PROMPT}" rel="noopener noreferrer" target="_blank">Perplexity</a>
-        <a href="https://grok.com/?q=${ASK_PROMPT}" rel="noopener noreferrer" target="_blank">Grok</a>
+        ${AI_LINKS.map(
+          (item) =>
+            `<a href="${item.href}" rel="noopener noreferrer" target="_blank"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/ai-icons.svg#${item.icon}" /></svg>${item.name}</a>`,
+        ).join('\n        ')}
       </div>
     </div>
   </div>
-  <p class="lp-footer-fine">
-    Read from Greenhouse, Lever, Ashby, Workable and SmartRecruiters. Every apply link goes to the
-    company's own page. Data last refreshed ${esc(crawledAt)}.
-  </p>
 </footer>`;
 }
 
