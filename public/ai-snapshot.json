@@ -3,12 +3,12 @@
   "name": "RemoteHut",
   "description": "A remote job board built from company career pages. Every role shows pay, a remote place and a posted date.",
   "language": "en",
-  "dataRefreshed": "2026-12-14",
-  "generated": "2026-12-14",
+  "dataRefreshed": "2026-12-15",
+  "generated": "2026-12-15",
   "totals": {
-    "companies": 419,
-    "roles": 4872,
-    "rolesWithYearlyUsdPay": 3807,
+    "companies": 428,
+    "roles": 4986,
+    "rolesWithYearlyUsdPay": 3829,
     "places": 11
   },
   "pay": {
@@ -21,9 +21,9 @@
     "byRoleFamily": [
       {
         "family": "Data and AI",
-        "roles": 1072,
-        "rolesWithPay": 424,
-        "median": 191000,
+        "roles": 1098,
+        "rolesWithPay": 431,
+        "median": 192000,
         "p25": 150000,
         "p75": 230000,
         "min": 44000,
@@ -31,18 +31,18 @@
       },
       {
         "family": "Engineering",
-        "roles": 1113,
-        "rolesWithPay": 1004,
+        "roles": 1131,
+        "rolesWithPay": 1005,
         "median": 184000,
-        "p25": 146000,
+        "p25": 145000,
         "p75": 218000,
         "min": 20000,
         "max": 510000
       },
       {
         "family": "Product",
-        "roles": 316,
-        "rolesWithPay": 304,
+        "roles": 318,
+        "rolesWithPay": 305,
         "median": 180000,
         "p25": 141000,
         "p75": 217500,
@@ -51,17 +51,17 @@
       },
       {
         "family": "Sales",
-        "roles": 495,
-        "rolesWithPay": 465,
+        "roles": 497,
+        "rolesWithPay": 467,
         "median": 165000,
-        "p25": 114000,
+        "p25": 115000,
         "p75": 272000,
         "min": 40000,
         "max": 620000
       },
       {
         "family": "Design",
-        "roles": 122,
+        "roles": 124,
         "rolesWithPay": 118,
         "median": 160000,
         "p25": 126000,
@@ -71,17 +71,17 @@
       },
       {
         "family": "Other roles",
-        "roles": 1124,
-        "rolesWithPay": 952,
+        "roles": 1169,
+        "rolesWithPay": 959,
         "median": 150000,
         "p25": 108000,
-        "p75": 195000,
+        "p75": 197000,
         "min": 24000,
-        "max": 1100000
+        "max": 1500000
       },
       {
         "family": "Marketing",
-        "roles": 162,
+        "roles": 167,
         "rolesWithPay": 155,
         "median": 150000,
         "p25": 116000,
@@ -91,7 +91,7 @@
       },
       {
         "family": "Finance and legal",
-        "roles": 127,
+        "roles": 132,
         "rolesWithPay": 111,
         "median": 140000,
         "p25": 100000,
@@ -101,11 +101,11 @@
       },
       {
         "family": "Operations",
-        "roles": 150,
-        "rolesWithPay": 124,
+        "roles": 155,
+        "rolesWithPay": 127,
         "median": 127500,
-        "p25": 95000,
-        "p75": 168000,
+        "p25": 99500,
+        "p75": 170000,
         "min": 40000,
         "max": 322000
       },
@@ -121,9 +121,9 @@
       },
       {
         "family": "Customer support",
-        "roles": 130,
-        "rolesWithPay": 111,
-        "median": 112500,
+        "roles": 134,
+        "rolesWithPay": 112,
+        "median": 113000,
         "p25": 80000,
         "p75": 150000,
         "min": 20000,
@@ -134,11 +134,11 @@
   "places": [
     {
       "place": "United States",
-      "roles": 2876
+      "roles": 2947
     },
     {
       "place": "Remote, place not named",
-      "roles": 1716
+      "roles": 1741
     },
     {
       "place": "Canada",
@@ -146,23 +146,23 @@
     },
     {
       "place": "United Kingdom",
-      "roles": 42
+      "roles": 45
+    },
+    {
+      "place": "Latin America",
+      "roles": 44
     },
     {
       "place": "Anywhere in the world",
       "roles": 37
     },
     {
-      "place": "Latin America",
-      "roles": 36
+      "place": "Germany",
+      "roles": 23
     },
     {
       "place": "Another place",
-      "roles": 21
-    },
-    {
-      "place": "Germany",
-      "roles": 17
+      "roles": 22
     },
     {
       "place": "India",
@@ -204,7 +204,7 @@
     },
     {
       "name": "Revolution Medicines",
-      "roles": 126,
+      "roles": 127,
       "topRoleFamily": "Other roles",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=revolutionmedicines"
     },
@@ -222,7 +222,7 @@
     },
     {
       "name": "Reddit",
-      "roles": 94,
+      "roles": 96,
       "topRoleFamily": "Engineering",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=reddit"
     },
@@ -233,20 +233,20 @@
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=affirm"
     },
     {
+      "name": "Zscaler",
+      "roles": 76,
+      "topRoleFamily": "Engineering",
+      "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=zscaler"
+    },
+    {
       "name": "Instacart",
       "roles": 75,
       "topRoleFamily": "Engineering",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=instacart"
     },
     {
-      "name": "Zscaler",
-      "roles": 75,
-      "topRoleFamily": "Engineering",
-      "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=zscaler"
-    },
-    {
       "name": "Grafana Labs",
-      "roles": 66,
+      "roles": 67,
       "topRoleFamily": "Engineering",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=grafanalabs"
     },
@@ -267,6 +267,12 @@
       "roles": 53,
       "topRoleFamily": "Engineering",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=anthropic"
+    },
+    {
+      "name": "24-MAG",
+      "roles": 51,
+      "topRoleFamily": "Other roles",
+      "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=24-mag"
     },
     {
       "name": "Qualtrics",
@@ -365,16 +371,16 @@
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=humaninterest"
     },
     {
+      "name": "OpenAI",
+      "roles": 31,
+      "topRoleFamily": "Data and AI",
+      "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=openai"
+    },
+    {
       "name": "Oscar Health",
       "roles": 31,
       "topRoleFamily": "Other roles",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=oscar"
-    },
-    {
-      "name": "OpenAI",
-      "roles": 30,
-      "topRoleFamily": "Data and AI",
-      "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=openai"
     },
     {
       "name": "anyone-ai",
@@ -461,6 +467,12 @@
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=datadog"
     },
     {
+      "name": "Datavant",
+      "roles": 24,
+      "topRoleFamily": "Operations",
+      "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=datavant2"
+    },
+    {
       "name": "Nebius",
       "roles": 24,
       "topRoleFamily": "Engineering",
@@ -477,12 +489,6 @@
       "roles": 23,
       "topRoleFamily": "Engineering",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=snowflake"
-    },
-    {
-      "name": "Datavant",
-      "roles": 22,
-      "topRoleFamily": "Operations",
-      "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=datavant2"
     },
     {
       "name": "roboflow",
@@ -635,6 +641,12 @@
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=betterhelp"
     },
     {
+      "name": "HumanIT Digital Consulting",
+      "roles": 15,
+      "topRoleFamily": "Engineering",
+      "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=humanit"
+    },
+    {
       "name": "May Mobility",
       "roles": 15,
       "topRoleFamily": "Data and AI",
@@ -695,6 +707,12 @@
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=dealeron"
     },
     {
+      "name": "fluidstack",
+      "roles": 13,
+      "topRoleFamily": "Other roles",
+      "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=fluidstack"
+    },
+    {
       "name": "PlayStation Global",
       "roles": 13,
       "topRoleFamily": "Data and AI",
@@ -711,12 +729,6 @@
       "roles": 13,
       "topRoleFamily": "Sales",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=zip"
-    },
-    {
-      "name": "fluidstack",
-      "roles": 12,
-      "topRoleFamily": "Other roles",
-      "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=fluidstack"
     },
     {
       "name": "Wikimedia Foundation",
@@ -911,6 +923,12 @@
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=crusoe"
     },
     {
+      "name": "Eco Plus Solutions AB",
+      "roles": 8,
+      "topRoleFamily": "Engineering",
+      "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=eco-plus-solutions-ab-2"
+    },
+    {
       "name": "finni-health",
       "roles": 8,
       "topRoleFamily": "Other roles",
@@ -977,6 +995,12 @@
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=clever"
     },
     {
+      "name": "Cross Border Talents",
+      "roles": 7,
+      "topRoleFamily": "Other roles",
+      "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=cross-border-talents-47"
+    },
+    {
       "name": "Eve",
       "roles": 7,
       "topRoleFamily": "Sales",
@@ -987,6 +1011,12 @@
       "roles": 7,
       "topRoleFamily": "Sales",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=fireworks"
+    },
+    {
+      "name": "Freshpaint",
+      "roles": 7,
+      "topRoleFamily": "Engineering",
+      "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=freshpaint"
     },
     {
       "name": "H1",
@@ -1055,6 +1085,12 @@
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=stambaughness"
     },
     {
+      "name": "Stayd Collective",
+      "roles": 7,
+      "topRoleFamily": "Other roles",
+      "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=stayd-collective"
+    },
+    {
       "name": "Submittable",
       "roles": 7,
       "topRoleFamily": "Sales",
@@ -1091,12 +1127,6 @@
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=dualentry"
     },
     {
-      "name": "Freshpaint",
-      "roles": 6,
-      "topRoleFamily": "Engineering",
-      "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=freshpaint"
-    },
-    {
       "name": "Lattice",
       "roles": 6,
       "topRoleFamily": "Sales",
@@ -1121,10 +1151,22 @@
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=blueberrypediatrics"
     },
     {
+      "name": "Canopy",
+      "roles": 5,
+      "topRoleFamily": "Other roles",
+      "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=canopy"
+    },
+    {
       "name": "CoreWeave",
       "roles": 5,
       "topRoleFamily": "Engineering",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=coreweave"
+    },
+    {
+      "name": "Cross Border Talents",
+      "roles": 5,
+      "topRoleFamily": "Customer support",
+      "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=cross-border-talents-35"
     },
     {
       "name": "Discord",
@@ -1175,6 +1217,18 @@
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=newbridge-marketing"
     },
     {
+      "name": "NOCD",
+      "roles": 5,
+      "topRoleFamily": "Other roles",
+      "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=nocd"
+    },
+    {
+      "name": "Okta",
+      "roles": 5,
+      "topRoleFamily": "Engineering",
+      "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=okta"
+    },
+    {
       "name": "Phaidra",
       "roles": 5,
       "topRoleFamily": "Data and AI",
@@ -1197,12 +1251,6 @@
       "roles": 4,
       "topRoleFamily": "Operations",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=alfredbeneschco"
-    },
-    {
-      "name": "Canopy",
-      "roles": 4,
-      "topRoleFamily": "Other roles",
-      "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=canopy"
     },
     {
       "name": "CareMessage",
@@ -1253,6 +1301,12 @@
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=intercom"
     },
     {
+      "name": "Fox Point Recruitment LLC",
+      "roles": 4,
+      "topRoleFamily": "Other roles",
+      "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=fox-point-recruitment-llc"
+    },
+    {
       "name": "Green Thumb",
       "roles": 4,
       "topRoleFamily": "Other roles",
@@ -1269,6 +1323,12 @@
       "roles": 4,
       "topRoleFamily": "Engineering",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=mixpanel"
+    },
+    {
+      "name": "Modern Campus",
+      "roles": 4,
+      "topRoleFamily": "Other roles",
+      "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=moderncampus"
     },
     {
       "name": "Modern Health",
@@ -1289,22 +1349,10 @@
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=netlify"
     },
     {
-      "name": "NOCD",
-      "roles": 4,
-      "topRoleFamily": "Other roles",
-      "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=nocd"
-    },
-    {
       "name": "Nourish",
       "roles": 4,
       "topRoleFamily": "Other roles",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=usenourish"
-    },
-    {
-      "name": "Okta",
-      "roles": 4,
-      "topRoleFamily": "Engineering",
-      "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=okta"
     },
     {
       "name": "Pinterest",
@@ -1517,12 +1565,6 @@
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=menta"
     },
     {
-      "name": "Modern Campus",
-      "roles": 3,
-      "topRoleFamily": "Other roles",
-      "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=moderncampus"
-    },
-    {
       "name": "Multiplayer",
       "roles": 3,
       "topRoleFamily": "Design",
@@ -1701,6 +1743,12 @@
       "roles": 2,
       "topRoleFamily": "Other roles",
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=benepass"
+    },
+    {
+      "name": "BloomGuarden",
+      "roles": 2,
+      "topRoleFamily": "Other roles",
+      "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=bloomguarden"
     },
     {
       "name": "Bolster",
@@ -2255,6 +2303,12 @@
       "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=eliseai"
     },
     {
+      "name": "Essence Journey",
+      "roles": 1,
+      "topRoleFamily": "Other roles",
+      "url": "https://remotehut.remote-worldwide.workers.dev/dashboard?company=essence-journey"
+    },
+    {
       "name": "Etix, Inc.",
       "roles": 1,
       "topRoleFamily": "Other roles",
@@ -2711,7 +2765,7 @@
       "url": "https://remotehut.remote-worldwide.workers.dev/blog/"
     },
     {
-      "title": "What 4,872 remote roles say about remote hiring in 2026",
+      "title": "What 4,986 remote roles say about remote hiring in 2026",
       "url": "https://remotehut.remote-worldwide.workers.dev/blog/remote-hiring-data-2026/"
     },
     {

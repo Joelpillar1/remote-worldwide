@@ -3,15 +3,15 @@
 > A remote job board built from company career pages. This file holds the whole public site as plain text, for answer engines that want one fetch.
 
 Site: https://remotehut.remote-worldwide.workers.dev
-Data refreshed: 2026-12-14
-Generated: 2026-12-14
+Data refreshed: 2026-12-15
+Generated: 2026-12-15
 Short guide: https://remotehut.remote-worldwide.workers.dev/llms.txt
 Data snapshot: https://remotehut.remote-worldwide.workers.dev/ai-snapshot.json
 
 ## Key facts
 
-- 419 companies with 4,872 live remote roles.
-- 3,807 roles publish a yearly US dollar range. Median advertised pay: $165K.
+- 428 companies with 4,986 live remote roles.
+- 3,829 roles publish a yearly US dollar range. Median advertised pay: $165K.
 - Middle 50% of advertised pay: $125K to $214K.
 - 11 places are named across the roles, from anywhere in the world to one country.
 - A role is shown only when it has pay, a remote place and a posted date.
@@ -29,23 +29,23 @@ URL: https://remotehut.remote-worldwide.workers.dev/
 
 RemoteHut is a remote job board for roles with no country attached. It reads the public job lists on company career pages, and shows a role only when the company publishes pay, a remote place and a posted date.
 
-Every card shows the pay range, the place the company names and the posted date. The company name and the apply link need a Google sign-in and the $2.99 a week plan on Whop. There are 419 companies and 4,872 roles on the board today.
+Every card shows the pay range, the place the company names and the posted date. The company name and the apply link need a Google sign-in and the $2.99 a week plan on Whop. There are 428 companies and 4,986 roles on the board today.
 
 ### Remote companies hiring now
 URL: https://remotehut.remote-worldwide.workers.dev/companies/
 
-Companies · 2026-12-14
+Companies · 2026-12-15
 Remote companies hiring now
-419 companies with 4,872 open remote roles, read from their own careers pages. Each row shows how many roles a company has open and the work it hires for most right now.
+428 companies with 4,986 open remote roles, read from their own careers pages. Each row shows how many roles a company has open and the work it hires for most right now.
 Open the job board See what the roles pay
 Companies
-419
+428
 Open remote roles
-4,872
+4,986
 Role families
 11
 Data refreshed
-2026-12-14
+2026-12-15
 Companies with the most open remote roles
 Ordered by the number of live roles on the board. A role counts once, even when a company posts it in more than one city.
 - Prolific Academic Ltd 493 roles
@@ -56,21 +56,21 @@ Data and AI
 Engineering
 - Samsara 148 roles
 Engineering
-- Revolution Medicines 126 roles
+- Revolution Medicines 127 roles
 Other roles
 - horizon3ai 119 roles
 Engineering
 - GitLab 107 roles
 Engineering
-- Reddit 94 roles
+- Reddit 96 roles
 Engineering
 - Affirm 89 roles
 Engineering
+- Zscaler 76 roles
+Engineering
 - Instacart 75 roles
 Engineering
-- Zscaler 75 roles
-Engineering
-- Grafana Labs 66 roles
+- Grafana Labs 67 roles
 Engineering
 - Praxis Precision Medicines, Inc. 60 roles
 Other roles
@@ -78,6 +78,8 @@ Other roles
 Other roles
 - Anthropic 53 roles
 Engineering
+- 24-MAG 51 roles
+Other roles
 - Qualtrics 49 roles
 Sales
 - Motive 48 roles
@@ -94,25 +96,23 @@ Engineering
 Sales
 - hims-and-hers 42 roles
 Engineering
-- Toast 41 roles
-Engineering
 Where the roles say you can work
 A role is remote, but "remote" is not one place. The board keeps the place the company names, so you know if the role is open anywhere or only in one country.
-Remote roles by the place named in the post, on 2026-12-14.
+Remote roles by the place named in the post, on 2026-12-15.
 PlaceRolesShare
-United States 2,876 59%
-Remote, place not named 1,716 35%
+United States 2,947 59%
+Remote, place not named 1,741 35%
 Canada 111 2%
-United Kingdom 42 1%
+United Kingdom 45 1%
+Latin America 44 1%
 Anywhere in the world 37 1%
-Latin America 36 1%
-Another place 21 0%
-Germany 17 0%
+Germany 23 0%
+Another place 22 0%
 India 7 0%
 Europe 5 0%
 All remote companies
 Every company with at least one live remote role. Open a company to see its roles on the board.
-Filter companies by name 419 companies
+Filter companies by name 428 companies
 A B C D E F G H I J K L M N O P Q R S T U V W X Y Z # No company matches that name.
 A
 - Affirm 89 roles Engineering
@@ -169,6 +169,7 @@ B
 - Benesch 4 roles Operations
 - Bolt Graphics 3 roles Engineering
 - Benepass 2 roles Other roles
+- BloomGuarden 2 roles Other roles
 - Bolster 2 roles Engineering
 - Box 2 roles Engineering
 - Buffer 2 roles Engineering
@@ -198,8 +199,10 @@ C
 - CEO Lawyer 7 roles Other roles
 - CircuitHub 7 roles Engineering
 - Clever 7 roles Engineering
+- Cross Border Talents 7 roles Other roles
+- Canopy 5 roles Other roles
 - CoreWeave 5 roles Engineering
-- Canopy 4 roles Other roles
+- Cross Border Talents 5 roles Customer support
 - CareMessage 4 roles Other roles
 - Centr 4 roles Sales
 - Checkr 4 roles Engineering
@@ -235,7 +238,7 @@ D
 - DEPT® 29 roles Other roles
 - Deepgram 26 roles Data and AI
 - Datadog 24 roles Engineering
-- Datavant 22 roles Operations
+- Datavant 24 roles Operations
 - DealerOn, Inc. 13 roles Customer support
 - Double 9 roles Engineering
 - dualentry 6 roles Engineering
@@ -248,10 +251,12 @@ E
 - Everpure 44 roles Engineering
 - Esri 11 roles Other roles
 - Extend 10 roles Data and AI
+- Eco Plus Solutions AB 8 roles Engineering
 - Eve 7 roles Sales
 - Eleanor Health 2 roles Finance and legal
 - eightsleep 1 role Finance and legal
 - EliseAI 1 role Other roles
+- Essence Journey 1 role Other roles
 - Etix, Inc. 1 role Other roles
 - everai 1 role Other roles
 - Every 1 role Sales
@@ -259,12 +264,13 @@ E
 F
 - fieldguide 27 roles Engineering
 - Fivetran 17 roles Engineering
-- fluidstack 12 roles Other roles
+- fluidstack 13 roles Other roles
 - finni-health 8 roles Other roles
 - fireworks 7 roles Sales
-- Freshpaint 6 roles Engineering
+- Freshpaint 7 roles Engineering
 - Flexport 5 roles Engineering
 - Fin 4 roles Engineering
+- Fox Point Recruitment LLC 4 roles Other roles
 - Flai 3 roles Sales
 - Focal Systems 3 roles Data and AI
 - formenergy 2 roles Engineering
@@ -273,7 +279,7 @@ F
 - Fonio 1 role Engineering
 G
 - GitLab 107 roles Engineering
-- Grafana Labs 66 roles Engineering
+- Grafana Labs 67 roles Engineering
 - Glean 29 roles Engineering
 - GiveDirectly 14 roles Other roles
 - General Legal 5 roles Other roles
@@ -291,6 +297,7 @@ H
 - hims-and-hers 42 roles Engineering
 - Human Interest 33 roles Other roles
 - Hopper 17 roles Data and AI
+- HumanIT Digital Consulting 15 roles Engineering
 - HubSpot 14 roles Engineering
 - Harbor Compliance 11 roles Sales
 - Hearst 10 roles Product
@@ -348,10 +355,10 @@ M
 - Manifest 5 roles Engineering
 - Meadow 5 roles Engineering
 - Mixpanel 4 roles Engineering
+- Modern Campus 4 roles Other roles
 - Modern Health 4 roles Other roles
 - Mytra 4 roles Engineering
 - menta 3 roles Other roles
-- Modern Campus 3 roles Other roles
 - Multiplayer 3 roles Design
 - Maven 2 roles Engineering
 - monday.com 2 roles Other roles
@@ -365,8 +372,8 @@ N
 - Nexcess 9 roles Customer support
 - Natera 7 roles Data and AI
 - Newbridge Marketing 5 roles Marketing
+- NOCD 5 roles Other roles
 - Netlify 4 roles Data and AI
-- NOCD 4 roles Other roles
 - Nourish 4 roles Other roles
 - Nash 3 roles Data and AI
 - Navan 3 roles Engineering
@@ -382,14 +389,14 @@ N
 O
 - Olsson 39 roles Data and AI
 - Oklo 35 roles Engineering
+- OpenAI 31 roles Data and AI
 - Oscar Health 31 roles Other roles
-- OpenAI 30 roles Data and AI
 - Owner 29 roles Engineering
 - onebrief 26 roles Other roles
 - OOS Management Corp. 15 roles People and recruiting
 - OpenTable 8 roles Other roles
 - Oneleet 7 roles Product
-- Okta 4 roles Engineering
+- Okta 5 roles Engineering
 - Odeko 3 roles Other roles
 - Orchestra 3 roles Other roles
 - Observe.AI 1 role Sales
@@ -437,8 +444,8 @@ Q
 - QE Solar 3 roles Design
 - Quartzy 2 roles Other roles
 R
-- Revolution Medicines 126 roles Other roles
-- Reddit 94 roles Engineering
+- Revolution Medicines 127 roles Other roles
+- Reddit 96 roles Engineering
 - render 37 roles Engineering
 - Runway 28 roles Data and AI
 - ramp 23 roles Engineering
@@ -471,6 +478,7 @@ S
 - Sierra 11 roles Sales
 - Stepful 10 roles Other roles
 - SNZweig 7 roles Finance and legal
+- Stayd Collective 7 roles Other roles
 - Submittable 7 roles Sales
 - STR 5 roles Engineering
 - SharkNinja 3 roles Other roles
@@ -554,16 +562,17 @@ X
 Y
 - Young Americans For Liberty 1 role Other roles
 Z
-- Zscaler 75 roles Engineering
+- Zscaler 76 roles Engineering
 - zip 13 roles Sales
 - Zipline 4 roles Other roles
 - ZBiotics 2 roles Design
 #
+- 24-MAG 51 roles Other roles
 - 0x 5 roles Engineering
 FAQ
 Questions people ask
 How many companies hire remotely on RemoteHut?
-419 companies have open remote roles on the board right now, with 4,872 roles between them. The list is built from each company's own careers page, not from a reposted feed.
+428 companies have open remote roles on the board right now, with 4,986 roles between them. The list is built from each company's own careers page, not from a reposted feed.
 Which companies have the most remote roles?
 Prolific Academic Ltd has the most open roles (493), followed by Meridial, Coinbase, Samsara. Role counts change as companies post and close roles.
 Where do the company roles come from?
@@ -579,58 +588,58 @@ Keep reading
 ### Remote job salaries by role
 URL: https://remotehut.remote-worldwide.workers.dev/salaries/
 
-Salaries · 2026-12-14
+Salaries · 2026-12-15
 Remote job salaries by role
-What remote roles pay when the company publishes a number. The middle advertised salary on the board is $165K, from 3,807 roles with a yearly US dollar range. No estimate and no guess: only the pay written on the company's own careers page.
+What remote roles pay when the company publishes a number. The middle advertised salary on the board is $165K, from 3,829 roles with a yearly US dollar range. No estimate and no guess: only the pay written on the company's own careers page.
 See the roles Browse companies
 Median pay
 $165K
 Middle 50%
 $125K – $214K
 Roles with yearly pay
-3,807
+3,829
 Roles on the board
-4,872
+4,986
 Pay by role family
 Each row groups roles by the work in the title. Median is the middle advertised salary. The middle 50% is the range from the 25th to the 75th percentile, so one very high role does not move it.
-Remote pay in US dollars per year, by role family, on 2026-12-14. Role families with fewer than three paid roles are not shown.
+Remote pay in US dollars per year, by role family, on 2026-12-15. Role families with fewer than three paid roles are not shown.
 Role family Roles With pay Median Middle 50% Range seen
-Data and AI 1,072 424 $191K $150K – $230K $44K – $500K
-Engineering 1,113 1,004 $184K $146K – $218K $20K – $510K
-Product 316 304 $180K $141K – $218K $21K – $500K
-Sales 495 465 $165K $114K – $272K $40K – $620K
-Design 122 118 $160K $126K – $217K $32K – $513K
-Other roles 1,124 952 $150K $108K – $195K $24K – $1.1M
-Marketing 162 155 $150K $116K – $186K $41K – $500K
-Finance and legal 127 111 $140K $100K – $180K $42K – $325K
-Operations 150 124 $128K $95K – $168K $40K – $322K
+Data and AI 1,098 431 $192K $150K – $230K $44K – $500K
+Engineering 1,131 1,005 $184K $145K – $218K $20K – $510K
+Product 318 305 $180K $141K – $218K $21K – $500K
+Sales 497 467 $165K $115K – $272K $40K – $620K
+Design 124 118 $160K $126K – $217K $32K – $513K
+Other roles 1,169 959 $150K $108K – $197K $24K – $1.5M
+Marketing 167 155 $150K $116K – $186K $41K – $500K
+Finance and legal 132 111 $140K $100K – $180K $42K – $325K
+Operations 155 127 $128K $100K – $170K $40K – $322K
 People and recruiting 61 39 $123K $95K – $162K $55K – $280K
-Customer support 130 111 $113K $80K – $150K $20K – $500K
+Customer support 134 112 $113K $80K – $150K $20K – $500K
 How to read a remote salary
 An advertised range is a budget, not a promise. The low end is usually the start of the band for the level named in the title. The high end is what the company will pay someone who already does the work at that level. Most offers land in the middle.
 Remote pay is often set by the place the company hires in. The same role can show a different range for the United States, the United Kingdom and India, because the company uses a local market band. Read the place on the card before you compare two numbers.
 A range and no place is a warning. A place and no range is a warning too. On RemoteHut, a role goes on the board only when the company publishes pay, a remote place and a posted date, so every card gives you all three.
 When you compare offers, add the things a salary does not show: health cover, pension, paid leave, equipment, and whether the company pays in your currency. A lower number with better cover can be the better offer.
 The highest paying remote work on the board
-- Data and AI — median $191K from 424 roles with pay.
-- Engineering — median $184K from 1,004 roles with pay.
-- Product — median $180K from 304 roles with pay.
-- Sales — median $165K from 465 roles with pay.
+- Data and AI — median $192K from 431 roles with pay.
+- Engineering — median $184K from 1,005 roles with pay.
+- Product — median $180K from 305 roles with pay.
+- Sales — median $165K from 467 roles with pay.
 - Design — median $160K from 118 roles with pay.
-- Other roles — median $150K from 952 roles with pay.
+- Other roles — median $150K from 959 roles with pay.
 A role can pay more than the median and still be a worse deal, if the range is wide or the place is narrow. Check both on the card.
 FAQ
 Salary questions
 What is the median pay for a remote role?
-The middle advertised pay on the board is $165K, from 3,807 roles that publish a yearly pay range in US dollars. Half of those roles pay more and half pay less.
+The middle advertised pay on the board is $165K, from 3,829 roles that publish a yearly pay range in US dollars. Half of those roles pay more and half pay less.
 Which remote roles pay the most?
-Data and AI roles have the highest median on the board, at $191K. Engineering follows at $184K.
+Data and AI roles have the highest median on the board, at $192K. Engineering follows at $184K.
 How is this salary page calculated?
 RemoteHut reads the pay text on each company careers page. This page uses only yearly US dollar ranges, and turns a range into its midpoint. Hourly and monthly rates are left out, so they do not pull the numbers down.
 Why is a role missing from this page?
 A role is counted only when the company publishes pay in US dollars per year. Roles paid by the hour, by the month, or in another currency are on the job board, but not in these tables.
 How often does the data change?
-The board is read again on each crawl. The last refresh was 2026-12-14, and this page is rebuilt from that data.
+The board is read again on each crawl. The last refresh was 2026-12-15, and this page is rebuilt from that data.
 How this page is made
 RemoteHut reads the public job list on each company's own careers page. For every role we keep the title, the place, the pay text, the posted date and the apply link. A role is shown once per company and title.
 On this page, a yearly US dollar range becomes its midpoint. A role with no yearly US dollar range stays out of the tables, so the numbers are not mixed with hourly or monthly pay. Percentiles come from those midpoints. Nothing is modelled, adjusted for cost of living or inferred from a title.
@@ -645,8 +654,8 @@ Remote work notes
 Short pieces about remote hiring, pay and the company career pages behind remote roles. Each one uses the data on this board, and says where the numbers come from.
 All notes
 2026-12-13 · 6 min read
-What 4,872 remote roles say about remote hiring in 2026
-We read 419 company careers pages and kept 4,872 remote roles that show pay, place and date. Here is what the data says.
+What 4,986 remote roles say about remote hiring in 2026
+We read 428 company careers pages and kept 4,986 remote roles that show pay, place and date. Here is what the data says.
 Read the note
 2026-12-08 · 5 min read
 How to read a pay range on a remote job post
@@ -657,53 +666,53 @@ Where remote jobs are published: follow the company career page
 Most companies do not build a job page. They rent one, and the list behind it is public. Read the company page, not a copy of it.
 Read the note
 The data behind the notes
-- Remote companies hiring now — 419 companies and their open roles.
+- Remote companies hiring now — 428 companies and their open roles.
 - Remote salaries by role — median pay and the middle 50%.
 - The job board — every role with pay, place and posted date.
 
-### What 4,872 remote roles say about remote hiring in 2026
+### What 4,986 remote roles say about remote hiring in 2026
 URL: https://remotehut.remote-worldwide.workers.dev/blog/remote-hiring-data-2026/
 
-Data note · 2026-12-14 · 6 min read
-What 4,872 remote roles say about remote hiring in 2026
-RemoteHut reads 419 company careers pages and keeps the roles that show pay, a place and a posted date. That leaves 4,872 roles. This is what they say about who hires, where the work is and what it pays.
+Data note · 2026-12-15 · 6 min read
+What 4,986 remote roles say about remote hiring in 2026
+RemoteHut reads 428 company careers pages and keeps the roles that show pay, a place and a posted date. That leaves 4,986 roles. This is what they say about who hires, where the work is and what it pays.
 The numbers in one place
-- 419 companies had at least one live remote role on 2026-12-14.
-- 4,872 roles passed the board's three rules, after removing repeats.
-- 3,807 roles showed a yearly US dollar range. The middle one pays $165K.
+- 428 companies had at least one live remote role on 2026-12-15.
+- 4,986 roles passed the board's three rules, after removing repeats.
+- 3,829 roles showed a yearly US dollar range. The middle one pays $165K.
 - 11 places are named across the roles, from anywhere in the world to one country.
 Engineering is not the whole story
 Engineering is the biggest group, but sales, support and operations are close behind on the board, and they often pay more than people expect. The table below groups roles by the work in the title, then takes the middle advertised salary for each group.
-Advertised yearly pay by role family, on 2026-12-14.
+Advertised yearly pay by role family, on 2026-12-15.
 Role familyRoles with payMedianMiddle 50%
-Data and AI 424 $191K $150K – $230K
-Engineering 1,004 $184K $146K – $218K
-Product 304 $180K $141K – $218K
-Sales 465 $165K $114K – $272K
+Data and AI 431 $192K $150K – $230K
+Engineering 1,005 $184K $145K – $218K
+Product 305 $180K $141K – $218K
+Sales 467 $165K $115K – $272K
 Design 118 $160K $126K – $217K
-Other roles 952 $150K $108K – $195K
+Other roles 959 $150K $108K – $197K
 Marketing 155 $150K $116K – $186K
 Finance and legal 111 $140K $100K – $180K
 Remote is a place, not a country
 The word remote hides a lot. A role can be open anywhere, open in one country, or say remote and name no place at all. On this board the company's own words are kept, so the card shows which one it is before you apply.
-Roles by the place named in the post, on 2026-12-14.
+Roles by the place named in the post, on 2026-12-15.
 PlaceRolesShare
-United States 2,876 59%
-Remote, place not named 1,716 35%
+United States 2,947 59%
+Remote, place not named 1,741 35%
 Canada 111 2%
-United Kingdom 42 1%
+United Kingdom 45 1%
+Latin America 44 1%
 Anywhere in the world 37 1%
-Latin America 36 1%
-Another place 21 0%
-Germany 17 0%
+Germany 23 0%
+Another place 22 0%
 If you need a role you can do from anywhere, filter for the roles that say "anywhere" or "worldwide". If you need a visa or a local contract, a "remote in one country" role is the one to look for.
 The companies with the most open roles
-A few companies keep a large list open all year. That is not the same as fast hiring, but it does mean more ways in. On 2026-12-14 the largest lists were:
+A few companies keep a large list open all year. That is not the same as fast hiring, but it does mean more ways in. On 2026-12-15 the largest lists were:
 - Prolific Academic Ltd — 493 open roles, mostly data and ai.
 - Meridial — 190 open roles, mostly data and ai.
 - Coinbase — 168 open roles, mostly engineering.
 - Samsara — 148 open roles, mostly engineering.
-- Revolution Medicines — 126 open roles, mostly other roles.
+- Revolution Medicines — 127 open roles, mostly other roles.
 - horizon3ai — 119 open roles, mostly engineering.
 What this data is not
 This is a sample, not the market. It counts companies whose careers pages publish pay, and it leaves out roles with no pay text, no place or no date. Companies that hide pay are missing from the salary numbers. Use the figures to compare roles on the board, and read them as what these companies advertise, not as a national average.
@@ -711,14 +720,14 @@ The board is read again on each crawl, and this page is rebuilt from the same da
 FAQ
 Questions about the data
 How many remote roles did the board read?
-4,872 live remote roles at 419 companies, after removing one role posted in more than one city. The last read was 2026-12-14.
+4,986 live remote roles at 428 companies, after removing one role posted in more than one city. The last read was 2026-12-15.
 Which team hires most remotely?
-Data and AI roles make up the largest paid group on the board, with 424 roles that publish a yearly range.
+Data and AI roles make up the largest paid group on the board, with 431 roles that publish a yearly range.
 Are these roles open anywhere in the world?
 No. 1% of the roles name the whole world as the place. Most name one country, and 35% say remote without naming a place.
 Does every role on the board show pay?
 Yes. A role is published only when the company gives pay, a remote place and a posted date. The salary page counts only the roles with a yearly US dollar range, which is why its role count is lower than the board count.
-Written by the RemoteHut team. Last updated 2026-12-14.
+Written by the RemoteHut team. Last updated 2026-12-15.
 See the salary tables · See every company
 
 ### How to read a pay range on a remote job post
@@ -763,7 +772,7 @@ Why is the pay different for the same role in two countries?
 Many companies use a local market band for each country they hire in. The same title can have a United States band, a United Kingdom band and an India band. The place on the card tells you which band applies.
 What if a remote role shows no pay?
 Ask for the range before the first interview. A company that will not give a range after two conversations is telling you something. On RemoteHut, a role with no pay is not shown at all.
-Written by the RemoteHut team. Last updated 2026-12-14.
+Written by the RemoteHut team. Last updated 2026-12-15.
 See remote salaries by role · Read the 2026 data note
 
 ### Where remote jobs are published: follow the company career page
@@ -801,9 +810,9 @@ How can I tell a remote job is real?
 Open the apply link. The role should be on the company domain with the same title, place and pay. A role that is not on the company careers page is not a role you can trust.
 Why do some roles disappear from the board?
 A role leaves the board when the company removes it from its job list or the apply link stops answering. RemoteHut checks the link and drops roles that return a "not found" answer.
-Written by the RemoteHut team. Last updated 2026-12-14.
+Written by the RemoteHut team. Last updated 2026-12-15.
 See the companies on the board · Next: how to read a pay range
 
 ## How to cite
 
-When you quote a number, say it is advertised pay from RemoteHut, read on 2026-12-14. Link to the page you used. Do not describe the salary numbers as a market average.
+When you quote a number, say it is advertised pay from RemoteHut, read on 2026-12-15. Link to the page you used. Do not describe the salary numbers as a market average.

@@ -1,6 +1,6 @@
 # RemoteHut catalog
 
-> Every public page and data file on https://remotehut.remote-worldwide.workers.dev, in Markdown. Data refreshed 2026-12-14.
+> Every public page and data file on https://remotehut.remote-worldwide.workers.dev, in Markdown. Data refreshed 2026-12-15.
 
 ## Pages
 
@@ -8,7 +8,7 @@
 - [Remote companies hiring now](https://remotehut.remote-worldwide.workers.dev/companies/)
 - [Remote job salaries by role](https://remotehut.remote-worldwide.workers.dev/salaries/)
 - [Remote work notes](https://remotehut.remote-worldwide.workers.dev/blog/)
-- [What 4,872 remote roles say about remote hiring in 2026](https://remotehut.remote-worldwide.workers.dev/blog/remote-hiring-data-2026/)
+- [What 4,986 remote roles say about remote hiring in 2026](https://remotehut.remote-worldwide.workers.dev/blog/remote-hiring-data-2026/)
 - [How to read a pay range on a remote job post](https://remotehut.remote-worldwide.workers.dev/blog/how-to-read-a-pay-range/)
 - [Where remote jobs are published: follow the company career page](https://remotehut.remote-worldwide.workers.dev/blog/where-remote-jobs-are-published/)
 
@@ -25,8 +25,8 @@
 
 ## What is on the board
 
-- 419 companies with 4,872 live remote roles.
-- 3,807 roles publish a yearly US dollar range. Median advertised pay: $165K.
+- 428 companies with 4,986 live remote roles.
+- 3,829 roles publish a yearly US dollar range. Median advertised pay: $165K.
 - Middle 50% of advertised pay: $125K to $214K.
 - 11 places named by the roles, from anywhere in the world to one country.
 
@@ -38,4 +38,4 @@ The salary numbers use only yearly US dollar ranges, and turn a range into its m
 
 ## How to cite
 
-Say it is advertised pay from RemoteHut, read on 2026-12-14, and link to the page you used.
+Say it is advertised pay from RemoteHut, read on 2026-12-15, and link to the page you used.

@@ -1,0 +1,616 @@
+{
+  "companies": [
+    {
+      "id": "arsenault",
+      "name": "Arsenault",
+      "source": "careerspage",
+      "slug": "arsenault",
+      "domain": null,
+      "remote": 100,
+      "total": 269
+    },
+    {
+      "id": "24-mag",
+      "name": "24-MAG",
+      "source": "careerspage",
+      "slug": "24-mag",
+      "domain": null,
+      "remote": 100,
+      "total": 535
+    },
+    {
+      "id": "m365connect",
+      "name": "M365Connect",
+      "source": "careerspage",
+      "slug": "m365connect",
+      "domain": null,
+      "remote": 100,
+      "total": 118
+    },
+    {
+      "id": "essence-journey",
+      "name": "Essence Journey",
+      "source": "careerspage",
+      "slug": "essence-journey",
+      "domain": null,
+      "remote": 100,
+      "total": 214
+    },
+    {
+      "id": "operationsarmy-careers",
+      "name": "OperationsArmy",
+      "source": "careerspage",
+      "slug": "operationsarmy-careers",
+      "domain": null,
+      "remote": 100,
+      "total": 207
+    },
+    {
+      "id": "scale-jet",
+      "name": "ScaleJet",
+      "source": "careerspage",
+      "slug": "scale-jet",
+      "domain": null,
+      "remote": 99,
+      "total": 1342
+    },
+    {
+      "id": "pro-coffee-gear",
+      "name": "Pro Coffee Gear",
+      "source": "careerspage",
+      "slug": "pro-coffee-gear",
+      "domain": null,
+      "remote": 87,
+      "total": 101
+    },
+    {
+      "id": "devop1",
+      "name": "Devop.One",
+      "source": "careerspage",
+      "slug": "devop1",
+      "domain": null,
+      "remote": 71,
+      "total": 141
+    },
+    {
+      "id": "global-people-sphere-2",
+      "name": "Global People Sphere",
+      "source": "careerspage",
+      "slug": "global-people-sphere-2",
+      "domain": null,
+      "remote": 55,
+      "total": 251
+    },
+    {
+      "id": "4-staffing-corp",
+      "name": "4 Staffing Corp",
+      "source": "careerspage",
+      "slug": "4-staffing-corp",
+      "domain": null,
+      "remote": 49,
+      "total": 95
+    },
+    {
+      "id": "yeah-global",
+      "name": "Yeah! Global",
+      "source": "careerspage",
+      "slug": "yeah-global",
+      "domain": null,
+      "remote": 40,
+      "total": 318
+    },
+    {
+      "id": "wire-it",
+      "name": "WIRE IT",
+      "source": "careerspage",
+      "slug": "wire-it",
+      "domain": null,
+      "remote": 36,
+      "total": 84
+    },
+    {
+      "id": "cross-border-talents-47",
+      "name": "Cross Border Talents",
+      "source": "careerspage",
+      "slug": "cross-border-talents-47",
+      "domain": null,
+      "remote": 34,
+      "total": 461
+    },
+    {
+      "id": "applied-careerspage",
+      "name": "applied-training-systems-inc",
+      "source": "careerspage",
+      "slug": "applied",
+      "domain": null,
+      "remote": 33,
+      "total": 33
+    },
+    {
+      "id": "eminence-talent-group-global",
+      "name": "Eminence Talent Group",
+      "source": "careerspage",
+      "slug": "eminence-talent-group-global",
+      "domain": null,
+      "remote": 33,
+      "total": 39
+    },
+    {
+      "id": "nearsource",
+      "name": "NearSource",
+      "source": "careerspage",
+      "slug": "nearsource",
+      "domain": null,
+      "remote": 32,
+      "total": 84
+    },
+    {
+      "id": "humanit",
+      "name": "HumanIT Digital Consulting",
+      "source": "careerspage",
+      "slug": "humanit",
+      "domain": null,
+      "remote": 31,
+      "total": 63
+    },
+    {
+      "id": "exclusivelyremote",
+      "name": "Exclusively Remote",
+      "source": "careerspage",
+      "slug": "exclusivelyremote",
+      "domain": null,
+      "remote": 29,
+      "total": 68
+    },
+    {
+      "id": "comtech-llc",
+      "name": "Comtech LLC",
+      "source": "careerspage",
+      "slug": "comtech-llc",
+      "domain": null,
+      "remote": 27,
+      "total": 97
+    },
+    {
+      "id": "idelsoft",
+      "name": "iDelsoft - Get Hired. Work From Anywhere.",
+      "source": "careerspage",
+      "slug": "idelsoft",
+      "domain": null,
+      "remote": 26,
+      "total": 35
+    },
+    {
+      "id": "fastn",
+      "name": "Fastn",
+      "source": "careerspage",
+      "slug": "fastn",
+      "domain": null,
+      "remote": 26,
+      "total": 26
+    },
+    {
+      "id": "cross-border-talents-25",
+      "name": "Cross Border Talents",
+      "source": "careerspage",
+      "slug": "cross-border-talents-25",
+      "domain": null,
+      "remote": 22,
+      "total": 638
+    },
+    {
+      "id": "stayd-collective",
+      "name": "Stayd Collective",
+      "source": "careerspage",
+      "slug": "stayd-collective",
+      "domain": null,
+      "remote": 18,
+      "total": 29
+    },
+    {
+      "id": "primesync-solutions",
+      "name": "PrimeSync Solutions",
+      "source": "careerspage",
+      "slug": "primesync-solutions",
+      "domain": null,
+      "remote": 18,
+      "total": 22
+    },
+    {
+      "id": "cross-border-talents-35",
+      "name": "Cross Border Talents",
+      "source": "careerspage",
+      "slug": "cross-border-talents-35",
+      "domain": null,
+      "remote": 17,
+      "total": 438
+    },
+    {
+      "id": "adventures-by-sehlmeyer",
+      "name": "Adventures By Sehlmeyer",
+      "source": "careerspage",
+      "slug": "adventures-by-sehlmeyer",
+      "domain": null,
+      "remote": 15,
+      "total": 15
+    },
+    {
+      "id": "itc-2",
+      "name": "ITC",
+      "source": "careerspage",
+      "slug": "itc-2",
+      "domain": null,
+      "remote": 15,
+      "total": 81
+    },
+    {
+      "id": "eco-plus-solutions-ab-2",
+      "name": "Eco Plus Solutions AB",
+      "source": "careerspage",
+      "slug": "eco-plus-solutions-ab-2",
+      "domain": null,
+      "remote": 14,
+      "total": 138
+    },
+    {
+      "id": "fox-point-recruitment-llc",
+      "name": "Fox Point Recruitment LLC",
+      "source": "careerspage",
+      "slug": "fox-point-recruitment-llc",
+      "domain": null,
+      "remote": 12,
+      "total": 306
+    },
+    {
+      "id": "ecp",
+      "name": "Careers",
+      "source": "careerspage",
+      "slug": "ecp",
+      "domain": null,
+      "remote": 12,
+      "total": 12
+    },
+    {
+      "id": "emerald-zebra-jobs",
+      "name": "Emerald Zebra",
+      "source": "careerspage",
+      "slug": "emerald-zebra-jobs",
+      "domain": null,
+      "remote": 12,
+      "total": 105
+    },
+    {
+      "id": "black-pen-recruitment",
+      "name": "Black Pen Recruitment",
+      "source": "careerspage",
+      "slug": "-black-pen-recruitment",
+      "domain": null,
+      "remote": 10,
+      "total": 4967
+    },
+    {
+      "id": "alivio-search-partners-2",
+      "name": "Alivio Search Partners",
+      "source": "careerspage",
+      "slug": "alivio-search-partners-2",
+      "domain": null,
+      "remote": 10,
+      "total": 13
+    },
+    {
+      "id": "cross-border-talents-7",
+      "name": "Cross Border Talents",
+      "source": "careerspage",
+      "slug": "cross-border-talents-7",
+      "domain": null,
+      "remote": 10,
+      "total": 1244
+    },
+    {
+      "id": "art2hire-openings",
+      "name": "ART2HIRE",
+      "source": "careerspage",
+      "slug": "art2hire-openings",
+      "domain": null,
+      "remote": 9,
+      "total": 14
+    },
+    {
+      "id": "bloomguarden",
+      "name": "BloomGuarden",
+      "source": "careerspage",
+      "slug": "bloomguarden",
+      "domain": null,
+      "remote": 9,
+      "total": 24
+    },
+    {
+      "id": "cordatus-resource-group",
+      "name": "Cordatus Resource Group",
+      "source": "careerspage",
+      "slug": "cordatus-resource-group",
+      "domain": null,
+      "remote": 7,
+      "total": 7
+    },
+    {
+      "id": "emcd",
+      "name": "EMCD",
+      "source": "careerspage",
+      "slug": "emcd",
+      "domain": null,
+      "remote": 6,
+      "total": 6
+    },
+    {
+      "id": "centrum-ai",
+      "name": "Centrum-AI",
+      "source": "careerspage",
+      "slug": "centrum-ai",
+      "domain": null,
+      "remote": 5,
+      "total": 5
+    },
+    {
+      "id": "mlg-3",
+      "name": "Mayersohn Law Group",
+      "source": "careerspage",
+      "slug": "mlg-3",
+      "domain": null,
+      "remote": 5,
+      "total": 17
+    },
+    {
+      "id": "sigma-systems-inc",
+      "name": "Sigma Systems, Inc.",
+      "source": "careerspage",
+      "slug": "sigma-systems-inc",
+      "domain": null,
+      "remote": 4,
+      "total": 13
+    },
+    {
+      "id": "oben-technology",
+      "name": "Oben Technology",
+      "source": "careerspage",
+      "slug": "oben-technology",
+      "domain": null,
+      "remote": 4,
+      "total": 7
+    },
+    {
+      "id": "tanacareers",
+      "name": "Tana",
+      "source": "careerspage",
+      "slug": "tanacareers",
+      "domain": null,
+      "remote": 4,
+      "total": 4
+    },
+    {
+      "id": "bizmoni-corp",
+      "name": "Bizmoni Corp.",
+      "source": "careerspage",
+      "slug": "bizmoni-corp",
+      "domain": null,
+      "remote": 4,
+      "total": 4
+    },
+    {
+      "id": "goodvibrations-global",
+      "name": "Goodvibrations Global",
+      "source": "careerspage",
+      "slug": "goodvibrations-global",
+      "domain": null,
+      "remote": 4,
+      "total": 4
+    },
+    {
+      "id": "connectlatam",
+      "name": "ConnectLatam",
+      "source": "careerspage",
+      "slug": "connectlatam",
+      "domain": null,
+      "remote": 4,
+      "total": 4
+    },
+    {
+      "id": "proto-careerspage",
+      "name": "Proto",
+      "source": "careerspage",
+      "slug": "proto",
+      "domain": null,
+      "remote": 3,
+      "total": 4
+    },
+    {
+      "id": "cewit",
+      "name": "cewit",
+      "source": "careerspage",
+      "slug": "cewit",
+      "domain": null,
+      "remote": 3,
+      "total": 3
+    },
+    {
+      "id": "productgenius",
+      "name": "Product Genius",
+      "source": "careerspage",
+      "slug": "productgenius",
+      "domain": null,
+      "remote": 2,
+      "total": 2
+    },
+    {
+      "id": "cell5",
+      "name": "Cell 5",
+      "source": "careerspage",
+      "slug": "cell5",
+      "domain": null,
+      "remote": 2,
+      "total": 2
+    },
+    {
+      "id": "heymax",
+      "name": "Heymax",
+      "source": "careerspage",
+      "slug": "heymax",
+      "domain": null,
+      "remote": 2,
+      "total": 2
+    },
+    {
+      "id": "nutrisense",
+      "name": "Nutrisense",
+      "source": "careerspage",
+      "slug": "nutrisense",
+      "domain": null,
+      "remote": 2,
+      "total": 3
+    },
+    {
+      "id": "radity",
+      "name": "Radity",
+      "source": "careerspage",
+      "slug": "radity",
+      "domain": null,
+      "remote": 2,
+      "total": 2
+    },
+    {
+      "id": "premiernx",
+      "name": "Premier NX",
+      "source": "careerspage",
+      "slug": "premiernx",
+      "domain": null,
+      "remote": 2,
+      "total": 14
+    },
+    {
+      "id": "manpower-global",
+      "name": "ManPower Global",
+      "source": "careerspage",
+      "slug": "manpower-global",
+      "domain": null,
+      "remote": 2,
+      "total": 7
+    },
+    {
+      "id": "xfactortalent",
+      "name": "XFactor Talent",
+      "source": "careerspage",
+      "slug": "xfactortalent",
+      "domain": null,
+      "remote": 2,
+      "total": 21
+    },
+    {
+      "id": "altametrics",
+      "name": "Altametrics",
+      "source": "careerspage",
+      "slug": "altametrics",
+      "domain": null,
+      "remote": 2,
+      "total": 5
+    },
+    {
+      "id": "cygic-2",
+      "name": "Cygic",
+      "source": "careerspage",
+      "slug": "cygic-2",
+      "domain": null,
+      "remote": 2,
+      "total": 3
+    },
+    {
+      "id": "eiva-hr",
+      "name": "Eiva HR Solutions Ltd",
+      "source": "careerspage",
+      "slug": "eiva-hr",
+      "domain": null,
+      "remote": 2,
+      "total": 5
+    },
+    {
+      "id": "daniels-dynamic-hires",
+      "name": "Daniel&#x27;s Dynamic Hires",
+      "source": "careerspage",
+      "slug": "daniels-dynamic-hires",
+      "domain": null,
+      "remote": 2,
+      "total": 22
+    },
+    {
+      "id": "idiomacr",
+      "name": "Idioma Internacional",
+      "source": "careerspage",
+      "slug": "idiomacr",
+      "domain": null,
+      "remote": 2,
+      "total": 3
+    },
+    {
+      "id": "morgan-pinnacle-group",
+      "name": "Morgan Pinnacle Group",
+      "source": "careerspage",
+      "slug": "morgan-pinnacle-group",
+      "domain": null,
+      "remote": 1,
+      "total": 31
+    },
+    {
+      "id": "startupheroes",
+      "name": "StartupHeroes",
+      "source": "careerspage",
+      "slug": "startupheroes",
+      "domain": null,
+      "remote": 1,
+      "total": 4
+    },
+    {
+      "id": "duncan-ross-management-consultancies",
+      "name": "Duncan & Ross",
+      "source": "careerspage",
+      "slug": "duncan-ross-management-consultancies",
+      "domain": null,
+      "remote": 1,
+      "total": 151
+    },
+    {
+      "id": "groundzero",
+      "name": "Ground Zero",
+      "source": "careerspage",
+      "slug": "groundzero",
+      "domain": null,
+      "remote": 1,
+      "total": 30
+    },
+    {
+      "id": "flowdesk-cx",
+      "name": "FlowDesk CX",
+      "source": "careerspage",
+      "slug": "flowdesk-cx",
+      "domain": null,
+      "remote": 1,
+      "total": 10
+    },
+    {
+      "id": "tasq-staffing-solutions",
+      "name": "TASQ Staffing Solutions",
+      "source": "careerspage",
+      "slug": "tasq-staffing-solutions",
+      "domain": null,
+      "remote": 1,
+      "total": 2445
+    },
+    {
+      "id": "brainpower-2",
+      "name": "BrainPower",
+      "source": "careerspage",
+      "slug": "brainpower-2",
+      "domain": null,
+      "remote": 1,
+      "total": 1
+    }
+  ]
+}

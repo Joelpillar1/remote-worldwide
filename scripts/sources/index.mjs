@@ -43,6 +43,98 @@ function ripplingPay(details, locations) {
   return { min, max, currency: pay.currency ?? 'USD', interval: pay.frequency ?? 'YEAR' };
 }
 
+/** Read the JobPosting block that a Career Page job page puts in its head. */
+function careersPagePosting(html) {
+  const scripts = String(html).matchAll(
+    /<script[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi,
+  );
+  for (const match of scripts) {
+    try {
+      const data = JSON.parse(match[1].trim());
+      const items = Array.isArray(data) ? data : [data];
+      const posting = items.find((item) => /JobPosting/i.test(String(item?.['@type'] ?? '')));
+      if (posting) return posting;
+    } catch {
+      // A broken block is skipped.
+    }
+  }
+  return null;
+}
+
+const CAREERS_PAGE_TYPES = {
+  full_time: 'Full-time',
+  part_time: 'Part-time',
+  contract: 'Contract',
+  internship: 'Internship',
+  temporary: 'Temporary',
+  freelance: 'Freelance',
+};
+
+function careersPageType(value) {
+  const raw = Array.isArray(value) ? value[0] : value;
+  const key = String(raw ?? '').trim().toLowerCase().replace(/[\s-]+/g, '_');
+  if (!key) return null;
+  return (
+    CAREERS_PAGE_TYPES[key] ??
+    key.replace(/_/g, ' ').replace(/^[a-z]/, (letter) => letter.toUpperCase())
+  );
+}
+
+const CAREERS_PAGE_CURRENCY = {
+  'us dollar': 'USD',
+  'united states dollar': 'USD',
+  euro: 'EUR',
+  'british pound': 'GBP',
+  'pound sterling': 'GBP',
+  'canadian dollar': 'CAD',
+  'australian dollar': 'AUD',
+  'singapore dollar': 'SGD',
+  'indian rupee': 'INR',
+  'brazilian real': 'BRL',
+  'polish zloty': 'PLN',
+  'swiss franc': 'CHF',
+};
+
+/** The pay line above the job text, such as "$ 25,000.00 - 65,000.00 (US Dollar)". */
+function careersPageSalary(html) {
+  const block = String(html).match(/<!--\s*Salary\s*-->([\s\S]{0,400}?)<\/p>/i);
+  if (!block) return '';
+  let text = block[1]
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&nbsp;/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+  if (!text) return '';
+  // A currency name becomes its code, and a one-sign range gets a sign on both ends.
+  const named = text.match(/\(([^)]+)\)/);
+  const code = named ? CAREERS_PAGE_CURRENCY[named[1].trim().toLowerCase()] : null;
+  if (named) text = text.replace(named[0], '').trim();
+  const sign = text.match(/[$€£₹]/)?.[0];
+  const range = sign
+    ? text.match(/^[$€£₹]\s*([\d,.]+)\s*(?:-|–|—)\s*(?:[$€£₹]\s*)?([\d,.]+)/)
+    : text.match(/^([\d,.]+)\s*(?:-|–|—)\s*(?:[$€£₹]\s*)?([\d,.]+)/);
+  if (range) {
+    const money = sign ? `${sign}${range[1]} – ${sign}${range[2]}` : `${range[1]} – ${range[2]}`;
+    text = `${money} ${code ?? ''}`.trim();
+  } else if (code && !/[$€£₹]/.test(text)) {
+    text = `${text} ${code}`;
+  }
+  return text;
+}
+
+async function careersPageHtml(slug, hash) {
+  const url = `https://careers-page.com/${encodeURIComponent(slug)}/job/${encodeURIComponent(hash)}`;
+  const response = await fetch(url, {
+    headers: { 'user-agent': UA, accept: 'text/html' },
+    redirect: 'follow',
+    signal: AbortSignal.timeout(25_000),
+  });
+  if (!response.ok) {
+    throw new Error(`${response.status} ${response.statusText} for ${url}`);
+  }
+  return response.text();
+}
+
 /** SmartRecruiters sends a two-letter code, not a country name. */
 function countryName(code) {
   if (!code || typeof code !== 'string') return null;
@@ -242,6 +334,101 @@ export const sources = {
         payFromRange(ripplingPay(detail.payRangeDetails, job.locations ?? [])) ||
         payFromText(`${detail.description?.company ?? ''} ${detail.description?.role ?? ''}`)
       );
+    },
+  },
+
+  careerspage: {
+    label: 'Career Page',
+    async fetchJobs(slug) {
+      // The public list, one entry per role, with the full description inline.
+      const jobs = [];
+      const pageSize = 100;
+      for (let page = 1; page <= 50; page += 1) {
+        let data;
+        try {
+          data = await getJson(
+            `https://api.manatal.com/open/v3/career-page/${encodeURIComponent(slug)}/jobs/?page=${page}&page_size=${pageSize}`,
+          );
+        } catch (error) {
+          if (page > 1) break;
+          throw error;
+        }
+        const rows = Array.isArray(data.results) ? data.results : [];
+        for (const row of rows) {
+          const title = String(row.position_name ?? '').trim();
+          const hash = String(row.hash ?? '').trim();
+          if (!title || !hash) continue;
+          const place = String(row.location_display ?? '').trim();
+          const text = `${place} ${title}`;
+          // A title that says hybrid or on-site is not a remote role, even when
+          // the board marks the role as remote.
+          const officeTitle = /\bhybrid\b|\bon-?site\b|\bin-?office\b/i.test(title);
+          const remote = row.is_remote === true && !officeTitle;
+          const saysRemote = !officeTitle && /(^|[^a-z])remote([^a-z]|$)/i.test(text);
+          // A remote role keeps the place the company named, plus the word Remote.
+          const locations = place ? [place] : [];
+          if ((remote || saysRemote) && !/remote/i.test(place)) locations.push('Remote');
+          if (locations.length === 0) continue;
+          const remoteish =
+            remote || saysRemote || (!officeTitle && /worldwide|anywhere|global/i.test(text));
+          jobs.push({
+            id: `cp:${row.id ?? hash}`,
+            hash,
+            title,
+            locations,
+            url: `https://careers-page.com/${encodeURIComponent(slug)}/job/${hash}`,
+            department: null,
+            employmentType: careersPageType(row.contract_details),
+            postedAt: null,
+            // Pay in the title is the headline range, so it wins over the text.
+            salary: remoteish
+              ? payFromText(title) || payFromText(`${title} ${row.description ?? ''}`)
+              : null,
+            remoteish,
+          });
+        }
+        if (rows.length === 0 || !data.next) break;
+      }
+
+      // The list carries no posted date. A remote role reads its job page for
+      // the date, the pay text and the job type. 80 roles keeps the run quick.
+      const wanted = jobs.filter((job) => job.remoteish).slice(0, 80);
+      let cursor = 0;
+      await Promise.all(
+        Array.from({ length: Math.min(4, wanted.length) }, async () => {
+          while (cursor < wanted.length) {
+            const job = wanted[cursor];
+            cursor += 1;
+            const html = await careersPageHtml(slug, job.hash).catch(() => null);
+            if (!html) continue;
+            const posting = careersPagePosting(html);
+            const banner = careersPageSalary(html);
+            if (posting?.datePosted) job.postedAt = String(posting.datePosted);
+            if (!job.employmentType && posting?.employmentType) {
+              job.employmentType = careersPageType(posting.employmentType);
+            }
+            if (!job.salary) {
+              job.salary = payFromText(
+                `${job.title} ${banner} ${posting?.description ?? ''}`,
+              );
+            }
+          }
+        }),
+      );
+
+      return jobs.map(({ remoteish, hash, ...job }) => job);
+    },
+
+    /** Reads the pay from one Career Page job page. */
+    async fetchSalary(slug, job) {
+      const hash = String(job.url ?? job.id ?? '').match(/\/job\/([A-Za-z0-9_-]+)/)?.[1];
+      if (!hash) return null;
+      const html = await careersPageHtml(slug, hash).catch(() => null);
+      if (!html) return null;
+      const posting = careersPagePosting(html);
+      const banner = careersPageSalary(html);
+      if (!posting?.description && !banner) return null;
+      return payFromText(`${job.title ?? ''} ${banner} ${posting?.description ?? ''}`);
     },
   },
 

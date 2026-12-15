@@ -15110,6 +15110,618 @@
       "domain": null,
       "logo": null,
       "accent": null
+    },
+    {
+      "id": "arsenault",
+      "name": "Arsenault",
+      "source": "careerspage",
+      "slug": "arsenault",
+      "domain": null,
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "24-mag",
+      "name": "24-MAG",
+      "source": "careerspage",
+      "slug": "24-mag",
+      "domain": null,
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "m365connect",
+      "name": "M365Connect",
+      "source": "careerspage",
+      "slug": "m365connect",
+      "domain": null,
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "essence-journey",
+      "name": "Essence Journey",
+      "source": "careerspage",
+      "slug": "essence-journey",
+      "domain": null,
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "operationsarmy-careers",
+      "name": "OperationsArmy",
+      "source": "careerspage",
+      "slug": "operationsarmy-careers",
+      "domain": null,
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "scale-jet",
+      "name": "ScaleJet",
+      "source": "careerspage",
+      "slug": "scale-jet",
+      "domain": null,
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "pro-coffee-gear",
+      "name": "Pro Coffee Gear",
+      "source": "careerspage",
+      "slug": "pro-coffee-gear",
+      "domain": null,
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "devop1",
+      "name": "Devop.One",
+      "source": "careerspage",
+      "slug": "devop1",
+      "domain": null,
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "global-people-sphere-2",
+      "name": "Global People Sphere",
+      "source": "careerspage",
+      "slug": "global-people-sphere-2",
+      "domain": null,
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "4-staffing-corp",
+      "name": "4 Staffing Corp",
+      "source": "careerspage",
+      "slug": "4-staffing-corp",
+      "domain": null,
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "yeah-global",
+      "name": "Yeah! Global",
+      "source": "careerspage",
+      "slug": "yeah-global",
+      "domain": null,
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "wire-it",
+      "name": "WIRE IT",
+      "source": "careerspage",
+      "slug": "wire-it",
+      "domain": null,
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "cross-border-talents-47",
+      "name": "Cross Border Talents",
+      "source": "careerspage",
+      "slug": "cross-border-talents-47",
+      "domain": null,
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "applied-careerspage",
+      "name": "applied-training-systems-inc",
+      "source": "careerspage",
+      "slug": "applied",
+      "domain": null,
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "eminence-talent-group-global",
+      "name": "Eminence Talent Group",
+      "source": "careerspage",
+      "slug": "eminence-talent-group-global",
+      "domain": null,
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "nearsource",
+      "name": "NearSource",
+      "source": "careerspage",
+      "slug": "nearsource",
+      "domain": null,
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "humanit",
+      "name": "HumanIT Digital Consulting",
+      "source": "careerspage",
+      "slug": "humanit",
+      "domain": null,
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "exclusivelyremote",
+      "name": "Exclusively Remote",
+      "source": "careerspage",
+      "slug": "exclusivelyremote",
+      "domain": null,
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "comtech-llc",
+      "name": "Comtech LLC",
+      "source": "careerspage",
+      "slug": "comtech-llc",
+      "domain": null,
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "idelsoft",
+      "name": "iDelsoft - Get Hired. Work From Anywhere.",
+      "source": "careerspage",
+      "slug": "idelsoft",
+      "domain": null,
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "fastn",
+      "name": "Fastn",
+      "source": "careerspage",
+      "slug": "fastn",
+      "domain": null,
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "cross-border-talents-25",
+      "name": "Cross Border Talents",
+      "source": "careerspage",
+      "slug": "cross-border-talents-25",
+      "domain": null,
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "stayd-collective",
+      "name": "Stayd Collective",
+      "source": "careerspage",
+      "slug": "stayd-collective",
+      "domain": null,
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "primesync-solutions",
+      "name": "PrimeSync Solutions",
+      "source": "careerspage",
+      "slug": "primesync-solutions",
+      "domain": null,
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "adventures-by-sehlmeyer",
+      "name": "Adventures By Sehlmeyer",
+      "source": "careerspage",
+      "slug": "adventures-by-sehlmeyer",
+      "domain": null,
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "itc-2",
+      "name": "ITC",
+      "source": "careerspage",
+      "slug": "itc-2",
+      "domain": null,
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "eco-plus-solutions-ab-2",
+      "name": "Eco Plus Solutions AB",
+      "source": "careerspage",
+      "slug": "eco-plus-solutions-ab-2",
+      "domain": null,
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "fox-point-recruitment-llc",
+      "name": "Fox Point Recruitment LLC",
+      "source": "careerspage",
+      "slug": "fox-point-recruitment-llc",
+      "domain": null,
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "ecp",
+      "name": "Careers",
+      "source": "careerspage",
+      "slug": "ecp",
+      "domain": null,
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "emerald-zebra-jobs",
+      "name": "Emerald Zebra",
+      "source": "careerspage",
+      "slug": "emerald-zebra-jobs",
+      "domain": null,
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "black-pen-recruitment",
+      "name": "Black Pen Recruitment",
+      "source": "careerspage",
+      "slug": "-black-pen-recruitment",
+      "domain": null,
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "alivio-search-partners-2",
+      "name": "Alivio Search Partners",
+      "source": "careerspage",
+      "slug": "alivio-search-partners-2",
+      "domain": null,
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "cross-border-talents-7",
+      "name": "Cross Border Talents",
+      "source": "careerspage",
+      "slug": "cross-border-talents-7",
+      "domain": null,
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "art2hire-openings",
+      "name": "ART2HIRE",
+      "source": "careerspage",
+      "slug": "art2hire-openings",
+      "domain": null,
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "bloomguarden",
+      "name": "BloomGuarden",
+      "source": "careerspage",
+      "slug": "bloomguarden",
+      "domain": null,
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "cordatus-resource-group",
+      "name": "Cordatus Resource Group",
+      "source": "careerspage",
+      "slug": "cordatus-resource-group",
+      "domain": null,
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "emcd",
+      "name": "EMCD",
+      "source": "careerspage",
+      "slug": "emcd",
+      "domain": null,
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "centrum-ai",
+      "name": "Centrum-AI",
+      "source": "careerspage",
+      "slug": "centrum-ai",
+      "domain": null,
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "mlg-3",
+      "name": "Mayersohn Law Group",
+      "source": "careerspage",
+      "slug": "mlg-3",
+      "domain": null,
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "sigma-systems-inc",
+      "name": "Sigma Systems, Inc.",
+      "source": "careerspage",
+      "slug": "sigma-systems-inc",
+      "domain": null,
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "oben-technology",
+      "name": "Oben Technology",
+      "source": "careerspage",
+      "slug": "oben-technology",
+      "domain": null,
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "tanacareers",
+      "name": "Tana",
+      "source": "careerspage",
+      "slug": "tanacareers",
+      "domain": null,
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "bizmoni-corp",
+      "name": "Bizmoni Corp.",
+      "source": "careerspage",
+      "slug": "bizmoni-corp",
+      "domain": null,
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "goodvibrations-global",
+      "name": "Goodvibrations Global",
+      "source": "careerspage",
+      "slug": "goodvibrations-global",
+      "domain": null,
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "proto-careerspage",
+      "name": "Proto",
+      "source": "careerspage",
+      "slug": "proto",
+      "domain": null,
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "productgenius",
+      "name": "Product Genius",
+      "source": "careerspage",
+      "slug": "productgenius",
+      "domain": null,
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "cell5",
+      "name": "Cell 5",
+      "source": "careerspage",
+      "slug": "cell5",
+      "domain": null,
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "heymax",
+      "name": "Heymax",
+      "source": "careerspage",
+      "slug": "heymax",
+      "domain": null,
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "nutrisense",
+      "name": "Nutrisense",
+      "source": "careerspage",
+      "slug": "nutrisense",
+      "domain": null,
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "radity",
+      "name": "Radity",
+      "source": "careerspage",
+      "slug": "radity",
+      "domain": null,
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "premiernx",
+      "name": "Premier NX",
+      "source": "careerspage",
+      "slug": "premiernx",
+      "domain": null,
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "manpower-global",
+      "name": "ManPower Global",
+      "source": "careerspage",
+      "slug": "manpower-global",
+      "domain": null,
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "xfactortalent",
+      "name": "XFactor Talent",
+      "source": "careerspage",
+      "slug": "xfactortalent",
+      "domain": null,
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "altametrics",
+      "name": "Altametrics",
+      "source": "careerspage",
+      "slug": "altametrics",
+      "domain": null,
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "cygic-2",
+      "name": "Cygic",
+      "source": "careerspage",
+      "slug": "cygic-2",
+      "domain": null,
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "eiva-hr",
+      "name": "Eiva HR Solutions Ltd",
+      "source": "careerspage",
+      "slug": "eiva-hr",
+      "domain": null,
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "morgan-pinnacle-group",
+      "name": "Morgan Pinnacle Group",
+      "source": "careerspage",
+      "slug": "morgan-pinnacle-group",
+      "domain": null,
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "startupheroes",
+      "name": "StartupHeroes",
+      "source": "careerspage",
+      "slug": "startupheroes",
+      "domain": null,
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "duncan-ross-management-consultancies",
+      "name": "Duncan & Ross",
+      "source": "careerspage",
+      "slug": "duncan-ross-management-consultancies",
+      "domain": null,
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "groundzero",
+      "name": "Ground Zero",
+      "source": "careerspage",
+      "slug": "groundzero",
+      "domain": null,
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "flowdesk-cx",
+      "name": "FlowDesk CX",
+      "source": "careerspage",
+      "slug": "flowdesk-cx",
+      "domain": null,
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "tasq-staffing-solutions",
+      "name": "TASQ Staffing Solutions",
+      "source": "careerspage",
+      "slug": "tasq-staffing-solutions",
+      "domain": null,
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "brainpower-2",
+      "name": "BrainPower",
+      "source": "careerspage",
+      "slug": "brainpower-2",
+      "domain": null,
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "cross-border-talents-35",
+      "name": "Cross Border Talents",
+      "source": "careerspage",
+      "slug": "cross-border-talents-35",
+      "domain": null,
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "connectlatam",
+      "name": "ConnectLatam",
+      "source": "careerspage",
+      "slug": "connectlatam",
+      "domain": null,
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "cewit",
+      "name": "cewit",
+      "source": "careerspage",
+      "slug": "cewit",
+      "domain": null,
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "daniels-dynamic-hires",
+      "name": "Daniel&#x27;s Dynamic Hires",
+      "source": "careerspage",
+      "slug": "daniels-dynamic-hires",
+      "domain": null,
+      "logo": null,
+      "accent": null
+    },
+    {
+      "id": "idiomacr",
+      "name": "Idioma Internacional",
+      "source": "careerspage",
+      "slug": "idiomacr",
+      "domain": null,
+      "logo": null,
+      "accent": null
     }
   ]
 }

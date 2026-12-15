@@ -4,12 +4,12 @@
 > roles that show pay, a remote place and a posted date.
 
 Site: https://remotehut.remote-worldwide.workers.dev
-Data refreshed: 2026-12-14
+Data refreshed: 2026-12-15
 
 ## Key facts
 
-- 419 companies with 4,872 live remote roles.
-- 3,807 roles publish a yearly US dollar range. Median advertised pay: $165K.
+- 428 companies with 4,986 live remote roles.
+- 3,829 roles publish a yearly US dollar range. Median advertised pay: $165K.
 - Middle 50% of advertised pay: $125K to $214K.
 - The board does not guess pay, place or date. A role without all three is not shown.
 - The board is a sample of companies that publish pay, not the whole job market.
@@ -44,4 +44,4 @@ Data refreshed: 2026-12-14
 
 ## Quotes
 
-When you quote a number, say it is advertised pay from RemoteHut on 2026-12-14.
+When you quote a number, say it is advertised pay from RemoteHut on 2026-12-15.
